@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#087fbd">
 <script>try{var __t=JSON.parse(localStorage.getItem("webgis_settings")||"{}").theme,__h=new Date().getHours();document.documentElement.dataset.theme=(__t==="dark"||(__t==="auto"&&(__h<6||__h>=18)))?"dark":"light"}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.42">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.42">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.42">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.43">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.43">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.43">
 <link rel="stylesheet" href="lib/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'">
 <style>
 :root{--bg:#f4f6f3;--fg:#17261f;--pri:#1f6f5c;--pri2:#e8f1ee;--bd:#cfd9d3}
@@ -268,6 +268,18 @@ html[data-theme=dark] .pill,html[data-theme=dark] button.pill{color:#fff}
 /* v41: join form like QGIS */
 .sjh{font-weight:700;font-size:13px;margin:10px 0 2px}.sjc{font-weight:400;font-size:12px;color:var(--mt,#555)}
 #atAct[hidden]{display:none}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.bgrid.c2{grid-template-columns:repeat(2,1fr)}
+.bgrid>.btn{width:100%;margin:0;padding:11px 6px;font-size:13px;line-height:1.5;text-align:center;box-sizing:border-box}
+.bgrid>.full{grid-column:1/-1}
+.idr{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;margin:8px 0}
+.idr input{width:100%;box-sizing:border-box}
+#idPaneSel label:not(.chp):not(.scp){display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;margin:8px 0}
+#idPaneSel label select,#idPaneSel label input[type=number],#idPaneSel label textarea{width:100%;box-sizing:border-box;font-weight:400}
+.scp{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--pri2);margin:8px 0}
+.scp small{display:block;color:var(--mt,#555);font-size:12px;margin-top:2px;font-weight:400}
+details.opd{margin:6px 0;font-size:12px;color:var(--mt,#555);line-height:1.9}
+.sjg .chp{font-size:12px;padding:7px 8px}
 .sjg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.sjg .chp{border-radius:10px;justify-content:flex-start}
 #sjPv{font-size:12px;color:var(--mt,#555);margin:6px 0 2px;line-height:1.8}
 </style>
@@ -294,7 +306,7 @@ return new Promise(function(r){res=r})}})();
 <div style="font-weight:700;margin:2px 0 4px">نقشه‌های پایه</div><div id="bsList"></div>
 <div class="row"><button class="btn" id="bsAdd">+ افزودن نقشه (XYZ)</button><button class="btn g" id="bsReset" style="font-size:12px">بازنشانی نقشه‌ها</button></div>
 <div class="row"><button class="btn g" id="bsOff" style="font-size:12px">ذخیره نقشه برای آفلاین</button></div>
-<div style="font-weight:700;margin:2px 0 4px">MBTiles محلی (آفلاین؛ اختیاری)</div><div id="mbInfo" style="font-size:13px;margin-bottom:6px"></div>
+<div style="font-weight:700;margin:2px 0 4px">MBTiles محلی (آفلاین)</div><div id="mbInfo" style="font-size:13px;margin-bottom:6px"></div>
 <div class="row"><button class="btn" id="mbPick">انتخاب فایل MBTiles از گوشی</button><button class="btn g" id="mbFit" style="font-size:12px">رفتن به محدوده‌ی نقشه</button></div>
 <div class="row"><button class="btn g" id="mbImp" style="font-size:12px">ذخیره‌ی یک‌بارهٔ فایل در حافظه‌ی برنامه</button><button class="btn r" id="mbDel" style="font-size:12px">حذف نسخه‌ی ذخیره‌شده</button></div>
 <progress id="mbBar" value="0" max="1" style="width:100%;display:none"></progress><div id="mbTxt" style="font-size:12px;margin-bottom:6px"></div>
@@ -314,52 +326,47 @@ return new Promise(function(r){res=r})}})();
 <div class="seg" id="idTab"><button data-t="id" class="on">🎯 شناسایی</button><button data-t="sel">🧮 انتخاب و تحلیل</button></div>
 <div id="idPaneId">
 <div class="seg" id="idTool"><button data-t="point" class="on">نقطه + شعاع</button><button data-t="line">خط</button><button data-t="poly">چندضلعی</button></div>
-<div class="row"><label id="idRL" for="idR" style="font-size:13px">شعاع (متر):</label><input type="number" id="idR" value="100" min="0" step="any" inputmode="decimal"></div>
-<div id="idHint" style="font-size:12px;color:#555;margin-bottom:4px"></div>
+<div class="idr"><label id="idRL" for="idR">شعاع (متر):</label><input type="number" id="idR" value="100" min="0" step="any" inputmode="decimal"></div>
+<div id="idHint" style="font-size:12px;color:#555;margin:6px 0 4px"></div>
 <div id="idSt" style="font-size:13px;margin:2px 0"></div>
-<label style="display:block;font-size:12px;margin:2px 0"><input type="checkbox" id="idOn"> فقط لایه‌های روشن (نمایش‌داده‌شده)</label>
-<div class="row"><button class="btn" id="idRun">شناسایی عوارض</button><button class="btn g" id="idPick">انتخاب از نقشه</button><button class="btn g" id="idMe">نقطه = موقعیت من</button><button class="btn g" id="idUndo">برگشت</button><button class="btn r" id="idClr">پاک</button></div>
+<div class="bgrid c2"><button class="btn full" id="idRun">🎯 شناسایی عوارض</button><button class="btn g" id="idPick">📍 انتخاب از نقشه</button><button class="btn g" id="idMe">نقطه = موقعیت من</button><button class="btn g" id="idUndo">↩ برگشت</button><button class="btn r" id="idClr">🗑 پاک</button></div>
 <div id="idRes"></div>
 </div>
 <div id="idPaneSel" hidden>
 <div class="seg" id="slTool"><button data-t="attr" class="on">انتخاب با ویژگی</button><button data-t="loc">انتخاب با موقعیت</button><button data-t="join">اتصال با موقعیت</button></div>
+<label class="scp" id="slScopeRow"><input type="checkbox" id="slScope" checked><span>فقط لایه و عوارض انتخاب‌شده در شناسایی<small id="slScopeInfo"></small></span></label>
 <div id="slHint" style="font-size:12px;color:var(--mt,#555);margin:2px 0 6px"></div>
 <div id="slAttr">
 <label>لایه‌ی ورودی<select id="saL"></select></label>
-<div style="font-weight:700;font-size:13px;margin:6px 0 2px">شرط‌ها</div>
+<div class="sjh">شرط‌ها</div>
 <div id="saRows"></div><datalist id="saDL"></datalist>
-<div class="row"><button type="button" class="btn g" id="saAdd">+ افزودن شرط</button><button type="button" class="btn g" id="saRebuild">بازسازی فرمول از شرط‌ها</button></div>
+<div class="bgrid c2"><button type="button" class="btn g" id="saAdd">+ افزودن شرط</button><button type="button" class="btn g" id="saRebuild">بازسازی فرمول</button></div>
 <label>فرمول (قابل ویرایش)<textarea id="saExpr" rows="3" dir="ltr" style="font-family:monospace;font-size:13px" placeholder='"Population" > 100000 AND "Name" LIKE &apos;%Rasht%&apos;'></textarea></label>
-<div style="font-size:11px;color:var(--mt,#555)">عملگرها: = &nbsp; &lt;&gt; &nbsp; &gt; &nbsp; &lt; &nbsp; &gt;= &nbsp; &lt;= &nbsp; AND &nbsp; OR &nbsp; NOT &nbsp; LIKE (با % و _) &nbsp; IN (...) &nbsp; IS NULL &nbsp; BETWEEN. نام ستون داخل «&quot;»، متن داخل «&apos;».</div>
+<details class="opd"><summary>راهنمای عملگرها</summary>= &nbsp; &lt;&gt; &nbsp; &gt; &nbsp; &lt; &nbsp; &gt;= &nbsp; &lt;= &nbsp; AND &nbsp; OR &nbsp; NOT &nbsp; LIKE (با % و _) &nbsp; IN (...) &nbsp; IS NULL &nbsp; BETWEEN. نام ستون داخل «&quot;»، متن داخل «&apos;».</details>
 </div>
 <div id="slLoc" hidden>
-<label>انتخاب عوارض از لایه‌ی (ورودی)<select id="slA"></select></label>
-<label>که نسبت به عوارض لایه‌ی دوم …<select id="slP"></select></label>
+<label>لایه‌ی ورودی<select id="slA"></select></label>
+<label>رابطه‌ی مکانی<select id="slP"></select></label>
 <label>لایه‌ی دوم (مقایسه)<select id="slB"></select></label>
 <div id="slDistRow" hidden><label>فاصله (متر)<input type="number" id="slD" value="100" min="0" step="any" inputmode="decimal"></label></div>
 </div>
 <div id="slJoin" hidden>
-<div class="sjh">اتصال مکانی دو لایه (Spatial Join)</div>
-<label>لایه‌ی اول؛ عوارض مقصد و هندسه‌ی خروجی<select id="sjA"></select></label>
-<label>لایه‌ی دوم؛ عوارضی که اطلاعات آن‌ها متصل می‌شود<select id="sjB"></select></label>
-<div class="sjh">نوع رابطه‌ی مکانی بین دو لایه</div>
+<label>لایه‌ی اول (مقصد و هندسه‌ی خروجی)<select id="sjA"></select></label>
+<label>لایه‌ی دوم (منبع ویژگی‌ها)<select id="sjB"></select></label>
+<div class="sjh">رابطه‌ی مکانی</div>
 <div id="sjPc" class="sjg">
-<label class="chp"><input type="checkbox" data-p="intersects" checked> برخورد / اشتراک (Intersects)</label>
+<label class="chp"><input type="checkbox" data-p="intersects" checked> برخورد (Intersects)</label>
 <label class="chp"><input type="checkbox" data-p="overlaps"> هم‌پوشانی (Overlaps)</label>
 <label class="chp"><input type="checkbox" data-p="contains"> شامل‌شدن (Contains)</label>
 <label class="chp"><input type="checkbox" data-p="within"> داخل‌بودن (Within)</label>
 <label class="chp"><input type="checkbox" data-p="equals"> برابری (Equals)</label>
 <label class="chp"><input type="checkbox" data-p="crosses"> عبور (Crosses)</label>
 <label class="chp"><input type="checkbox" data-p="touches"> تماس (Touches)</label>
-<label class="chp"><input type="checkbox" data-p="distance"> فاصله‌ی مشخص (Within distance)</label>
+<label class="chp"><input type="checkbox" data-p="distance"> فاصله‌ی مشخص (Distance)</label>
 </div>
 <div id="sjDistRow" hidden><label>حداکثر فاصله (متر)<input type="number" id="sjD" value="100" min="0" step="any" inputmode="decimal"></label></div>
-<label>پیشوند ستون‌های لایه‌ی دوم<input type="text" id="sjPre" value="b_" dir="ltr" placeholder="b_"></label>
-<label>نام لایه‌ی خروجی<input type="text" id="sjOut" placeholder="اتصال مکانی"></label>
-<div id="sjPv" class="sjh">روش اتصال: هر عارضه از لایه‌ی اول با تمام عوارض منطبق از لایه‌ی دوم جفت می‌شود؛ ویژگی‌های هر دو عارضه در یک رکورد خروجی قرار می‌گیرند. هیچ محاسبه‌ی آماری یا خلاصه‌سازی انجام نمی‌شود. هندسه‌ی خروجی از لایه‌ی اول خواهد بود.</div>
 </div>
-<label style="display:block;font-size:12px;margin:6px 0"><input type="checkbox" id="slScope" checked> فقط عوارض داخل محدوده‌ی شناسایی (اگر شناسایی انجام شده باشد)</label>
-<div class="row"><button type="button" class="btn" id="slRun">اجرا</button><button type="button" class="btn r" id="slClr" style="display:none">توقف</button></div>
+<div class="bgrid c2"><button type="button" class="btn full" id="slRun">▶ اجرا</button><button type="button" class="btn r full" id="slClr" style="display:none">■ توقف</button></div>
 <div id="slRes"></div>
 </div></div>
 
@@ -756,7 +763,7 @@ const mbMB=n=>n>=1073741824?(n/1073741824).toFixed(2)+' گیگابایت':(n/104
 async function opfsDir(){return navigator.storage&&navigator.storage.getDirectory?await navigator.storage.getDirectory():null}
 async function opfsFile(){try{const r=await opfsDir();return r?await(await r.getFileHandle(OPFS_NAME)).getFile():null}catch(e){return null}}
 async function opfsDrop(){try{const r=await opfsDir();if(r)await r.removeEntry(OPFS_NAME)}catch(e){}}
-function mbHint(on){const h=$('mbHint');if(!h)return;h.style.display=on?'block':'none';if(on&&$('mbHintTxt'))$('mbHintTxt').textContent=navigator.onLine?'نقشه‌ی MBTiles انتخاب نشده است':'اینترنت قطع است؛ برای دیدن نقشه فایل MBTiles را انتخاب کنید'}
+function mbHint(on){const h=$('mbHint');if(!h)return;h.style.display=on?'block':'none';if(on&&$('mbHintTxt'))$('mbHintTxt').textContent='اینترنت قطع است و نقشه‌ی MBTiles ذخیره نشده؛ فایل MBTiles را بارگذاری کنید'}
 function mbRender(){
  const i=$('mbInfo');if(!i)return;
  if(!MBL.mb){i.textContent='هنوز نقشه‌ای بارگذاری نشده است.';$('mbImp').disabled=true}
@@ -767,7 +774,10 @@ function mbMake(){
  if(MBL.layer){try{map.removeLayer(MBL.layer);ctl.removeLayer(MBL.layer)}catch(e){}}
  const flip=(MBL.mb.scheme==='xyz')!==(mbLS.get('mbt_flip')==='1');
  MBL.layer=MBT.makeLayer(MBL.mb,{opacity:+mbLS.get('mbt_op')||1,flip});
- MBL.layer.setZIndex(3);MBL.layer.addTo(map);ctl.addOverlay(MBL.layer,'نقشه MBTiles')}
+ MBL.layer.setZIndex(3);MBL.autoOn=false;
+ /* با اینترنت فعال، MBTiles انتخاب‌شده نیست (از کنترل لایه‌ها قابل روشن‌کردن است)؛ بدون اینترنت خودکار انتخاب می‌شود */
+ if(!navigator.onLine){MBL.layer.addTo(map);MBL.autoOn=true}
+ ctl.addOverlay(MBL.layer,'نقشه MBTiles')}
 const mbTileB=(z,x,row,flip)=>{const n=Math.pow(2,z),y=flip?row:n-1-row,lon=v=>v/n*360-180,lat=v=>Math.atan(Math.sinh(Math.PI*(1-2*v/n)))*180/Math.PI;return[[lat(y+1),lon(x)],[lat(y),lon(x+1)]]};
 function mbRedraw(){setTimeout(()=>{if(MBL.layer&&map.hasLayer(MBL.layer)){try{MBL.layer.redraw()}catch(e){}}},80)}
 /* نمایش فوری: نما را روی داده‌ی فایل می‌برد و زوم را داخل بازه‌ی فایل نگه می‌دارد (بدون نیاز به کلیک «موقعیت من») */
@@ -792,8 +802,9 @@ function mbAuto(){
  const off=!navigator.onLine;
  if(MBL.mb&&MBL.layer&&off){
   baseList.forEach(d=>{const l=baseL[d.id];if(l&&map.hasLayer(l)){map.removeLayer(l);if(!MBL.hid.includes(d.id))MBL.hid.push(d.id)}});
-  if(!map.hasLayer(MBL.layer))MBL.layer.addTo(map);
+  if(!map.hasLayer(MBL.layer)){MBL.layer.addTo(map);MBL.autoOn=true}
   mbEnsure()}
+ else if(MBL.layer&&!off&&MBL.autoOn){try{map.removeLayer(MBL.layer)}catch(e){}MBL.autoOn=false;MBL.hid.forEach(id=>{const l=baseL[id];if(l&&!map.hasLayer(l))l.addTo(map)});MBL.hid=[];mbRedraw()}
  else if(MBL.hid.length&&(!off||!MBL.mb)){MBL.hid.forEach(id=>{const l=baseL[id];if(l&&!map.hasLayer(l))l.addTo(map)});MBL.hid=[];mbRedraw()}
  mbHint(off&&!MBL.mb)}
 addEventListener('offline',mbAuto);addEventListener('online',mbAuto);
@@ -807,7 +818,7 @@ $('mbPick').onclick=()=>{$('mbFile').value='';$('mbFile').click()};
 $('mbHintBtn').onclick=()=>$('mbPick').onclick();
 $('mbFile').onchange=async e=>{
  const f=e.target.files[0];if(!f)return;
- try{toast('در حال خواندن فهرست فایل ...',2500);await mbUse(f,'direct',f.name);toast('نقشه بارگذاری شد',3000)}
+ try{toast('در حال خواندن فهرست فایل ...',2500);await mbUse(f,'direct',f.name);toast(navigator.onLine?'نقشه بارگذاری شد؛ با اینترنت فعال از «کنترل لایه‌ها» قابل انتخاب است':'نقشه بارگذاری شد',5000)}
  catch(err){toast('❌ '+err.message,9000)}};
 $('mbFit').onclick=()=>{if(!MBL.mb)return toast('ابتدا فایل MBTiles را انتخاب کنید');mbFit()};
 $('mbOp').oninput=e=>{mbLS.set('mbt_op',e.target.value);if(MBL.layer)MBL.layer.setOpacity(+e.target.value)};
@@ -2713,7 +2724,7 @@ async function idRun(){
  const my=++idm.run;idm.phase='result';idm.r=r;$('idRun').disabled=true;
  if(idm.mk&&idm.mk.dragging)idm.mk.dragging.disable();
  map.getContainer().style.cursor='';$('cross').style.display='none';
- const c=gCenter(srcG),pr=gProj(c[0],c[1]),A=gParts(srcG,pr),only=$('idOn').checked,items=[];
+ const c=gCenter(srcG),pr=gProj(c[0],c[1]),A=gParts(srcG,pr),only=false,items=[];
  let n=0,tot=0;layers.forEach(L_=>{if(!L_.res&&(!only||L_.on))tot+=L_.geo.features.length});
  $('idRes').textContent='در حال جستجو ...';
  try{
@@ -2738,7 +2749,7 @@ async function idRun(){
  try{const b=zl?zl.getBounds():L.latLngBounds(P);const sh=Math.min($('sId').offsetHeight+130,innerHeight*.6);map.fitBounds(b,{paddingTopLeft:[20,70],paddingBottomRight:[20,sh],maxZoom:19})}catch(e){}
  idRender(zone?false:true);
  idm.resL=null;idm.pend=null;
- idm.resP=idBuild(t,srcG,r,zone,items).then(pd=>{if(idm.run===my){idm.pend=pd;idShowTable()}return pd}).catch(e=>{toast('ساخت جدول نتیجه ممکن نشد: '+e.message,5000);return null})}
+ idm.resP=idBuild(t,srcG,r,zone,items).then(pd=>{if(idm.run===my){idm.pend=pd}return pd}).catch(e=>{toast('ساخت جدول نتیجه ممکن نشد: '+e.message,5000);return null})}
 async function idBuild(t,srcG,r,zone,items){
  const fx=await userFix(false),when=jalali(),tn={point:'نقطه و شعاع',line:'خط و فاصله دو طرف',poly:'چندضلعی'}[t],by={};
  items.forEach(it=>{by[it.L_.name]=(by[it.L_.name]||0)+1});
@@ -2769,21 +2780,21 @@ function idRender(noZone){
  head.innerHTML=items.length?`<b style="font-size:16px">${items.length}</b> عارضه در <b>${by.size}</b> لایه پیدا شد <span style="color:#666;font-size:12px">(${{point:'شعاع',line:'فاصله دو طرف خط',poly:'حاشیه'}[idm.tool]}: ${fmtD(idm.r)})</span>`:'<b style="color:#a5281b">هیچ عارضه‌ای در این محدوده پیدا نشد</b>';
  el.appendChild(head);
  if(noZone){const w=document.createElement('div');w.style.cssText='font-size:12px;color:#a5281b';w.textContent='نمایش مرز محدوده ممکن نشد، ولی نتیجه محاسبه شده است.';el.appendChild(w)}
- const row=document.createElement('div');row.className='row';
+ const row=document.createElement('div');row.className='bgrid';
  const mk=(t,c,fn)=>{const b=document.createElement('button');b.className='btn '+c;b.textContent=t;b.onclick=fn;row.appendChild(b);return b};
- if(items.length)mk('نمایش همه روی نقشه','g',idAll);
+ if(items.length)mk('🗺 نمایش همه','g',idAll);
  mk('حذف علامت‌ها','g',()=>{idm.hl.clearLayers();idm.selectedItem=null;el.querySelectorAll('.idrow.sel').forEach(x=>x.classList.remove('sel'))});
- mk('پاک / رسم جدید','r',()=>{idReset();idInfo()});
+ mk('🗑 پاک / جدید','r',()=>{idReset();idInfo()});
  el.appendChild(row);
- const row2=document.createElement('div');row2.className='row';
- const tb=document.createElement('button');tb.className='btn g';tb.textContent='📋 جدول مشخصات نتیجه';
+ const row2=document.createElement('div');row2.className='bgrid'+(idm.resL?' c2':'');
+ const tb=document.createElement('button');tb.className='btn';tb.textContent='📋 نمایش جدول';
  tb.onclick=async()=>{await idm.resP;if(idm.pend){idm.resL?atOpen(idm.resL,'sId'):idShowTable()}else toast('جدول هنوز آماده نشد')};
  row2.appendChild(tb);
- if(!idm.resL){const ab=document.createElement('button');ab.className='btn';ab.textContent='➕ افزودن نتیجه به لایه‌ها';
+ if(!idm.resL){const ab=document.createElement('button');ab.className='btn';ab.textContent='➕ افزودن به لایه‌ها';
   ab.onclick=async()=>{await idm.resP;idCommit()};row2.appendChild(ab)}
- const eb=document.createElement('button');eb.className='btn';eb.textContent='خروجی / ذخیره نتیجه (GPKG، GeoJSON، CSV ...)';
+ const eb=document.createElement('button');eb.className='btn g';eb.textContent='💾 خروجی';
  eb.onclick=async()=>{await idm.resP;const L_=idm.resL||idCommit();if(!L_)return;exportResult(L_)};
- row2.appendChild(eb);el.appendChild(row2);
+ row2.appendChild(eb);el.insertBefore(row2,row);
  const groups=[...by.entries()].sort((a,b)=>a[1][0].d-b[1][0].d),LIM=150;
  groups.forEach(([L_,arr],gi)=>{
   const d=document.createElement('details');d.className='idg';if(gi===0||groups.length<=3)d.open=true;
@@ -4235,7 +4246,7 @@ function uiBuild(){
  ['bR','bE','bFx','bS','bB','bPx','bSet','bGd'].forEach(id=>{const b=$(id);if(b){b.classList.add('tile');grid.appendChild(b)}});
  ['bL','bMk','bI','bT'].forEach(id=>bar.appendChild($(id)));
  bar.appendChild($('bMore'))}
-const APP_VER='1.05.42'; /* major.minor.counter — the last number grows by 1 with every change */
+const APP_VER='1.05.43'; /* major.minor.counter — the last number grows by 1 with every change */
 $('verLbl').textContent='ژئونگار — نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 $('bMore').onclick=()=>openSheet('sMore');
 $('bFx').onclick=()=>openSheet('sFix');$('bPx').onclick=()=>openSheet('sPrx');$('bSet').onclick=()=>openSheet('sSet');$('bGd').onclick=()=>openSheet('sGuide');
@@ -5029,20 +5040,29 @@ function sjFields(){}
  const d0=slDef();if(d0.locP)$('slP').value=d0.locP;
  if(Array.isArray(d0.joinPs)&&d0.joinPs.length)document.querySelectorAll('#sjPc input[data-p]').forEach(i=>i.checked=d0.joinPs.includes(i.dataset.p));
  if(d0.locD)$('slD').value=d0.locD;if(d0.joinD)$('sjD').value=d0.joinD;
- if(d0.pre)$('sjPre').value=d0.pre;if(d0.jout)$('sjOut').value=d0.jout;
+ 
 })();
 /* ---- tool switching ---- */
+function slScopeUpd(apply){
+ const cb=$('slScope'),inf=$('slScopeInfo');if(!cb||!inf)return;
+ const ok=!!idm.didIdentify&&idm.items.length>0;cb.disabled=!ok;
+ if(!ok){inf.textContent='شناسایی هنوز اجرا نشده است؛ کل لایه بررسی می‌شود';return}
+ const by=new Set(idm.items.map(x=>x.L_.id)),it=idm.selectedItem;
+ inf.textContent=it?'ردیف انتخاب‌شده: «'+fLabel(it.f)+'» از لایه‌ی «'+it.L_.name+'»':idm.items.length+' عارضه از '+by.size+' لایه در محدوده‌ی شناسایی';
+ if(apply&&cb.checked){
+  const L0=it?it.L_:(by.size===1?idm.items[0].L_:null);
+  if(L0)['saL','slA','sjA'].forEach(id=>{const e=$(id);if(e&&[...e.options].some(o=>o.value===String(L0.id)))e.value=String(L0.id)})}}
 function slToolSet(t){
  slq.tool=t;slq.pend=null;slSave({tool:t});
  document.querySelectorAll('#slTool button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
  $('slAttr').hidden=t!=='attr';$('slLoc').hidden=t!=='loc';$('slJoin').hidden=t!=='join';
- $('slHint').textContent=SL_HINT[t];slDistVis();slMsg('')}
+ $('slHint').textContent=SL_HINT[t];slDistVis();slMsg('');slScopeUpd(false)}
 function slDistVis(){$('slDistRow').hidden=$('slP').value!=='distance';$('sjDistRow').hidden=!document.querySelector('#sjPc input[data-p="distance"]').checked}
 function idTabSet(t){
  idm.tab=t;
  document.querySelectorAll('#idTab button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
  $('idPaneId').hidden=t!=='id';$('idPaneSel').hidden=t!=='sel';
- if(t==='sel'){map.getContainer().style.cursor='';if(!$('saExpr').value.trim())slq.man=false;slFill(true);slToolSet(slq.tool);if(!$('saRows').children.length)saAddRow()}
+ if(t==='sel'){map.getContainer().style.cursor='';if(!$('saExpr').value.trim())slq.man=false;slFill(true);slToolSet(slq.tool);if(!$('saRows').children.length)saAddRow();slScopeUpd(true)}
  else if(idm.active)map.getContainer().style.cursor=idm.phase==='draw'?'crosshair':''}
 $('idTab').onclick=e=>{const b=e.target.closest('button');if(b)idTabSet(b.dataset.t)};
 $('slTool').onclick=e=>{const b=e.target.closest('button');if(b)slToolSet(b.dataset.t)};
@@ -5068,11 +5088,11 @@ function slPrepare(outs,note){
  const h=document.createElement('div');h.style.cssText='font-size:14px;margin:8px 0 4px';
  h.innerHTML=`<b style="font-size:16px">${n}</b> عارضه ${note?esc(note):''}.`+(outs.length>1?`<br>${outs.length} لایه‌ی خروجی آماده است (یکی برای هر ستون): ${outs.map(o=>'«'+esc(o.tag)+'»').join('، ')}`:'')+`<div style="font-size:12px;color:var(--mt,#555);margin-top:4px">اجرا انجام شد؛ هنوز لایه‌ای ساخته نشده است. اول «جدول مشخصات (پیش‌نمایش)» را ببینید و بعد تصمیم بگیرید.</div>`;
  el.appendChild(h);
- const row=document.createElement('div');row.className='row';
+ const row=document.createElement('div');row.className='bgrid';
  const mk=(t,c,fn)=>{const b=document.createElement('button');b.type='button';b.className='btn '+c;b.textContent=t;b.onclick=fn;row.appendChild(b)};
- mk('📋 جدول مشخصات (پیش‌نمایش)','g',slPreview);
- mk('➕ افزودن خروجی به لایه‌ها','',slCommit);
- mk('رد کردن نتیجه','g',()=>{slq.pend=null;slMsg('')});
+ mk('📋 نمایش جدول','',slPreview);
+ mk('➕ افزودن به لایه‌ها','',slCommit);
+ mk('✖ رد کردن','g',()=>{slq.pend=null;slMsg('')});
  el.appendChild(row)}
 /* preview the waiting result in the attribute-table page WITHOUT making a layer */
 function slPreview(){
@@ -5093,12 +5113,12 @@ function slCommit(){
  const h=document.createElement('div');h.style.cssText='font-size:14px;margin:8px 0 4px';
  h.innerHTML=Rs.length===1?`لایه‌ی «<b>${esc(Rs[0].name)}</b>» (${Rs[0].geo.features.length} عارضه) در منوی «لایه‌ها» ساخته شد.`:`<b>${Rs.length}</b> لایه در منوی «لایه‌ها» ساخته شد:<br>${Rs.map(R=>'• '+esc(R.name)).join('<br>')}`;
  el.appendChild(h);
- const row=document.createElement('div');row.className='row';
+ const row=document.createElement('div');row.className='bgrid c2';
  const mk=(t,c,fn)=>{const b=document.createElement('button');b.type='button';b.className='btn '+c;b.textContent=t;b.onclick=fn;row.appendChild(b)};
- mk('زوم روی نتیجه','g',fit);
- mk('جدول مشخصات','g',()=>atOpen(Rs[0]));
- mk('خروجی / ذخیره (GPKG، GeoJSON، CSV ...)','',()=>{svSel.clear();Rs.forEach(R=>{svSel.add(R.id);svSeen.add(R.id)});$('sSave').classList.remove('show');openSheet('sSave')});
- mk('منوی لایه‌ها','g',()=>openSheet('sLayers'));
+ mk('🔍 زوم روی نتیجه','g',fit);
+ mk('📋 جدول مشخصات','g',()=>atOpen(Rs[0]));
+ mk('💾 خروجی / ذخیره','',()=>{svSel.clear();Rs.forEach(R=>{svSel.add(R.id);svSeen.add(R.id)});$('sSave').classList.remove('show');openSheet('sSave')});
+ mk('📚 منوی لایه‌ها','g',()=>openSheet('sLayers'));
  el.appendChild(row)}
 const slYield=()=>new Promise(z=>setTimeout(z));
 function slBusy(on){$('slRun').disabled=on;$('slClr').style.display=on?'':'none'}
@@ -5165,8 +5185,8 @@ async function sjRun(){
  if(!preds.length)return slMsg('حداقل یک رابطه‌ی مکانی را انتخاب کنید.',true);
  const dist=preds.includes('distance')?slDistVal('sjD'):0;
  if(preds.includes('distance')&&!(dist>=0))return slMsg('فاصله را (به متر) درست وارد کنید.',true);
- const pre=$('sjPre').value.trim(),oname=$('sjOut').value.trim()||'اتصال مکانی';
- slSave({pre,jout:oname,joinD:$('sjD').value,joinPs:preds});
+ const pre='b_',oname='اتصال مکانی';
+ slSave({joinD:$('sjD').value,joinPs:preds});
  const my=++slq.run;slBusy(true);slMsg('در حال آماده‌سازی اتصال مکانی ...');await slYield();
  let M;try{M=slMatcher(LA.geo.features,LB.geo.features,preds,dist)}
  catch(e){slBusy(false);return slMsg('خطا در آماده‌سازی رابطه‌ی مکانی: '+e.message,true)}
