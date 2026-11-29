@@ -267,6 +267,7 @@ html[data-theme=dark] .pill,html[data-theme=dark] button.pill{color:#fff}
 #saRows .row{gap:4px;flex-wrap:nowrap}#saRows .row select{flex:1}
 /* v41: join form like QGIS */
 .sjh{font-weight:700;font-size:13px;margin:10px 0 2px}.sjc{font-weight:400;font-size:12px;color:var(--mt,#555)}
+#atAct[hidden]{display:none}
 .sjg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.sjg .chp{border-radius:10px;justify-content:flex-start}
 #sjPv{font-size:12px;color:var(--mt,#555);margin:6px 0 2px;line-height:1.8}
 </style>
@@ -357,6 +358,7 @@ return new Promise(function(r){res=r})}})();
 <label>نام لایه‌ی خروجی<input type="text" id="sjOut" placeholder="اتصال مکانی"></label>
 <div id="sjPv" class="sjh">روش اتصال: هر عارضه از لایه‌ی اول با تمام عوارض منطبق از لایه‌ی دوم جفت می‌شود؛ ویژگی‌های هر دو عارضه در یک رکورد خروجی قرار می‌گیرند. هیچ محاسبه‌ی آماری یا خلاصه‌سازی انجام نمی‌شود. هندسه‌ی خروجی از لایه‌ی اول خواهد بود.</div>
 </div>
+<label style="display:block;font-size:12px;margin:6px 0"><input type="checkbox" id="slScope" checked> فقط عوارض داخل محدوده‌ی شناسایی (اگر شناسایی انجام شده باشد)</label>
 <div class="row"><button type="button" class="btn" id="slRun">اجرا</button><button type="button" class="btn r" id="slClr" style="display:none">توقف</button></div>
 <div id="slRes"></div>
 </div></div>
@@ -471,6 +473,7 @@ return new Promise(function(r){res=r})}})();
 <div id="sGuide" class="sheet"><h3>راهنمای سامانه</h3><iframe id="guideFrame" title="راهنمای سامانه"></iframe></div>
 <div id="sTbl" class="sheet"><h3>جدول مشخصات</h3>
 <div class="row" style="align-items:center;margin-top:8px"><select id="atQc" style="max-width:42%"></select><input type="search" id="atQ" placeholder="متن جستجو ..." style="flex:1;min-width:120px"><span id="atInfo" style="font-size:12px;color:var(--mt,#555)"></span></div>
+<div class="row" id="atAct" hidden style="margin-top:6px"><button type="button" class="btn" id="atAdd">➕ افزودن به لایه‌ها</button><button type="button" class="btn g" id="atRej">رد کردن</button></div>
 <div class="atw" id="atW"></div>
 <div class="row" id="atPg" style="justify-content:center;align-items:center;margin-top:8px"><button type="button" class="btn g" id="atPrev">قبلی</button><span id="atPn" style="font-size:13px"></span><button type="button" class="btn g" id="atNext">بعدی</button></div></div>
 
@@ -2659,7 +2662,7 @@ function idTool(t,keep){
  $('idRL').textContent=ID_LBL[idm.tool];$('idHint').textContent=ID_HINT[idm.tool];
  $('idMe').textContent=idm.tool==='point'?'نقطه = موقعیت من':'افزودن موقعیت من';idInfo()}
 function idReset(){
- idm.run++;idm.pts=[];idm.phase='draw';idm.items=[];idm.selectedItem=null;idm.didIdentify=false;idm.resL=null;idm.resP=null;
+ idm.run++;idm.pts=[];idm.phase='draw';idm.items=[];idm.selectedItem=null;idm.didIdentify=false;idm.resL=null;idm.resP=null;idm.pend=null;
  idm.grp.clearLayers();idm.hl.clearLayers();if(idm.mk){map.removeLayer(idm.mk);idm.mk=null}
  $('idRes').innerHTML='';$('idRun').disabled=false;
  if(idm.active)map.getContainer().style.cursor='crosshair';
@@ -2734,9 +2737,9 @@ async function idRun(){
  if(t==='poly'&&r>0)L.polygon(P,{color:col,weight:2,fillOpacity:0,interactive:false}).addTo(idm.grp);
  try{const b=zl?zl.getBounds():L.latLngBounds(P);const sh=Math.min($('sId').offsetHeight+130,innerHeight*.6);map.fitBounds(b,{paddingTopLeft:[20,70],paddingBottomRight:[20,sh],maxZoom:19})}catch(e){}
  idRender(zone?false:true);
- idm.resL=null;
- idm.resP=idSave(t,srcG,r,zone,items).then(L_=>{if(idm.run===my)idm.resL=L_;return L_}).catch(()=>null)}
-async function idSave(t,srcG,r,zone,items){
+ idm.resL=null;idm.pend=null;
+ idm.resP=idBuild(t,srcG,r,zone,items).then(pd=>{if(idm.run===my){idm.pend=pd;idShowTable()}return pd}).catch(e=>{toast('ساخت جدول نتیجه ممکن نشد: '+e.message,5000);return null})}
+async function idBuild(t,srcG,r,zone,items){
  const fx=await userFix(false),when=jalali(),tn={point:'نقطه و شعاع',line:'خط و فاصله دو طرف',poly:'چندضلعی'}[t],by={};
  items.forEach(it=>{by[it.L_.name]=(by[it.L_.name]||0)+1});
  const summary=Object.keys(by).map(k=>k+': '+by[k]).join(' | ');
@@ -2745,7 +2748,20 @@ async function idSave(t,srcG,r,zone,items){
  const feats=[zf];
  if(t!=='poly')feats.push({type:'Feature',properties:{'نوع':t==='point'?'نقطه مبدأ':'خط مبدأ','تاریخ شمسی':when},geometry:srcG});
  items.forEach(it=>{const ex={'لایه مبدأ':it.L_.name,'نوع عارضه':geoFa(it.f.geometry),'فاصله تا مبدأ (متر)':Math.round(it.d*10)/10},dir=compassFa(it.a,it.b);if(dir)ex['جهت از مبدأ']=dir;feats.push(copyFeat(it.f,ex))});
- return mkResLayer('شناسایی '+tn+' '+when,feats)}
+ return{name:'شناسایی '+tn+' '+when,feats}}
+/* نتیجه‌ی شناسایی فقط پس از تأیید کاربر به لایه‌ها اضافه می‌شود */
+function idShowTable(){
+ const pd=idm.pend;if(!pd||idm.resL)return;
+ atOpen({name:pd.name+' ('+pd.feats.length+' رکورد)',geo:{type:'FeatureCollection',features:pd.feats},lyr:null,preview:true,
+  onCommit:()=>{idCommit();$('sTbl').classList.remove('show');openSheet('sId')},
+  onReject:()=>{$('sTbl').classList.remove('show');openSheet('sId')}},'sId')}
+function idCommit(){
+ if(idm.resL){toast('این نتیجه قبلاً به لایه‌ها اضافه شده است');return idm.resL}
+ const pd=idm.pend;if(!pd){toast('نتیجه‌ای برای افزودن وجود ندارد');return null}
+ const L_=mkResLayer(pd.name,pd.feats);idm.resL=L_;
+ toast('نتیجه به‌عنوان یک لایه به منوی «لایه‌ها» اضافه شد',4000);
+ try{idRender(false)}catch(e){}
+ return L_}
 function idRender(noZone){
  const el=$('idRes'),items=idm.items,by=new Map();el.innerHTML='';
  items.forEach(it=>{if(!by.has(it.L_))by.set(it.L_,[]);by.get(it.L_).push(it)});
@@ -2760,8 +2776,13 @@ function idRender(noZone){
  mk('پاک / رسم جدید','r',()=>{idReset();idInfo()});
  el.appendChild(row);
  const row2=document.createElement('div');row2.className='row';
+ const tb=document.createElement('button');tb.className='btn g';tb.textContent='📋 جدول مشخصات نتیجه';
+ tb.onclick=async()=>{await idm.resP;if(idm.pend){idm.resL?atOpen(idm.resL,'sId'):idShowTable()}else toast('جدول هنوز آماده نشد')};
+ row2.appendChild(tb);
+ if(!idm.resL){const ab=document.createElement('button');ab.className='btn';ab.textContent='➕ افزودن نتیجه به لایه‌ها';
+  ab.onclick=async()=>{await idm.resP;idCommit()};row2.appendChild(ab)}
  const eb=document.createElement('button');eb.className='btn';eb.textContent='خروجی / ذخیره نتیجه (GPKG، GeoJSON، CSV ...)';
- eb.onclick=async()=>{const L_=idm.resL||await idm.resP;if(!L_)return toast('نتیجه هنوز آماده نشد؛ چند ثانیه صبر کنید');exportResult(L_)};
+ eb.onclick=async()=>{await idm.resP;const L_=idm.resL||idCommit();if(!L_)return;exportResult(L_)};
  row2.appendChild(eb);el.appendChild(row2);
  const groups=[...by.entries()].sort((a,b)=>a[1][0].d-b[1][0].d),LIM=150;
  groups.forEach(([L_,arr],gi)=>{
@@ -2779,7 +2800,7 @@ function idRender(noZone){
   if(arr.length>LIM){const m=document.createElement('div');m.style.cssText='padding:6px 10px;font-size:12px;color:#666';m.textContent=`فقط ${LIM} مورد نزدیک‌تر نمایش داده شد؛ فهرست کامل در خروجی نتیجه موجود است.`;d.appendChild(m)}
   el.appendChild(d)});
  const nt=document.createElement('div');nt.style.cssText='font-size:11px;color:#666;margin-top:6px';
- nt.textContent='نتیجه به‌صورت یک لایه (خاموش) در «لایه‌ها» و بخش «نتایج تحلیل» منوی ذخیره ثبت شد. فاصله‌ها با تقریب مسطح محلی محاسبه می‌شوند (خطا کمتر از ۱٪ برای فاصله‌های معمول، دقت مختصات داده‌ها محدودکننده است).';
+ nt.textContent=(idm.resL?'نتیجه به‌صورت یک لایه (خاموش) در «لایه‌ها» ثبت شد. ':'نتیجه هنوز لایه نشده است؛ پس از بررسی جدول، «افزودن به لایه‌ها» را بزنید. ')+'فاصله‌ها با تقریب مسطح محلی محاسبه می‌شوند (خطا کمتر از ۱٪ برای فاصله‌های معمول، دقت مختصات داده‌ها محدودکننده است).';
  el.appendChild(nt)}
 const HLC='#ff1493',hlStyle={color:HLC,weight:6,opacity:.95,fillColor:HLC,fillOpacity:.3},hlPt=(f,ll)=>L.circleMarker(ll,{radius:13,color:HLC,weight:5,fillColor:'#fff',fillOpacity:.5});
 function idSelect(it){
@@ -4924,8 +4945,8 @@ const slq={tool:slDef().tool||'attr',run:0,pend:null,resL:null,sig:'',man:false}
 const SL_PRED=[['intersects','برخورد / اشتراک دارد (Intersect)'],['contains','شامل می‌شود (Contain)'],['within','داخل است (Within)'],['touches','مماس است (Touch)'],['crosses','عبور می‌کند (Cross)'],['overlaps','هم‌پوشانی دارد (Overlap)'],['equals','برابر است (Equal)'],['disjoint','جدا است / برخورد ندارد (Disjoint)'],['distance','در فاصله‌ی مشخص است (Within distance)']];
 const SL_OPS=[['=','=  مساوی'],['<>','<>  نامساوی'],['>','>  بزرگ‌تر'],['<','<  کوچک‌تر'],['>=','≥  بزرگ‌تر یا مساوی'],['<=','≤  کوچک‌تر یا مساوی'],['LIKE','LIKE  شامل متن'],['NOT LIKE','NOT LIKE  شامل نباشد'],['IN','IN  یکی از (با ویرگول)'],['NOT IN','NOT IN  هیچ‌کدام از'],['NULL','خالی است'],['NNULL','خالی نیست']];
 const SL_HINT={
- attr:'یک یا چند شرط روی ستون‌های لایه بسازید (یا فرمول را مستقیم بنویسید). اگر شناسایی اجرا شده باشد، فقط عارضه‌ای بررسی می‌شود که صریحاً از فهرست شناسایی انتخاب کرده‌اید.',
- loc:'عوارض لایه‌ی اول که با لایه‌ی دوم رابطه‌ی مکانی انتخاب‌شده را دارند پیدا می‌شوند. اگر شناسایی اجرا شده باشد، فقط عارضه‌ی انتخاب‌شده از فهرست شناسایی پردازش می‌شود؛ بدون انتخاب ردیف، خروجی انتخابی ساخته نمی‌شود.',
+ attr:'یک یا چند شرط روی ستون‌های لایه بسازید (یا فرمول را مستقیم بنویسید). اگر شناسایی اجرا شده باشد، فقط عوارض داخل محدوده‌ی شناسایی (یا ردیف انتخاب‌شده) بررسی می‌شوند؛ این گزینه قابل خاموش‌کردن است.',
+ loc:'عوارض لایه‌ی اول که با لایه‌ی دوم رابطه‌ی مکانی انتخاب‌شده را دارند پیدا می‌شوند. اگر شناسایی اجرا شده باشد، فقط عوارض داخل محدوده‌ی شناسایی (یا ردیف انتخاب‌شده) پردازش می‌شوند.',
  join:'دو لایه را انتخاب کنید و رابطه‌ی مکانی را مشخص کنید. هر عارضه‌ی لایه‌ی اول با تمام عوارض منطبق لایه‌ی دوم جفت می‌شود؛ ویژگی‌های هر دو لایه بدون خلاصه‌سازی به خروجی منتقل می‌شوند.'
 };
 const slMsg=(m,bad)=>{const el=$('slRes');el.innerHTML='';if(!m)return;const d=document.createElement('div');d.style.cssText='font-size:13px;margin:6px 0;color:'+(bad?'#a5281b':'inherit');d.textContent=m;el.appendChild(d)};
@@ -5043,7 +5064,7 @@ function slPrepare(outs,note){
  const el=$('slRes');el.innerHTML='';
  const n=outs.length?outs[0].feats.length:0;
  if(!n){slMsg('هیچ عارضه‌ای با این شرط/رابطه انتخاب نشد؛ شرط، لایه‌ها یا رابطه‌ی مکانی را بررسی کنید.',true);return}
- slq.pend=outs;
+ slq.pend=outs;if(slq.scopeNote)note=(note||'')+slq.scopeNote;
  const h=document.createElement('div');h.style.cssText='font-size:14px;margin:8px 0 4px';
  h.innerHTML=`<b style="font-size:16px">${n}</b> عارضه ${note?esc(note):''}.`+(outs.length>1?`<br>${outs.length} لایه‌ی خروجی آماده است (یکی برای هر ستون): ${outs.map(o=>'«'+esc(o.tag)+'»').join('، ')}`:'')+`<div style="font-size:12px;color:var(--mt,#555);margin-top:4px">اجرا انجام شد؛ هنوز لایه‌ای ساخته نشده است. اول «جدول مشخصات (پیش‌نمایش)» را ببینید و بعد تصمیم بگیرید.</div>`;
  el.appendChild(h);
@@ -5082,23 +5103,19 @@ function slCommit(){
 const slYield=()=>new Promise(z=>setTimeout(z));
 function slBusy(on){$('slRun').disabled=on;$('slClr').style.display=on?'':'none'}
 
-/* If the user has run Identify and selected a result row, constrain selection/analysis to that exact feature.
-   If Identify has results but no row is selected, do not silently select all identified features. */
+/* محدوده‌ی شناسایی: اگر شناسایی اجرا شده و گزینه‌ی محدودسازی روشن باشد، ورودی همان عوارض شناسایی‌شده‌ی لایه است
+   (یا فقط عارضه‌ی انتخاب‌شده از فهرست). اگر عارضه‌ای از این لایه در محدوده نبود، کل لایه استفاده می‌شود و پیام می‌آید. */
 function slScopedFeatures(L_){
- if(idm.didIdentify){
+ slq.scopeNote='';
+ const cb=$('slScope');
+ if(idm.didIdentify&&cb&&cb.checked){
   const it=idm.selectedItem;
-  if(!it||!it.L_||it.L_.id!==L_.id)return [];
-  return [it.f];
- }
- return L_.geo.features;
-}
-function slScopeCheck(L_){
- if(!idm.didIdentify)return false;
- const it=idm.selectedItem;
- if(!it)return (slMsg('ابتدا در فهرست «شناسایی» روی یک عارضه کلیک و آن را انتخاب کنید؛ انتخاب خودکار همه‌ی عوارض غیرفعال است.',true),true);
- if(!it.L_||it.L_.id!==L_.id)return (slMsg('لایه‌ی انتخاب‌شده در فهرست شناسایی با لایه‌ی اول این عملیات یکسان نیست؛ لایه‌ی درست را انتخاب کنید.',true),true);
- return false;
-}
+  if(it&&it.L_&&it.L_.id===L_.id){slq.scopeNote=' (فقط عارضه‌ی انتخاب‌شده در شناسایی)';return [it.f]}
+  const own=idm.items.filter(x=>x.L_&&x.L_.id===L_.id).map(x=>x.f);
+  if(own.length){slq.scopeNote=' (فقط '+own.length+' عارضه‌ی داخل محدوده‌ی شناسایی)';return own}
+  slq.scopeNote=' (در محدوده‌ی شناسایی عارضه‌ای از این لایه نبود؛ کل لایه بررسی شد)'}
+ return L_.geo.features}
+function slScopeCheck(L_){return false}
 /* ---- run: Select By Attribute ---- */
 async function saRun(){
  const L_=slL($('saL'));if(!L_)return toast('لایه‌ای انتخاب نشده است');
@@ -5240,6 +5257,7 @@ function atRender(){
  $('atPg').style.display=pages>1?'':'none'}
 function atOpen(L_,from){
  AT.L=L_;AT.cols=atCols(L_);AT.q='';AT.qc=-1;AT.pg=0;AT.sort=null;$('atQ').value='';
+ $('atAct').hidden=!L_.onCommit;
  $('atQc').innerHTML='<option value="-1">همه‌ی ستون‌ها</option>'+AT.cols.map((c,j)=>`<option value="${j}">${esc(c)}</option>`).join('');
  const tt=$('sTbl').querySelector('.shd .ttl');if(tt)tt.textContent=(L_.preview?'پیش‌نمایش خروجی (هنوز در لایه‌ها نیست) — ':'جدول مشخصات — ')+L_.name;
  atView();atRender();
@@ -5268,6 +5286,8 @@ $('atQc').onchange=()=>{AT.qc=+$('atQc').value;AT.pg=0;atView();atRender()};
 $('atQ').oninput=()=>{clearTimeout(_atT);_atT=setTimeout(()=>{AT.q=$('atQ').value;AT.pg=0;atView();atRender()},250)};
 $('atPrev').onclick=()=>{AT.pg--;atRender();$('atW').scrollTop=0};
 $('atNext').onclick=()=>{AT.pg++;atRender();$('atW').scrollTop=0};
+$('atAdd').onclick=()=>{const L_=AT.L;if(L_&&L_.onCommit)L_.onCommit()};
+$('atRej').onclick=()=>{const L_=AT.L;if(L_&&L_.onReject)L_.onReject()};
 
 /* ---------- PWA ---------- */
 (async()=>{
