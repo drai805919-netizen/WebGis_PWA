@@ -7,8 +7,8 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#087fbd">
 <script>try{var __t=JSON.parse(localStorage.getItem("webgis_settings")||"{}").theme,__h=new Date().getHours();document.documentElement.dataset.theme=(__t==="dark"||(__t==="auto"&&(__h<6||__h>=18)))?"dark":"light"}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.45">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.45">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.47">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.47">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.45">
 <link rel="stylesheet" href="lib/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'">
 <style>
@@ -26,8 +26,11 @@ button.pill{border:0;font:inherit;font-size:12px;color:var(--pri);font-weight:70
 .ib{width:36px;height:36px;flex:none;border:1px solid var(--bd);border-radius:9px;background:#fff;color:var(--pri);display:flex;align-items:center;justify-content:center;padding:0}
 #cross{position:absolute;top:50%;left:50%;z-index:400;width:22px;height:22px;margin:-11px 0 0 -11px;pointer-events:none}
 #mkCenterPin{display:none;position:absolute;left:50%;top:50%;z-index:430;transform:translate(-50%,-100%);pointer-events:none;font-size:34px;filter:drop-shadow(0 2px 3px #fff)}
-#mkPickDock{display:none;position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 116px);z-index:650;gap:8px;justify-content:center;align-items:center;background:rgba(255,255,255,.96);padding:10px;border-radius:14px;box-shadow:0 2px 14px #0003}
-#mkPickDock .btn{flex:1;min-height:44px}
+#mkPickDock{display:none;position:absolute;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 116px);z-index:650;flex-direction:column;gap:8px;background:rgba(255,255,255,.97);padding:10px;border-radius:14px;box-shadow:0 2px 14px #0003}
+#mkPickStatus{width:100%;text-align:center;font-size:13px;font-weight:700;color:#243447}
+#mkPickDock .mkPickActions{display:flex;flex-wrap:wrap;gap:7px;width:100%}
+#mkPickDock .btn{flex:1 1 42%;min-height:44px}
+#mkPickDock .btn:disabled{opacity:.45}
 #mkPickBar{margin:8px 0}
 #mkCount{font-size:13px;font-weight:700;margin:5px 0}
 
@@ -292,6 +295,22 @@ details.opd{margin:6px 0;font-size:12px;color:var(--mt,#555);line-height:1.9}
 .sjg .chp{font-size:12px;padding:7px 8px}
 .sjg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.sjg .chp{border-radius:10px;justify-content:flex-start}
 #sjPv{font-size:12px;color:var(--mt,#555);margin:6px 0 2px;line-height:1.8}
+
+/* ---------- Animated startup screen ---------- */
+#startupSplash{position:fixed;inset:0;z-index:20000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:radial-gradient(circle at 50% 42%,#f8fffd 0,#eaf5f2 48%,#dcebe7 100%);opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+#startupSplash.done{opacity:0;visibility:hidden;pointer-events:none}
+#startupBrand{font-size:clamp(28px,7vw,42px);font-weight:900;letter-spacing:-1px;color:#17594a;opacity:0;transform:translateY(8px);animation:brandReveal .9s ease .12s forwards;text-shadow:0 2px 14px #1f6f5c22}
+#startupLogoWrap{width:clamp(132px,34vw,176px);height:clamp(132px,34vw,176px);position:relative;display:grid;place-items:center;margin-top:2px}
+#startupLogoWrap:before,#startupLogoWrap:after{content:"";position:absolute;inset:7%;border:3px solid rgba(31,111,92,.14);border-radius:50%;transform:scale(.72);opacity:.2;animation:ringBuild 1.65s ease-in-out .1s infinite alternate}
+#startupLogoWrap:after{inset:-3%;border-width:2px;animation-delay:.35s}
+#startupLogo{width:84%;height:84%;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 5px 8px #17594a22);animation:logoTurn 2.4s cubic-bezier(.45,.05,.55,.95) infinite}
+#startupCaption{font-size:12px;color:#52756b;letter-spacing:.2px;opacity:0;animation:captionIn .7s ease .75s forwards}
+@keyframes brandReveal{to{opacity:1;transform:translateY(0)}}
+@keyframes logoTurn{0%{transform:rotate(0) scale(.94);filter:drop-shadow(0 2px 3px #17594a22)}50%{transform:rotate(180deg) scale(1);filter:drop-shadow(0 5px 12px #087fbd55)}100%{transform:rotate(360deg) scale(.94);filter:drop-shadow(0 2px 3px #17594a22)}}
+@keyframes ringBuild{0%{transform:scale(.72);opacity:.18;border-color:rgba(31,111,92,.18);box-shadow:0 0 0 0 rgba(31,111,92,0)}100%{transform:scale(1);opacity:.9;border-color:rgba(8,127,189,.72);box-shadow:0 0 18px rgba(8,127,189,.2)}}
+@keyframes captionIn{to{opacity:.85}}
+@media(prefers-reduced-motion:reduce){#startupBrand,#startupCaption{animation:none;opacity:1;transform:none}#startupLogo{animation:none}#startupLogoWrap:before,#startupLogoWrap:after{animation:none;opacity:.65;transform:scale(1)}}
+
 </style>
 <script>
 /* v22: promise-based confirm dialog (replaces native confirm: no site title, Persian buttons) */
@@ -308,7 +327,23 @@ return new Promise(function(r){res=r})}})();
 
 </head>
 <body>
-<div id="map"></div><div id="cross"></div><div id="mkCenterPin" aria-hidden="true">📍</div><div id="mkPickDock"><button class="btn" id="mkPickOk">تأیید مکان / رأس</button><button class="btn r" id="mkPickCancel">انصراف</button></div>
+<div id="startupSplash" role="status" aria-label="در حال آماده‌سازی ژئونگار">
+ <div id="startupBrand">ژئونگار</div>
+ <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=1.05.47" alt="نشان ژئونگار"></div>
+ <div id="startupCaption">سامانه اطلاعات مکانی</div>
+</div>
+
+<div id="map"></div><div id="cross"></div><div id="mkCenterPin" aria-hidden="true">📍</div>
+<div id="mkPickDock" aria-label="ابزار انتخاب و ترسیم">
+ <div id="mkPickStatus">نشانگر مرکزی را روی محل موردنظر قرار دهید</div>
+ <div class="mkPickActions">
+  <button class="btn" id="mkPickOk">✔ ثبت مکان / رأس</button>
+  <button class="btn g" id="mkPickUndo" style="display:none">↩ برگشت رأس</button>
+  <button class="btn g" id="mkPickClear" style="display:none">پاک کردن</button>
+  <button class="btn" id="mkPickFinish" style="display:none" disabled>✔ پایان ترسیم</button>
+  <button class="btn r" id="mkPickCancel">لغو ترسیم</button>
+ </div>
+</div>
 <div id="top"><button class="ib" id="tSearch" aria-label="جستجو"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>جستجو در لایه‌ها</span></button><span id="net" class="pill">آنلاین</span><span id="gps" class="pill off">GPS خاموش</span><button id="inst" class="pill" hidden>نصب برنامه</button><span id="zm" class="pill">زوم</span></div>
 <div id="toast"></div>
 
@@ -2888,7 +2923,7 @@ function csvOf(sel){
 
 
 /* ---------- Markers ---------- */
-let userL=null,editL=null,mPhoto=null,mkMode=false,pend=null;
+let userL=null,editL=null,mPhoto=null,mkMode=false,pend=null,mkPoint=null;
 let addBusy=false;
 async function addMarker(lat,lon){
  const name=$('mName').value.trim();
@@ -2905,7 +2940,7 @@ async function addMarker(lat,lon){
  if(!userL.on){userL.on=true;userL.lyr.addTo(map)}
  userL.geo.features.push(f);rebuild(userL);
  $('mName').value='';$('mDesc').value='';mkColsClear();clearPhoto();
- setMk(false);$('sMark').classList.remove('show');toast('«'+name+'» در لایه‌ی نشانگرهای من ثبت شد',4000)}
+ mkPoint=null;setMk(false);$('sMark').classList.remove('show');toast('«'+name+'» در لایه‌ی نشانگرهای من ثبت شد',4000)}
 async function saveLine(){
  if(ln.pts.length<2)return toast('حداقل دو رأس برای خط لازم است');
  const name=$('mName').value.trim();if(!name)return toast('ابتدا نام خط را وارد کنید');
@@ -2951,31 +2986,66 @@ function rmPend(){if(pend){map.removeLayer(pend);pend=null}}
 let mkPicking=false;
 let ln={pts:[],grp:L.layerGroup(),shape:null,mks:[]};
 function lnReset(){ln.pts=[];ln.grp.clearLayers();ln.shape=null;ln.mks=[];try{map.removeLayer(ln.grp)}catch(e){}}
+function mkPickDockUI(){
+ const n=mkType==='ln'?ln.pts.length:mkType==='pg'?pg.pts.length:0;
+ const isPoint=mkType==='pt';
+ $('mkPickStatus').textContent=isPoint
+  ?'نقشه را حرکت دهید تا نشانگر مرکزی روی محل دقیق قرار بگیرد.'
+  :`رأس‌های انتخاب‌شده: ${n} — نقشه را حرکت دهید و «ثبت رأس» را بزنید.`;
+ $('mkPickOk').textContent=isPoint?'✔ تأیید مکان':'＋ ثبت رأس';
+ $('mkPickOk').style.display='';
+ $('mkPickUndo').style.display=isPoint?'none':'';
+ $('mkPickClear').style.display=isPoint?'none':'';
+ $('mkPickFinish').style.display=isPoint?'none':'';
+ $('mkPickUndo').disabled=n===0;
+ $('mkPickClear').disabled=n===0;
+ $('mkPickFinish').disabled=n<(mkType==='ln'?2:3);
+ $('mkPickFinish').textContent=mkType==='ln'?'✔ پایان خط':'✔ پایان چندضلعی';
+}
 function mkPickStart(){
  if(!mkMode)return;
+ if(mkType==='pt'&&mkPoint)mkPoint=null;
  mkPicking=true;
- $('sMark').classList.remove('show');$('bar').style.display='none';
- $('cross').style.display='none';$('mkCenterPin').style.display='block';$('mkPickDock').style.display='flex';
+ $('sMark').classList.remove('show');
+ $('bar').style.display='none';
+ $('cross').style.display='none';
+ $('mkCenterPin').style.display='block';
+ $('mkPickDock').style.display='flex';
+ mkPickDockUI();
  map.invalidateSize({pan:false});
 }
 function mkPickStop(){
- mkPicking=false;$('mkPickDock').style.display='none';$('mkCenterPin').style.display='none';
- $('cross').style.display=mkMode?'none':'';$('bar').style.display='';
+ mkPicking=false;
+ $('mkPickDock').style.display='none';
+ $('mkCenterPin').style.display='none';
+ $('cross').style.display=mkMode?'none':'';
+ $('bar').style.display='';
 }
 function mkPickConfirm(){
  if(!mkPicking)return;
- const ll=map.getCenter();mkPickStop();
+ const ll=map.getCenter();
  if(mkType==='pt'){
-  placePend(ll);pg.phase='form';mkUI();$('sMark').classList.add('show');
- }else if(mkType==='ln'){
-  lnAdd(ll);$('sMark').classList.add('show');mkUI();
- }else{
-  pgClick(ll);$('sMark').classList.add('show');mkUI();
+  mkPoint=ll;
+  mkPickStop();
+  pg.phase='form';mkUI();$('sMark').classList.add('show');
+  return;
  }
+ if(mkType==='ln')lnAdd(ll);
+ else pgClick(ll);
+ mkPickDockUI();
 }
 $('mkPick').onclick=mkPickStart;
 $('mkPickOk').onclick=mkPickConfirm;
-$('mkPickCancel').onclick=()=>{mkPickStop();$('sMark').classList.add('show')};
+$('mkPickUndo').onclick=()=>{if(!mkPicking)return;mkUndo();mkPickDockUI()};
+$('mkPickClear').onclick=()=>{if(!mkPicking)return;mkClear();mkPickDockUI()};
+$('mkPickFinish').onclick=()=>{if(!mkPicking)return;mkPickStop();mkFinish()};
+$('mkPickCancel').onclick=()=>{
+ if(!mkPicking)return;
+ mkPickStop();
+ if(mkType==='ln')lnReset();else if(mkType==='pg')pgReset();else mkPoint=null;
+ pg.phase='draw';mkUI();$('sMark').classList.add('show');
+ toast('ترسیم لغو شد؛ می‌توانید دوباره انتخاب کنید');
+};
 function setMk(on){
  mkMode=on;$('bMk').classList.toggle('on',on);
  if(!on){if(mkPicking)mkPickStop();rmPend();pgReset();lnReset();$('sMark').classList.remove('mini')}
@@ -2992,8 +3062,8 @@ map.on('click',e=>{
 map.on('popupopen',e=>{if(mkMode||ruler||drawing||(idm.active&&idm.phase==='draw')||(ed.active&&ed.mode!=='attr')||rt.pick)e.popup.remove()});
 map.on('moveend',()=>{if(ed.active&&ed.pts.length)edDraw()});
 $('mCancel').onclick=()=>{if(mkPicking)mkPickStop();rmPend();pgReset();lnReset();$('sMark').classList.remove('show');$('sMark').classList.remove('mini')};
-$('mCenter').onclick=()=>{if(mkType==='pg')return savePoly();if(mkType==='ln')return saveLine();if(!pend)return toast('ابتدا مکان را از روی نقشه انتخاب کنید');const p=pend.getLatLng();addMarker(p.lat,p.lng)};
-$('mMe').onclick=async()=>{const fx=await getFixNow();if(!fx)return toast('موقعیت GPS در دسترس نیست؛ GPS را روشن کنید');placePend(L.latLng(fx.lat,fx.lon));map.panTo([fx.lat,fx.lon]);pg.phase='form';mkUI()};
+$('mCenter').onclick=()=>{if(mkType==='pg')return savePoly();if(mkType==='ln')return saveLine();if(!mkPoint)return toast('ابتدا مکان را روی نقشه تأیید کنید');return addMarker(mkPoint.lat,mkPoint.lng)};
+$('mMe').onclick=async()=>{const fx=await getFixNow();if(!fx)return toast('موقعیت GPS در دسترس نیست؛ GPS را روشن کنید');mkPoint=L.latLng(fx.lat,fx.lon);map.panTo([fx.lat,fx.lon]);pg.phase='form';mkUI();$('sMark').classList.add('show')};
 
 /* ---------- Custom columns for markers / polygons ---------- */
 const MK_RES=['نام','توضیحات','طول (متر)','مساحت (متر مربع)','محیط (متر)','تاریخ شمسی','زمان','عکس'];
@@ -3060,14 +3130,18 @@ function mkUI(){
  const type=mkType,form=pg.phase==='form';
  document.querySelectorAll('#mkType button').forEach(b=>b.classList.toggle('on',b.dataset.t===type));
  $('mkHint').textContent=form?
-  (type==='pt'?'مکان انتخاب شد؛ مشخصات نقطه را وارد کنید.':type==='ln'?'مسیر آماده است؛ مشخصات خط را وارد کنید.':'شکل آماده است؛ مشخصات چندضلعی را وارد کنید.'):
-  (type==='pt'?'برای انتخاب مکان، نقشه را جابه‌جا کنید تا نشانگر وسط صفحه روی محل موردنظر قرار گیرد.':
-   type==='ln'?'برای هر رأس «انتخاب روی نقشه» را بزنید؛ حداقل دو رأس لازم است. پس از هر انتخاب به این پنل بازمی‌گردید.':
-   'برای هر رأس «انتخاب روی نقشه» را بزنید؛ حداقل سه رأس لازم است. پس از هر انتخاب به این پنل بازمی‌گردید.');
+  (type==='pt'?'مکان انتخاب شد؛ مشخصات نقطه را وارد کنید.':type==='ln'?'خط کامل شد؛ نام و مشخصات آن را وارد کنید.':'چندضلعی کامل شد؛ نام و مشخصات آن را وارد کنید.'):
+  (type==='pt'?'برای انتخاب مکان، دکمه «انتخاب روی نقشه» را بزنید؛ سپس نقشه را حرکت دهید و مکان را تأیید کنید.':
+   type==='ln'?'با «انتخاب روی نقشه» وارد حالت ترسیم شوید؛ رأس‌ها را یکی‌یکی با نشانگر مرکزی ثبت کنید و در پایان خط را تأیید کنید.':
+   'با «انتخاب روی نقشه» وارد حالت ترسیم شوید؛ حداقل سه رأس را با نشانگر مرکزی ثبت کنید و در پایان چندضلعی را تأیید کنید.');
  $('mkForm').hidden=!form;$('mkPickBar').hidden=form;
  $('mCenter').textContent=type==='pt'?'ثبت نقطه':type==='ln'?'ثبت خط':'ثبت چندضلعی';
  $('mMe').style.display=type==='pt'?'':'none';
  $('mInfo').style.display=type==='pt'?'':'none';
+ if(type==='pt'&&form&&mkPoint){
+  const u=UTM.fwd(mkPoint.lat,mkPoint.lng);
+  $('mInfo').innerHTML=`طول: <b dir="ltr">${mkPoint.lng.toFixed(6)}</b> | عرض: <b dir="ltr">${mkPoint.lat.toFixed(6)}</b><br>UTM: <b dir="ltr">${u.E.toFixed(0)} / ${u.N.toFixed(0)}</b>`;
+ }
  $('pgUndo').style.display=type==='pt'?'none':'';
  $('pgClr').style.display=type==='pt'?'none':'';
  $('pgDone').style.display=type==='pt'?'none':'';
@@ -3078,7 +3152,7 @@ function mkUI(){
 function fmtD2(a){return a>=1e6?(a/1e6).toFixed(3)+' کیلومتر مربع':a.toFixed(1)+' متر مربع'}
 function mkTypeSet(t){
  if(mkPicking)mkPickStop();
- rmPend();pgReset();lnReset();
+ rmPend();mkPoint=null;pgReset();lnReset();
  mkType=t;try{localStorage.setItem('mk_type',t)}catch(e){}
  pg.phase='draw';mkUI();$('sMark').classList.add('show');
 }
@@ -3097,11 +3171,13 @@ async function mkFinish(){
   if(ln.pts.length<2)return toast('برای ثبت خط حداقل دو رأس لازم است');
  }else if(mkType==='pg'){
   if(pg.pts.length<3)return toast('برای ثبت چندضلعی حداقل سه رأس لازم است');
-  const st=pgStats();try{const k=turf.kinks(st.f);if(k&&k.features&&k.features.length&&!await dlg('اضلاع چندضلعی همدیگر را قطع می‌کنند (خودبرخورد). با همین شکل ادامه می‌دهید؟'))return}catch(e){}
+  const st=pgStats();try{const k=turf.kinks(st.f);if(k&&k.features&&k.features.length&&!await dlg('اضلاع چندضلعی همدیگر را قطع می‌کنند (خودبرخورد). با همین شکل ادامه می‌دهید؟')){mkPickStart();return}}catch(e){}
  }
- pg.phase='form';if(mkType==='pg')pgMarkers();mkUI();
+ pg.phase='form';if(mkType==='pg')pgMarkers();mkUI();$('sMark').classList.add('show');
 }
 function pgShow(){
+ // در حالت ترسیم پیوسته، پنل ثبت نباید باز شود و نقشه نباید برای جا دادن پنل جابه‌جا شود.
+ if(mkPicking)return;
  $('sMark').classList.add('show');
  setTimeout(()=>{const P=pg.pts;if(!P.length)return;const top=$('sMark').getBoundingClientRect().top,pt=map.latLngToContainerPoint(P[P.length-1]);if(pt.y>top-40)map.panBy([0,pt.y-top+60])},60)}
 function pgClick(ll){
@@ -3112,12 +3188,12 @@ $('mkType').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.t===
 $('pgUndo').onclick=mkUndo;
 $('pgClr').onclick=mkClear;
 $('pgDone').onclick=mkFinish;
-$('mCancel').onclick=()=>{if(mkPicking)mkPickStop();setMk(false);$('sMark').classList.remove('show');$('sMark').classList.remove('mini')};
+$('mCancel').onclick=()=>{if(mkPicking)mkPickStop();mkPoint=null;setMk(false);$('sMark').classList.remove('show');$('sMark').classList.remove('mini')};
 $('mMe').onclick=async()=>{
  toast('در حال دریافت موقعیت GPS ...',6000);
  const fx=await getFixNow();
  if(!fx)return toast('موقعیت GPS در دسترس نیست؛ GPS را روشن کنید یا روی نقشه ضربه بزنید',5000);
- placePend(L.latLng(fx.lat,fx.lon));map.panTo([fx.lat,fx.lon]);pg.phase='form';mkUI()};
+ mkPoint=L.latLng(fx.lat,fx.lon);map.panTo([fx.lat,fx.lon]);pg.phase='form';mkUI();$('sMark').classList.add('show')};
 async function savePoly(){
  if(pg.pts.length<3)return toast('حداقل ۳ رأس لازم است');
  const name=$('mName').value.trim();
@@ -5537,6 +5613,16 @@ let dip=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;$('inst').hidden=false});
 $('inst').onclick=async()=>{if(!dip)return;dip.prompt();await dip.userChoice;dip=null;$('inst').hidden=true};
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(r=>{r.onupdatefound=()=>{const w=r.installing;if(w)w.onstatechange=()=>{if(w.state==='activated'&&navigator.serviceWorker.controller)toast('نسخه جدید فعال شد؛ برنامه را ببندید و دوباره باز کنید',9000)}}}).catch(()=>{}));
+</script>
+<script>
+/* Splash screen: lightweight CSS animation, no GIF download or network dependency. */
+(()=>{
+ const splash=document.getElementById('startupSplash'); if(!splash)return;
+ const started=Date.now(); let finished=false;
+ const close=()=>{if(finished)return;finished=true;const wait=Math.max(0,1450-(Date.now()-started));setTimeout(()=>{splash.classList.add('done');setTimeout(()=>splash.remove(),650)},wait)};
+ if(document.readyState==='complete')close();else window.addEventListener('load',close,{once:true});
+ setTimeout(close,5500);
+})();
 </script>
 </body>
 </html>
