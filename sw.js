@@ -1,7 +1,7 @@
-const V='webgis-v1.05.41',TILE='webgis-tiles-v1',OFF='webgis-offline-v1';
+const V='webgis-v1.05.42',TILE='webgis-tiles-v1',OFF='webgis-offline-v1';
 const KEEP=[V,TILE,OFF];            // OFF (نقشه‌های ذخیره‌شده برای آفلاین) هرگز پاک نمی‌شود
 const LOCAL=['./lib/leaflet.min.js','./lib/leaflet.min.css','./lib/images/layers.png','./lib/images/layers-2x.png','./lib/images/marker-icon.png','./lib/images/marker-icon-2x.png','./lib/images/marker-shadow.png','./lib/turf.min.js','./lib/jszip.min.js','./lib/jsQR.min.js','./lib/zxing.min.js'];
-const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png','./icon.svg','./favicon-48.png','./apple-touch-icon.png','./mbtiles.js','./guide.html'];
+const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png','./icon.svg','./favicon-48.png','./favicon.ico','./apple-touch-icon.png','./mbtiles.js','./guide.html'];
 const B='https://cdnjs.cloudflare.com/ajax/libs/';
 const CDN={'./lib/leaflet.min.js':B+'leaflet/1.9.4/leaflet.min.js','./lib/leaflet.min.css':B+'leaflet/1.9.4/leaflet.min.css','./lib/images/layers.png':B+'leaflet/1.9.4/images/layers.png','./lib/images/layers-2x.png':B+'leaflet/1.9.4/images/layers-2x.png','./lib/turf.min.js':B+'Turf.js/6.5.0/turf.min.js','./lib/jszip.min.js':B+'jszip/3.10.1/jszip.min.js','./lib/jsQR.min.js':B+'jsQR/1.4.0/jsQR.min.js','./lib/zxing.min.js':'https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js'};
 const PUBTILE=/openstreetmap\.org|arcgisonline\.com|opentopomap\.org/;
@@ -30,7 +30,7 @@ self.addEventListener('fetch',e=>{
  const r=e.request;if(r.method!=='GET')return;
  const u=new URL(r.url),p=u.pathname;
  if(u.origin===location.origin){
-   if(/\/(guide\.html|manifest\.json|icon\.svg|icon-\d+\.png|favicon-48\.png|apple-touch-icon\.png)$/.test(p))return e.respondWith(netFirst(r));
+   if(/\/(guide\.html|manifest\.json|icon\.svg|icon-\d+\.png|icon-maskable-\d+\.png|favicon-48\.png|favicon\.ico|apple-touch-icon\.png)$/.test(p))return e.respondWith(netFirst(r));
   return e.respondWith(shell(r))}
  if(u.hostname==='cdnjs.cloudflare.com'||u.hostname==='cdn.jsdelivr.net'){
   return e.respondWith(caches.match(r.url).then(c=>c||fetch(r.url).then(x=>{if(x.ok){const y=x.clone();caches.open(V).then(k=>k.put(r.url,y))}return x})))}

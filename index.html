@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ژئونگار — GeoNegar</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0f5f4e">
+<meta name="theme-color" content="#087fbd">
 <script>try{var __t=JSON.parse(localStorage.getItem("webgis_settings")||"{}").theme,__h=new Date().getHours();document.documentElement.dataset.theme=(__t==="dark"||(__t==="auto"&&(__h<6||__h>=18)))?"dark":"light"}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.41">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.41">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.41">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.42">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.42">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.42">
 <link rel="stylesheet" href="lib/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'">
 <style>
 :root{--bg:#f4f6f3;--fg:#17261f;--pri:#1f6f5c;--pri2:#e8f1ee;--bd:#cfd9d3}
@@ -321,7 +321,7 @@ return new Promise(function(r){res=r})}})();
 <div id="idRes"></div>
 </div>
 <div id="idPaneSel" hidden>
-<div class="seg" id="slTool"><button data-t="attr" class="on">انتخاب با ویژگی</button><button data-t="loc">انتخاب با موقعیت</button><button data-t="join">اتصال با موقعیت (خلاصه)</button></div>
+<div class="seg" id="slTool"><button data-t="attr" class="on">انتخاب با ویژگی</button><button data-t="loc">انتخاب با موقعیت</button><button data-t="join">اتصال با موقعیت</button></div>
 <div id="slHint" style="font-size:12px;color:var(--mt,#555);margin:2px 0 6px"></div>
 <div id="slAttr">
 <label>لایه‌ی ورودی<select id="saL"></select></label>
@@ -338,30 +338,24 @@ return new Promise(function(r){res=r})}})();
 <div id="slDistRow" hidden><label>فاصله (متر)<input type="number" id="slD" value="100" min="0" step="any" inputmode="decimal"></label></div>
 </div>
 <div id="slJoin" hidden>
-<label>اتصال ویژگی‌ها به عوارض موجود در لایه (Join to features in)<select id="sjA"></select></label>
-<div class="sjh">جایی که عوارض … (Where the features)</div>
+<div class="sjh">اتصال مکانی دو لایه (Spatial Join)</div>
+<label>لایه‌ی اول؛ عوارض مقصد و هندسه‌ی خروجی<select id="sjA"></select></label>
+<label>لایه‌ی دوم؛ عوارضی که اطلاعات آن‌ها متصل می‌شود<select id="sjB"></select></label>
+<div class="sjh">نوع رابطه‌ی مکانی بین دو لایه</div>
 <div id="sjPc" class="sjg">
-<label class="chp"><input type="checkbox" data-p="intersects" checked> برخورد / اشتراک دارند (intersect)</label>
-<label class="chp"><input type="checkbox" data-p="overlaps"> هم‌پوشانی دارند (overlap)</label>
-<label class="chp"><input type="checkbox" data-p="contains"> شامل می‌شوند (contain)</label>
-<label class="chp"><input type="checkbox" data-p="within"> داخل هستند (are within)</label>
-<label class="chp"><input type="checkbox" data-p="equals"> برابرند (equal)</label>
-<label class="chp"><input type="checkbox" data-p="crosses"> عبور می‌کنند (cross)</label>
-<label class="chp"><input type="checkbox" data-p="touches"> مماس‌اند (touch)</label>
-<label class="chp"><input type="checkbox" data-p="distance"> در فاصله‌ی مشخص (افزوده)</label>
+<label class="chp"><input type="checkbox" data-p="intersects" checked> برخورد / اشتراک (Intersects)</label>
+<label class="chp"><input type="checkbox" data-p="overlaps"> هم‌پوشانی (Overlaps)</label>
+<label class="chp"><input type="checkbox" data-p="contains"> شامل‌شدن (Contains)</label>
+<label class="chp"><input type="checkbox" data-p="within"> داخل‌بودن (Within)</label>
+<label class="chp"><input type="checkbox" data-p="equals"> برابری (Equals)</label>
+<label class="chp"><input type="checkbox" data-p="crosses"> عبور (Crosses)</label>
+<label class="chp"><input type="checkbox" data-p="touches"> تماس (Touches)</label>
+<label class="chp"><input type="checkbox" data-p="distance"> فاصله‌ی مشخص (Within distance)</label>
 </div>
-<div id="sjDistRow" hidden><label>فاصله (متر)<input type="number" id="sjD" value="100" min="0" step="any" inputmode="decimal"></label></div>
-<label>با مقایسه با لایه (By comparing to)<select id="sjB"></select></label>
-<div class="sjh">فیلدهای مورد خلاصه‌سازی (خالی = همه‌ی فیلدها) [اختیاری] <span class="sjc" id="sjFc"></span></div>
-<div class="row"><button type="button" class="btn g" id="sjAll" style="font-size:12px">همه</button><button type="button" class="btn g" id="sjNone" style="font-size:12px">هیچ</button></div>
-<div id="sjF" class="chg"></div>
-<div class="sjh">خلاصه‌های مورد محاسبه (خالی = همه‌ی موارد در دسترس) [اختیاری] <span class="sjc" id="sjSc"></span></div>
-<div class="row"><button type="button" class="btn g" id="sjStAll" style="font-size:12px">همه</button><button type="button" class="btn g" id="sjStNone" style="font-size:12px">هیچ</button></div>
-<div id="sjS" class="chg"></div>
-<label>پیشوند نام ستون‌های جدید (اختیاری)<input type="text" id="sjPre" dir="ltr" placeholder="مثلاً b_"></label>
-<label style="display:block;font-size:13px;margin:6px 0"><input type="checkbox" id="sjDrop"> حذف رکوردهایی که قابل اتصال نبودند (Discard records which could not be joined)</label>
-<label>نام لایه‌ی اتصال‌یافته (Joined layer)<input type="text" id="sjOut" placeholder="[لایه‌ی موقت]"></label>
-<div id="sjPv">خروجی: یک لایه‌ی موقت. بعد از «اجرا» ابتدا «📋 جدول مشخصات (پیش‌نمایش)» را ببینید؛ فقط با «➕ افزودن خروجی به لایه‌ها» در منوی لایه‌ها ساخته می‌شود.</div>
+<div id="sjDistRow" hidden><label>حداکثر فاصله (متر)<input type="number" id="sjD" value="100" min="0" step="any" inputmode="decimal"></label></div>
+<label>پیشوند ستون‌های لایه‌ی دوم<input type="text" id="sjPre" value="b_" dir="ltr" placeholder="b_"></label>
+<label>نام لایه‌ی خروجی<input type="text" id="sjOut" placeholder="اتصال مکانی"></label>
+<div id="sjPv" class="sjh">روش اتصال: هر عارضه از لایه‌ی اول با تمام عوارض منطبق از لایه‌ی دوم جفت می‌شود؛ ویژگی‌های هر دو عارضه در یک رکورد خروجی قرار می‌گیرند. هیچ محاسبه‌ی آماری یا خلاصه‌سازی انجام نمی‌شود. هندسه‌ی خروجی از لایه‌ی اول خواهد بود.</div>
 </div>
 <div class="row"><button type="button" class="btn" id="slRun">اجرا</button><button type="button" class="btn r" id="slClr" style="display:none">توقف</button></div>
 <div id="slRes"></div>
@@ -2507,13 +2501,13 @@ function mkLayer(name,geo,user,sv){
  L_.lyr=L.geoJSON(geo,{
   filter:f=>!symHidden(L_,f),
   style:f=>{const z=isZoneF(f);return{color:symColor(L_,f)||L_.color,weight:3,fillOpacity:(L_.fill!==false&&!z)?.25:0,dashArray:(L_.dash||z)?'9 7':null}},
-  onEachFeature:(f,l)=>{if(l.eachLayer){const mk=g=>g.eachLayer(c=>{c._wgTop=l;if(c.eachLayer)mk(c)});mk(l)}},
+  onEachFeature:(f,l)=>{const mark=g=>{if(g&&g.eachLayer)g.eachLayer(c=>mark(c));else if(g){g._wgTop=l;g._wgFeature=f}};mark(l)},
   pointToLayer:(f,ll)=>{
    const col=symColor(L_,f)||L_.color;
    const m=L_.icon==='circle'?L.circleMarker(ll,{radius:user?8:7,color:'#fff',weight:2,fillColor:col,fillOpacity:.95}):new IconMarker(ll,{iconKey:L_.icon,fillColor:col});
    if(user&&f.properties&&f.properties['نام'])m.bindTooltip(esc(f.properties['نام']),{permanent:true,direction:'top',offset:[0,-2]});return m}});
  /* popups are bound lazily on first tap (thousands of pre-built popups slowed loading) */
- L_.lyr.on('click',e=>{const c=e.layer,l=c&&(c.feature?c:c._wgTop);if(!l||!l.feature||(l.getPopup&&l.getPopup()))return;const f=l.feature;l.bindPopup(()=>popEl(L_,f));l.openPopup(e.latlng)});
+ L_.lyr.on('click',e=>{const c=e.layer,top=c&&(c.feature?c:c._wgTop),f=(c&&(c.feature||c._wgFeature))||(top&&(top.feature||top._wgFeature));if(!c||!f)return;if(!(c.getPopup&&c.getPopup()))c.bindPopup(()=>popEl(L_,f));if(c.openPopup)c.openPopup(e.latlng)});
  L_.lyr.on('add',()=>{if(L_.lab&&L_.lab.on){L_.labL=L_.labL||new LabelLayer(L_);L_.labL.addTo(map)}});
  L_.lyr.on('remove',()=>{if(L_.labL&&map.hasLayer(L_.labL))map.removeLayer(L_.labL)});
  layers.push(L_);ctl.addOverlay(L_.lyr,esc(name));if(L_.on)L_.lyr.addTo(map);
@@ -2649,7 +2643,7 @@ function mkResLayer(name,feats){
 function exportResult(L_){svSel.clear();svSel.add(L_.id);svSeen.add(L_.id);$('sSave').classList.remove('show');openSheet('sSave')}
 
 /* ---------- Identify nearby features: point+radius | line+both-sides distance | polygon ---------- */
-const idm={active:false,tool:'point',pts:[],phase:'draw',run:0,items:[],pr:null,r:100,mk:null,
+const idm={active:false,tool:'point',pts:[],phase:'draw',run:0,items:[],selectedItem:null,didIdentify:false,pr:null,r:100,mk:null,
  grp:L.layerGroup(),hl:L.layerGroup(),resL:null,resP:null};
 const ID_HINT={point:'روی نقشه ضربه بزنید تا نقطه مرکز مشخص شود (یا «نقطه = موقعیت من»). شعاع را در کادر وارد و «شناسایی» را بزنید. نقطه قابل کشیدن است.',
  line:'رأس‌های خط را روی نقشه ضربه بزنید (حداقل ۲ رأس). عوارض تا فاصله واردشده از دو طرف خط شناسایی می‌شوند.',
@@ -2665,7 +2659,7 @@ function idTool(t,keep){
  $('idRL').textContent=ID_LBL[idm.tool];$('idHint').textContent=ID_HINT[idm.tool];
  $('idMe').textContent=idm.tool==='point'?'نقطه = موقعیت من':'افزودن موقعیت من';idInfo()}
 function idReset(){
- idm.run++;idm.pts=[];idm.phase='draw';idm.items=[];idm.resL=null;idm.resP=null;
+ idm.run++;idm.pts=[];idm.phase='draw';idm.items=[];idm.selectedItem=null;idm.didIdentify=false;idm.resL=null;idm.resP=null;
  idm.grp.clearLayers();idm.hl.clearLayers();if(idm.mk){map.removeLayer(idm.mk);idm.mk=null}
  $('idRes').innerHTML='';$('idRun').disabled=false;
  if(idm.active)map.getContainer().style.cursor='crosshair';
@@ -2727,7 +2721,7 @@ async function idRun(){
     if(++n%400===0){if(idm.run!==my)return;$('idRes').textContent=`در حال جستجو ... ${n} از ${tot}`;await new Promise(z=>setTimeout(z))}}}
  }catch(e){if(idm.run===my){idm.phase='draw';$('idRun').disabled=false;$('idRes').innerHTML='';toast('خطا در شناسایی: '+e.message,6000)}return}
  if(idm.run!==my)return;
- items.sort((x,y)=>x.d-y.d);idm.items=items;idm.pr=pr;
+ items.sort((x,y)=>x.d-y.d);idm.items=items;idm.selectedItem=null;idm.didIdentify=true;idm.pr=pr;
  let zone=null;
  try{
   if(t==='point')zone=circlePoly(c[0],c[1],r);
@@ -2762,7 +2756,7 @@ function idRender(noZone){
  const row=document.createElement('div');row.className='row';
  const mk=(t,c,fn)=>{const b=document.createElement('button');b.className='btn '+c;b.textContent=t;b.onclick=fn;row.appendChild(b);return b};
  if(items.length)mk('نمایش همه روی نقشه','g',idAll);
- mk('حذف علامت‌ها','g',()=>{idm.hl.clearLayers();el.querySelectorAll('.idrow.sel').forEach(x=>x.classList.remove('sel'))});
+ mk('حذف علامت‌ها','g',()=>{idm.hl.clearLayers();idm.selectedItem=null;el.querySelectorAll('.idrow.sel').forEach(x=>x.classList.remove('sel'))});
  mk('پاک / رسم جدید','r',()=>{idReset();idInfo()});
  el.appendChild(row);
  const row2=document.createElement('div');row2.className='row';
@@ -2780,7 +2774,7 @@ function idRender(noZone){
    const b=document.createElement('button');b.className='idrow';
    const dir=compassFa(it.a,it.b),g={نقطه:'●',خط:'━',چندضلعی:'▭'}[geoFa(it.f.geometry)]||'•';
    b.innerHTML=`${g} <b>${esc(fLabel(it.f))}</b><br><small>${it.d<0.5?'داخل / روی محدوده مبدأ':'فاصله: '+fmtD(it.d)+(dir?' | سمت: '+dir:'')}</small>`;
-   b.onclick=()=>{el.querySelectorAll('.idrow.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');idSelect(it)};
+   b.onclick=()=>{el.querySelectorAll('.idrow.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');idm.selectedItem=it;idSelect(it)};
    d.appendChild(b)});
   if(arr.length>LIM){const m=document.createElement('div');m.style.cssText='padding:6px 10px;font-size:12px;color:#666';m.textContent=`فقط ${LIM} مورد نزدیک‌تر نمایش داده شد؛ فهرست کامل در خروجی نتیجه موجود است.`;d.appendChild(m)}
   el.appendChild(d)});
@@ -4220,7 +4214,7 @@ function uiBuild(){
  ['bR','bE','bFx','bS','bB','bPx','bSet','bGd'].forEach(id=>{const b=$(id);if(b){b.classList.add('tile');grid.appendChild(b)}});
  ['bL','bMk','bI','bT'].forEach(id=>bar.appendChild($(id)));
  bar.appendChild($('bMore'))}
-const APP_VER='1.05.41'; /* major.minor.counter — the last number grows by 1 with every change */
+const APP_VER='1.05.42'; /* major.minor.counter — the last number grows by 1 with every change */
 $('verLbl').textContent='ژئونگار — نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 $('bMore').onclick=()=>openSheet('sMore');
 $('bFx').onclick=()=>openSheet('sFix');$('bPx').onclick=()=>openSheet('sPrx');$('bSet').onclick=()=>openSheet('sSet');$('bGd').onclick=()=>openSheet('sGuide');
@@ -4921,53 +4915,19 @@ function slMatcher(FA,FB,pred,dist){
    if(single==='disjoint'){const hit=new Set(out);return items.filter(it=>!hit.has(it))}
    return out}}}
 
-/* ----- statistics for "Join attributes by location (summary)" ----- */
-const JS_STATS=[['count','تعداد (count)'],['unique','تعداد مقادیر یکتا (unique)'],['min','کمینه (min)'],['max','بیشینه (max)'],['range','دامنه (range)'],['sum','جمع (sum)'],['mean','میانگین (mean)'],['median','میانه (median)'],['stdev','انحراف معیار (stdev)'],['minority','کم‌تکرارترین (minority)'],['majority','پرتکرارترین (majority)'],['q1','چارک اول (q1)'],['q3','چارک سوم (q3)'],['iqr','دامنه‌ی بین‌چارکی (iqr)'],['empty','تعداد خالی (empty)'],['filled','تعداد پُر (filled)'],['min_length','کمینه‌ی طول متن (min_length)'],['max_length','بیشینه‌ی طول متن (max_length)'],['mean_length','میانگین طول متن (mean_length)'],['first','اولین مقدار (first)'],['last','آخرین مقدار (last)'],['concat','اتصال مقادیر (concatenation)'],['concat_unique','اتصال مقادیر یکتا (concatenation_unique)']];
-const JS_NUMONLY=new Set(['sum','mean','median','range','stdev','q1','q3','iqr']),JS_STRONLY=new Set(['min_length','max_length','mean_length']);
-function jsStat(stat,vals,raw){
- if(stat==='count'||stat==='filled')return vals.length;
- if(stat==='empty')return (raw?raw.length:vals.length)-vals.length;
- if(!vals.length)return null;
- const nums=vals.filter(isNum).map(numOf),med=a=>{const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
- const quart=q=>{if(!nums.length)return null;const s=nums.slice().sort((a,b)=>a-b);if(s.length===1)return s[0];const h=s.length>>1;return q===1?med(s.slice(0,h)):med(s.slice(s.length%2?h+1:h))};
- const freq=()=>{const c=new Map();vals.forEach(v=>{const k=String(v),e=c.get(k);if(e)e.n++;else c.set(k,{v,n:1})});return[...c.values()]};
- switch(stat){
-  case'sum':return nums.length?+nums.reduce((a,b)=>a+b,0).toFixed(10):null;
-  case'mean':return nums.length?+(nums.reduce((a,b)=>a+b,0)/nums.length).toFixed(10):null;
-  case'median':return nums.length?med(nums.slice().sort((a,b)=>a-b)):null;
-  case'range':return nums.length?Math.max(...nums)-Math.min(...nums):null;
-  case'stdev':{if(nums.length<2)return nums.length?0:null;const m=nums.reduce((a,b)=>a+b,0)/nums.length;return +Math.sqrt(nums.reduce((a,b)=>a+(b-m)*(b-m),0)/nums.length).toFixed(10)}
-  case'q1':{const r=quart(1);return r==null?null:+r.toFixed(10)}
-  case'q3':{const r=quart(3);return r==null?null:+r.toFixed(10)}
-  case'iqr':{const a=quart(1),b=quart(3);return a==null?null:+(b-a).toFixed(10)}
-  case'min':case'max':{
-   if(nums.length===vals.length)return stat==='min'?Math.min(...nums):Math.max(...nums);
-   const s=vals.map(String).sort((a,b)=>a.localeCompare(b,'fa'));return stat==='min'?s[0]:s[s.length-1]}
-  case'first':return vals[0];
-  case'last':return vals[vals.length-1];
-  case'unique':return new Set(vals.map(String)).size;
-  case'concat':return vals.map(String).join(', ');
-  case'concat_unique':return [...new Set(vals.map(String))].join(', ');
-  case'majority':{let best=null,bn=0;freq().forEach(e=>{if(e.n>bn){bn=e.n;best=e.v}});return best}
-  case'minority':{let best=null,bn=1/0;freq().forEach(e=>{if(e.n<bn){bn=e.n;best=e.v}});return best}
-  case'min_length':return Math.min(...vals.map(v=>String(v).length));
-  case'max_length':return Math.max(...vals.map(v=>String(v).length));
-  case'mean_length':return +(vals.reduce((a,v)=>a+String(v).length,0)/vals.length).toFixed(6)}
- return null}
-/*PURE-END*/
-
-/* ---------- Identify → tab "انتخاب و تحلیل": UI ---------- */
-idm.tab='id';
-const slq={tool:'attr',run:0,man:false,sig:'',resL:null,pend:null};
-const SL_K='webgis_selq';
-const slDef=()=>{try{return JSON.parse(localStorage.getItem(SL_K))||{}}catch(e){return{}}};
+/* ----- Spatial tool state and labels ----- */
+const SL_K='geonegar-spatial-tools-v1';
+const slDefaults=()=>({tool:'attr',attrA:null,locA:null,locB:null,locP:'intersects',locD:100,joinA:null,joinB:null,joinPs:['intersects'],joinD:100,pre:'b_',jout:'',jstats:[]});
+const slDef=()=>{try{return Object.assign(slDefaults(),JSON.parse(localStorage.getItem(SL_K)||'{}'))}catch(e){return slDefaults()}};
 const slSave=o=>{try{localStorage.setItem(SL_K,JSON.stringify(Object.assign(slDef(),o)))}catch(e){}};
+const slq={tool:slDef().tool||'attr',run:0,pend:null,resL:null,sig:'',man:false};
 const SL_PRED=[['intersects','برخورد / اشتراک دارد (Intersect)'],['contains','شامل می‌شود (Contain)'],['within','داخل است (Within)'],['touches','مماس است (Touch)'],['crosses','عبور می‌کند (Cross)'],['overlaps','هم‌پوشانی دارد (Overlap)'],['equals','برابر است (Equal)'],['disjoint','جدا است / برخورد ندارد (Disjoint)'],['distance','در فاصله‌ی مشخص است (Within distance)']];
 const SL_OPS=[['=','=  مساوی'],['<>','<>  نامساوی'],['>','>  بزرگ‌تر'],['<','<  کوچک‌تر'],['>=','≥  بزرگ‌تر یا مساوی'],['<=','≤  کوچک‌تر یا مساوی'],['LIKE','LIKE  شامل متن'],['NOT LIKE','NOT LIKE  شامل نباشد'],['IN','IN  یکی از (با ویرگول)'],['NOT IN','NOT IN  هیچ‌کدام از'],['NULL','خالی است'],['NNULL','خالی نیست']];
 const SL_HINT={
- attr:'یک یا چند شرط روی ستون‌های لایه بسازید (یا فرمول را مستقیم بنویسید) و «اجرا» را بزنید. اجرا فقط محاسبه می‌کند و لایه‌ای نمی‌سازد؛ بعد از اجرا با «افزودن خروجی به لایه‌ها» نتیجه به منوی «لایه‌ها» اضافه می‌شود.',
- loc:'عوارض لایه‌ی اول که با عوارض لایه‌ی دوم رابطه‌ی مکانی انتخاب‌شده را دارند با «اجرا» پیدا می‌شوند؛ هیچ لایه‌ای ساخته نمی‌شود تا «افزودن خروجی به لایه‌ها» را بزنید.',
- join:'برای هر عارضه‌ی لایه‌ی اول، عوارض لایه‌ی دوم که یکی از شرط‌های مکانیِ تیک‌خورده را دارند پیدا و ستون‌هایشان خلاصه (تعداد، جمع، میانگین و ...) می‌شود. خروجی یک لایه‌ی موقت با ستون‌های جدیدِ «نام‌ستون_آمار» است. بعد از «اجرا» ابتدا جدول مشخصات خروجی را (پیش‌نمایش) ببینید و فقط در صورت تأیید «➕ افزودن خروجی به لایه‌ها» را بزنید.'};
+ attr:'یک یا چند شرط روی ستون‌های لایه بسازید (یا فرمول را مستقیم بنویسید). اگر شناسایی اجرا شده باشد، فقط عارضه‌ای بررسی می‌شود که صریحاً از فهرست شناسایی انتخاب کرده‌اید.',
+ loc:'عوارض لایه‌ی اول که با لایه‌ی دوم رابطه‌ی مکانی انتخاب‌شده را دارند پیدا می‌شوند. اگر شناسایی اجرا شده باشد، فقط عارضه‌ی انتخاب‌شده از فهرست شناسایی پردازش می‌شود؛ بدون انتخاب ردیف، خروجی انتخابی ساخته نمی‌شود.',
+ join:'دو لایه را انتخاب کنید و رابطه‌ی مکانی را مشخص کنید. هر عارضه‌ی لایه‌ی اول با تمام عوارض منطبق لایه‌ی دوم جفت می‌شود؛ ویژگی‌های هر دو لایه بدون خلاصه‌سازی به خروجی منتقل می‌شوند.'
+};
 const slMsg=(m,bad)=>{const el=$('slRes');el.innerHTML='';if(!m)return;const d=document.createElement('div');d.style.cssText='font-size:13px;margin:6px 0;color:'+(bad?'#a5281b':'inherit');d.textContent=m;el.appendChild(d)};
 const slL=sel=>layers.find(l=>String(l.id)===sel.value);
 
@@ -5041,22 +5001,15 @@ function slAttrFields(){
   f.innerHTML=names.map(n=>`<option>${esc(n)}</option>`).join('');if(names.includes(cur))f.value=cur});
  if(!slq.man&&$('saExpr'))$('saExpr').value=saBuild()}
 
-/* ---- Join: fields / stats checkboxes ---- */
-function sjFields(){
- const L_=slL($('sjB')),box=$('sjF'),old=new Set([...box.querySelectorAll('input:checked')].map(i=>i.value));
- box.innerHTML='';if(!L_){sjCnt();return}
- const fl=lyFields(L_);
- if(!fl.names.length){box.textContent='این لایه ستونی ندارد';sjCnt();return}
- fl.names.forEach(n=>{
-  const l=document.createElement('label');l.className='chp';
-  l.innerHTML=`<input type="checkbox" value="${esc(n)}" ${old.has(n)?'checked':''}> ${esc(n)}${fl.num.has(n)?' <small>(عددی)</small>':''}`;box.appendChild(l)});sjCnt()}
+/* ---- Join configuration has no aggregation controls ---- */
+function sjFields(){}
 (function(){
- const box=$('sjS'),d=slDef().jstats||[];
- JS_STATS.forEach(([k,t])=>{const l=document.createElement('label');l.className='chp';l.innerHTML=`<input type="checkbox" value="${k}" ${d.includes(k)?'checked':''}> ${t}`;box.appendChild(l)});
  $('slP').innerHTML=SL_PRED.map(p=>`<option value="${p[0]}">${p[1]}</option>`).join('');
- const d0=slDef();if(d0.locP)$('slP').value=d0.locP;if(Array.isArray(d0.joinPs)&&d0.joinPs.length)document.querySelectorAll('#sjPc input[data-p]').forEach(i=>i.checked=d0.joinPs.includes(i.dataset.p));if(d0.locD)$('slD').value=d0.locD;if(d0.joinD)$('sjD').value=d0.joinD;
- if(d0.pre)$('sjPre').value=d0.pre;$('sjDrop').checked=!!d0.drop;if(d0.jout)$('sjOut').value=d0.jout})();
-
+ const d0=slDef();if(d0.locP)$('slP').value=d0.locP;
+ if(Array.isArray(d0.joinPs)&&d0.joinPs.length)document.querySelectorAll('#sjPc input[data-p]').forEach(i=>i.checked=d0.joinPs.includes(i.dataset.p));
+ if(d0.locD)$('slD').value=d0.locD;if(d0.joinD)$('sjD').value=d0.joinD;
+ if(d0.pre)$('sjPre').value=d0.pre;if(d0.jout)$('sjOut').value=d0.jout;
+})();
 /* ---- tool switching ---- */
 function slToolSet(t){
  slq.tool=t;slq.pend=null;slSave({tool:t});
@@ -5064,7 +5017,6 @@ function slToolSet(t){
  $('slAttr').hidden=t!=='attr';$('slLoc').hidden=t!=='loc';$('slJoin').hidden=t!=='join';
  $('slHint').textContent=SL_HINT[t];slDistVis();slMsg('')}
 function slDistVis(){$('slDistRow').hidden=$('slP').value!=='distance';$('sjDistRow').hidden=!document.querySelector('#sjPc input[data-p="distance"]').checked}
-function sjCnt(){const f=$('sjF').querySelectorAll('input:checked').length,t=$('sjS').querySelectorAll('input:checked').length;$('sjFc').textContent='— '+f+' فیلد انتخاب شده'+(f?'':' (همه استفاده می‌شوند)');$('sjSc').textContent='— '+t+' مورد انتخاب شده'+(t?'':' (همه‌ی موارد در دسترس)')}
 function idTabSet(t){
  idm.tab=t;
  document.querySelectorAll('#idTab button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
@@ -5075,17 +5027,13 @@ $('idTab').onclick=e=>{const b=e.target.closest('button');if(b)idTabSet(b.datase
 $('slTool').onclick=e=>{const b=e.target.closest('button');if(b)slToolSet(b.dataset.t)};
 $('saL').onchange=()=>{slSave({attrA:$('saL').value});slAttrFields()};
 $('slA').onchange=()=>slSave({locA:$('slA').value});$('slB').onchange=()=>slSave({locB:$('slB').value});
-$('sjA').onchange=()=>slSave({joinA:$('sjA').value});$('sjB').onchange=()=>{slSave({joinB:$('sjB').value});sjFields()};
+$('sjA').onchange=()=>slSave({joinA:$('sjA').value});$('sjB').onchange=()=>slSave({joinB:$('sjB').value});
 $('slP').onchange=()=>{slSave({locP:$('slP').value});slDistVis()};$('sjPc').onchange=()=>{slSave({joinPs:[...document.querySelectorAll('#sjPc input[data-p]:checked')].map(i=>i.dataset.p)});slDistVis()};
 $('slD').onchange=()=>slSave({locD:$('slD').value});$('sjD').onchange=()=>slSave({joinD:$('sjD').value});
 $('saAdd').onclick=()=>saAddRow();
 $('saRebuild').onclick=()=>{slq.man=false;$('saExpr').value=saBuild()};
 $('saExpr').oninput=()=>{slq.man=$('saExpr').value.trim()!==''};
-$('sjAll').onclick=()=>{$('sjF').querySelectorAll('input').forEach(i=>i.checked=true);sjCnt()};
-$('sjNone').onclick=()=>{$('sjF').querySelectorAll('input').forEach(i=>i.checked=false);sjCnt()};
-$('sjStAll').onclick=()=>{$('sjS').querySelectorAll('input').forEach(i=>i.checked=true);sjCnt()};
-$('sjStNone').onclick=()=>{$('sjS').querySelectorAll('input').forEach(i=>i.checked=false);sjCnt()};
-$('sjF').addEventListener('change',sjCnt);$('sjS').addEventListener('change',sjCnt);
+
 $('slClr').onclick=()=>{slq.run++;slq.pend=null;slMsg('');slBusy(false)};
 
 /* ---- results ---- */
@@ -5134,14 +5082,32 @@ function slCommit(){
 const slYield=()=>new Promise(z=>setTimeout(z));
 function slBusy(on){$('slRun').disabled=on;$('slClr').style.display=on?'':'none'}
 
+/* If the user has run Identify and selected a result row, constrain selection/analysis to that exact feature.
+   If Identify has results but no row is selected, do not silently select all identified features. */
+function slScopedFeatures(L_){
+ if(idm.didIdentify){
+  const it=idm.selectedItem;
+  if(!it||!it.L_||it.L_.id!==L_.id)return [];
+  return [it.f];
+ }
+ return L_.geo.features;
+}
+function slScopeCheck(L_){
+ if(!idm.didIdentify)return false;
+ const it=idm.selectedItem;
+ if(!it)return (slMsg('ابتدا در فهرست «شناسایی» روی یک عارضه کلیک و آن را انتخاب کنید؛ انتخاب خودکار همه‌ی عوارض غیرفعال است.',true),true);
+ if(!it.L_||it.L_.id!==L_.id)return (slMsg('لایه‌ی انتخاب‌شده در فهرست شناسایی با لایه‌ی اول این عملیات یکسان نیست؛ لایه‌ی درست را انتخاب کنید.',true),true);
+ return false;
+}
 /* ---- run: Select By Attribute ---- */
 async function saRun(){
  const L_=slL($('saL'));if(!L_)return toast('لایه‌ای انتخاب نشده است');
+ if(slScopeCheck(L_))return;
  let src=$('saExpr').value.trim();
  if(!src){src=saBuild();slq.man=false;$('saExpr').value=src}   /* کادر فرمول خالی ولی شرط‌های بالا پر است → از خود شرط‌ها ساخته می‌شود */
  if(!src)return slMsg('شرط کامل نیست: در ردیف شرط، ستون و مقدار را وارد کنید (یا فرمول را مستقیم بنویسید).',true);
  let pred;try{pred=sqlCompile(src,lyFields(L_).names)}catch(e){return slMsg('خطا در فرمول: '+e.message,true)}
- const my=++slq.run,F=L_.geo.features,out=[];slBusy(true);slMsg('در حال انتخاب ...');
+ const my=++slq.run,F=slScopedFeatures(L_),out=[];slBusy(true);slMsg('در حال انتخاب ...');
  let last=performance.now();
  try{
   for(let i=0;i<F.length;i++){
@@ -5155,12 +5121,13 @@ async function saRun(){
 function slDistVal(id){const v=parseFloat(dg($(id).value).replace(',','.'));return isFinite(v)&&v>=0?v:NaN}
 async function slLocRun(){
  const LA=slL($('slA')),LB=slL($('slB'));if(!LA||!LB)return toast('هر دو لایه را انتخاب کنید');
+ if(slScopeCheck(LA))return;
  const pred=$('slP').value,dist=pred==='distance'?slDistVal('slD'):0;
  if(pred==='distance'&&!(dist>=0))return slMsg('فاصله را (به متر) درست وارد کنید.',true);
  const my=++slq.run;slBusy(true);slMsg('در حال آماده‌سازی ...');await slYield();
  let M;try{M=slMatcher(LA.geo.features,LB.geo.features,pred,dist)}catch(e){slBusy(false);return slMsg('خطا: '+e.message,true)}
  if(!M.items.length&&pred!=='disjoint'){slBusy(false);return slMsg('لایه‌ی دوم عارضه‌ی دارای هندسه ندارد.',true)}
- const FA=LA.geo.features,out=[];let last=performance.now();
+ const FA=slScopedFeatures(LA),out=[];let last=performance.now();
  try{
   for(let i=0;i<FA.length;i++){
    const f=FA[i];
@@ -5171,46 +5138,52 @@ async function slLocRun(){
  const pn=SL_PRED.find(p=>p[0]===pred)[1].replace(/\s*\(.*\)/,'');
  slPrepare([{title:'انتخاب با موقعیت',tag:'انتخاب با موقعیت',Lsrc:LA,feats:out.map(f=>copyFeat(f,{})),col:'#fb8c00'}],'«'+LA.name+'» '+pn+(pred==='distance'?' ('+fmtD(dist)+')':'')+' «'+LB.name+'»: '+out.length+' از '+FA.length)}
 
-/* ---- run: Join attributes by location (summary) ---- */
+/* ---- run: Spatial Join (one output feature per matching pair; no summary) ---- */
 async function sjRun(){
-  const LA=slL($('sjA')),LB=slL($('sjB'));if(!LA||!LB)return toast('هر دو لایه را انتخاب کنید');
-  const preds=[...document.querySelectorAll('#sjPc input[data-p]:checked')].map(i=>i.dataset.p);
-  if(!preds.length)return slMsg('حداقل یک شرط مکانی (مثلاً «برخورد») را تیک بزنید.',true);
-  const dist=preds.includes('distance')?slDistVal('sjD'):0;
-  if(preds.includes('distance')&&!(dist>=0))return slMsg('فاصله را (به متر) درست وارد کنید.',true);
-  const fl=lyFields(LB);
-  let fields=[...$('sjF').querySelectorAll('input:checked')].map(i=>i.value),stats=[...$('sjS').querySelectorAll('input:checked')].map(i=>i.value);
-  const pickedS=stats.slice();
-  if(!fields.length)fields=fl.names.slice();                       /* خالی = همه‌ی فیلدها */
-  if(!stats.length)stats=JS_STATS.map(x=>x[0]);                    /* خالی = همه‌ی خلاصه‌ها */
-  const pre=$('sjPre').value.trim(),drop=$('sjDrop').checked,oname=$('sjOut').value.trim();
-  const plan=[];
-  fields.forEach(fn=>{const isN=fl.num.has(fn);stats.forEach(st=>{if(JS_NUMONLY.has(st)&&!isN)return;if(JS_STRONLY.has(st)&&isN)return;plan.push([fn,st])})});
-  if(plan.length>400)return slMsg('تعداد ستون‌های خروجی ('+plan.length+') زیاد است؛ فیلدها یا خلاصه‌های کمتری انتخاب کنید.',true);
-  slSave({jstats:pickedS,pre,drop,jout:oname,joinD:$('sjD').value});
-  const my=++slq.run;slBusy(true);slMsg('در حال آماده‌سازی ...');await slYield();
-  let M;try{M=slMatcher(LA.geo.features,LB.geo.features,preds,dist)}catch(e){slBusy(false);return slMsg('خطا: '+e.message,true)}
-  const FA=LA.geo.features,feats=[];let last=performance.now(),unmatched=0,firstKey=null;
-  try{
-   for(let i=0;i<FA.length;i++){
-    const f=FA[i];
-    if(f&&f.geometry){
-     const ms=M.match(f).map(it=>it.f);
-     if(!ms.length)unmatched++;
-     if(ms.length||!drop){
-      const have=f.properties||{},ex={join_count:ms.length},rc={};
-      plan.forEach(([fn,st])=>{
-       let c=rc[fn];
-       if(!c){const raw=ms.map(b=>b.properties&&b.properties[fn]).filter(v=>!isImg(v));c=rc[fn]={raw,vals:raw.filter(v=>v!=null&&v!=='')}}
-       let k=pre+fn+'_'+st;while(k in have||k in ex)k+='_';
-       ex[k]=jsStat(st,c.vals,c.raw);if(!firstKey)firstKey=k});
-      feats.push(copyFeat(f,ex))}}
-    if(performance.now()-last>40){if(slq.run!==my)return;slMsg('در حال اتصال ... '+(i+1)+' از '+FA.length);await slYield();last=performance.now()}}
-  }catch(e){slBusy(false);return slMsg('خطا هنگام محاسبه: '+e.message,true)}
-  slBusy(false);if(slq.run!==my)return;
-  const outs=[{title:oname||'اتصال مکانی',tag:'اتصال مکانی',Lsrc:LA,feats,col:'#7e57c2',
-   lab:firstKey?{on:true,src:'col',field:firstKey,size:13,bold:true,color:'#111111',halo:'#ffffff',minZoom:14}:null}];
-  slPrepare(outs,'«'+LA.name+'» ← «'+LB.name+'»؛ '+(FA.length-unmatched)+' عارضه تطابق داشت'+(drop?'':' و '+unmatched+' عارضه بدون تطابق (join_count=0) ماند')+'؛ '+(plan.length+1)+' ستون جدید')}
+ const LA=slL($('sjA')),LB=slL($('sjB'));
+ if(!LA||!LB)return toast('هر دو لایه را انتخاب کنید');
+ if(LA.id===LB.id)return slMsg('برای اتصال مکانی، دو لایه‌ی متفاوت انتخاب کنید.',true);
+ if(slScopeCheck(LA))return;
+ const preds=[...document.querySelectorAll('#sjPc input[data-p]:checked')].map(i=>i.dataset.p);
+ if(!preds.length)return slMsg('حداقل یک رابطه‌ی مکانی را انتخاب کنید.',true);
+ const dist=preds.includes('distance')?slDistVal('sjD'):0;
+ if(preds.includes('distance')&&!(dist>=0))return slMsg('فاصله را (به متر) درست وارد کنید.',true);
+ const pre=$('sjPre').value.trim(),oname=$('sjOut').value.trim()||'اتصال مکانی';
+ slSave({pre,jout:oname,joinD:$('sjD').value,joinPs:preds});
+ const my=++slq.run;slBusy(true);slMsg('در حال آماده‌سازی اتصال مکانی ...');await slYield();
+ let M;try{M=slMatcher(LA.geo.features,LB.geo.features,preds,dist)}
+ catch(e){slBusy(false);return slMsg('خطا در آماده‌سازی رابطه‌ی مکانی: '+e.message,true)}
+ const FA=slScopedFeatures(LA),feats=[];let last=performance.now(),matched=0,pairs=0;
+ const joinFields=lyFields(LB).names;
+ try{
+  for(let i=0;i<FA.length;i++){
+   const f=FA[i];if(!f||!f.geometry)continue;
+   const matches=M.match(f).map(it=>it.f).filter(x=>x&&x.geometry);
+   if(matches.length){
+    matched++;
+    matches.forEach((g,j)=>{
+     const props=Object.assign({},f.properties||{});
+     joinFields.forEach(k=>{
+      let outKey=pre+k;
+      while(Object.prototype.hasOwnProperty.call(props,outKey))outKey='b_'+outKey;
+      props[outKey]=g.properties&&Object.prototype.hasOwnProperty.call(g.properties,k)?g.properties[k]:null;
+     });
+     props['join_source_layer']=LA.name;
+     props['join_target_layer']=LB.name;
+     props['join_match_index']=j+1;
+     props['join_match_total']=matches.length;
+     feats.push({type:'Feature',properties:props,geometry:f.geometry});
+    });
+    pairs+=matches.length;
+   }
+   if(performance.now()-last>40){if(slq.run!==my)return;slMsg('در حال اتصال ... '+(i+1)+' از '+FA.length+' عارضه');await slYield();last=performance.now()}
+  }
+ }catch(e){slBusy(false);return slMsg('خطا هنگام اتصال: '+e.message,true)}
+ slBusy(false);if(slq.run!==my)return;
+ if(!feats.length)return slMsg('هیچ جفت عارضه‌ای با رابطه‌ی مکانی انتخاب‌شده پیدا نشد؛ خروجی ساخته نشد.',true);
+ const outs=[{title:oname,tag:'اتصال با موقعیت',Lsrc:LA,feats,col:'#0b84c6'}];
+ slPrepare(outs,`${pairs} جفت اتصال از ${matched} عارضه‌ی لایه‌ی اول؛ ویژگی‌های لایه‌ی دوم بدون خلاصه‌سازی اضافه شدند`);
+}
 
 $('slRun').onclick=()=>{
  if(!layers.length)return toast('ابتدا یک فایل مکانی بارگذاری کنید');
