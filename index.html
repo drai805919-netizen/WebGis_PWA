@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f5f4e">
 <script>try{var __t=JSON.parse(localStorage.getItem("webgis_settings")||"{}").theme,__h=new Date().getHours();document.documentElement.dataset.theme=(__t==="dark"||(__t==="auto"&&(__h<6||__h>=18)))?"dark":"light"}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.38">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.38">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.38">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.39">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.39">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.39">
 <link rel="stylesheet" href="lib/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'">
 <style>
 :root{--bg:#f4f6f3;--fg:#17261f;--pri:#1f6f5c;--pri2:#e8f1ee;--bd:#cfd9d3}
@@ -256,15 +256,6 @@ html[data-theme=dark] .pill,html[data-theme=dark] button.pill{color:#fff}
 #saRows .sar{margin:4px 0}
 #saRows select,#saRows input.v{font:inherit;font-size:13px;padding:7px;border:1px solid var(--bd);border-radius:8px;background:var(--sf,#fff);color:var(--fg);min-width:0}
 #saRows .row{gap:4px;flex-wrap:nowrap}#saRows .row select{flex:1}
-/* ===== v38: GeoNegar brand card ===== */
-#brandC{margin:14px auto 6px;max-width:340px;padding:14px 12px;border:1px solid var(--bd);border-radius:20px;text-align:center}
-#brandC img{border-radius:16px;border:1px solid var(--bd);background:#f2f2f2}
-#brandC .bn{font-size:24px;font-weight:800;color:#1b8f94;margin-top:6px;line-height:1.4}
-#brandC .be{font-size:19px;font-weight:800;direction:ltr}
-#brandC .bs{font-size:11px;letter-spacing:.4px;color:#777;direction:ltr;margin:2px 0 8px}
-#brandC .bt{font-size:14px;font-weight:800;border-top:1px solid var(--bd);padding-top:8px}
-#brandC .bd{font-size:12px;color:#777;line-height:1.9}
-html[data-theme=dark] #brandC .bn{color:#4fc3c8}html[data-theme=dark] #brandC .bs,html[data-theme=dark] #brandC .bd{color:var(--mt,#a9b0b9)}
 </style>
 <script>
 /* v22: promise-based confirm dialog (replaces native confirm: no site title, Persian buttons) */
@@ -456,7 +447,6 @@ return new Promise(function(r){res=r})}})();
 </div>
 
 <div id="sMore" class="sheet"><h3>همه‌ی منوها</h3><div id="moreGrid"></div>
-<div id="brandC"><img src="icon-192.png" alt="" width="72" height="72"><div class="bn">ژئونگار</div><div class="be">GeoNegar</div><div class="bs">SMART GEOSPATIAL PLATFORM</div><div class="bt">از مکان تا هوشمندی</div><div class="bd">سامانه جامع مدیریت، پردازش و تحلیل اطلاعات مکانی</div></div>
 <div id="verLbl"></div></div>
 <div id="sGuide" class="sheet"><h3>راهنمای سامانه</h3><iframe id="guideFrame" title="راهنمای سامانه"></iframe></div>
 
@@ -4199,7 +4189,7 @@ function uiBuild(){
  ['bR','bE','bFx','bS','bB','bPx','bSet','bGd'].forEach(id=>{const b=$(id);if(b){b.classList.add('tile');grid.appendChild(b)}});
  ['bL','bMk','bI','bT'].forEach(id=>bar.appendChild($(id)));
  bar.appendChild($('bMore'))}
-const APP_VER='1.05.38'; /* major.minor.counter — the last number grows by 1 with every change */
+const APP_VER='1.05.39'; /* major.minor.counter — the last number grows by 1 with every change */
 $('verLbl').textContent='ژئونگار — نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 $('bMore').onclick=()=>openSheet('sMore');
 $('bFx').onclick=()=>openSheet('sFix');$('bPx').onclick=()=>openSheet('sPrx');$('bSet').onclick=()=>openSheet('sSet');$('bGd').onclick=()=>openSheet('sGuide');
@@ -5033,7 +5023,7 @@ function idTabSet(t){
  idm.tab=t;
  document.querySelectorAll('#idTab button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
  $('idPaneId').hidden=t!=='id';$('idPaneSel').hidden=t!=='sel';
- if(t==='sel'){map.getContainer().style.cursor='';slFill(true);slToolSet(slq.tool);if(!$('saRows').children.length)saAddRow()}
+ if(t==='sel'){map.getContainer().style.cursor='';if(!$('saExpr').value.trim())slq.man=false;slFill(true);slToolSet(slq.tool);if(!$('saRows').children.length)saAddRow()}
  else if(idm.active)map.getContainer().style.cursor=idm.phase==='draw'?'crosshair':''}
 $('idTab').onclick=e=>{const b=e.target.closest('button');if(b)idTabSet(b.dataset.t)};
 $('slTool').onclick=e=>{const b=e.target.closest('button');if(b)slToolSet(b.dataset.t)};
@@ -5044,14 +5034,14 @@ $('slP').onchange=()=>{slSave({locP:$('slP').value});slDistVis()};$('sjP').oncha
 $('slD').onchange=()=>slSave({locD:$('slD').value});$('sjD').onchange=()=>slSave({joinD:$('sjD').value});
 $('saAdd').onclick=()=>saAddRow();
 $('saRebuild').onclick=()=>{slq.man=false;$('saExpr').value=saBuild()};
-$('saExpr').oninput=()=>{slq.man=true};
+$('saExpr').oninput=()=>{slq.man=$('saExpr').value.trim()!==''};
 $('sjAll').onclick=()=>$('sjF').querySelectorAll('input').forEach(i=>i.checked=true);
 $('sjNone').onclick=()=>$('sjF').querySelectorAll('input').forEach(i=>i.checked=false);
 $('slClr').onclick=()=>{slq.run++;slMsg('');$('slRun').disabled=false};
 
 /* ---- results ---- */
 function slFinish(title,Lsrc,feats,col,note){
- if(!feats.length){slq.resL=null;slMsg('هیچ عارضه‌ای انتخاب نشد.'+(note?' ('+note+')':''),true);return}
+ if(!feats.length){slq.resL=null;slMsg('هیچ عارضه‌ای با این شرط/رابطه انتخاب نشد؛ شرط، لایه‌ها یا رابطه‌ی مکانی را بررسی کنید.',true);return}
  const R=mkResLayer(title+' — '+Lsrc.name+' ('+feats.length+') '+jalali(),feats);
  R.color=col;rebuild(R);R.on=true;R.lyr.addTo(map);saveL(R);renderList();slq.resL=R;
  try{map.fitBounds(R.lyr.getBounds(),{paddingTopLeft:[20,70],paddingBottomRight:[20,Math.min($('sId').offsetHeight+130,innerHeight*.6)],maxZoom:19})}catch(e){}
@@ -5071,7 +5061,9 @@ function slBusy(on){$('slRun').disabled=on}
 /* ---- run: Select By Attribute ---- */
 async function saRun(){
  const L_=slL($('saL'));if(!L_)return toast('لایه‌ای انتخاب نشده است');
- const src=$('saExpr').value.trim();if(!src)return slMsg('شرط یا فرمول خالی است؛ حداقل یک شرط بسازید.',true);
+ let src=$('saExpr').value.trim();
+ if(!src){src=saBuild();slq.man=false;$('saExpr').value=src}   /* کادر فرمول خالی ولی شرط‌های بالا پر است → از خود شرط‌ها ساخته می‌شود */
+ if(!src)return slMsg('شرط کامل نیست: در ردیف شرط، ستون و مقدار را وارد کنید (یا فرمول را مستقیم بنویسید).',true);
  let pred;try{pred=sqlCompile(src,lyFields(L_).names)}catch(e){return slMsg('خطا در فرمول: '+e.message,true)}
  const my=++slq.run,F=L_.geo.features,out=[];slBusy(true);slMsg('در حال انتخاب ...');
  let last=performance.now();
