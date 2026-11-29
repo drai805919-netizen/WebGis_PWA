@@ -350,6 +350,23 @@ html[data-theme=dark] #gnGate .gnc2,html[data-theme=dark] #sSec .gnc2{background
 #sSec .gnl2{display:block;font-size:12px;margin:6px 0}#sSec .gnl2 input{display:block;width:100%;box-sizing:border-box;margin-top:3px}
 #sSec .gnm{margin:6px 0;padding:8px 10px;border-radius:9px;background:#fdeceb;color:#a5281b;font-size:12px}
 
+/* ===== v50: login page — glass card, login icon, field icons ===== */
+#gnGate{background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='rgba%2831%2C111%2C92%2C.20%29'%20stroke-width='.9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M15%203h4a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202h-4'/%3E%3Cpath%20d='m10%2017%205-5-5-5'/%3E%3Cpath%20d='M15%2012H3'/%3E%3C/svg%3E") no-repeat 50% 22px/min(52vw,200px),radial-gradient(circle at 18% 12%,rgba(46,160,140,.38) 0,transparent 42%),radial-gradient(circle at 88% 82%,rgba(26,115,232,.22) 0,transparent 46%),radial-gradient(circle at 50% 30%,#eaf5f2 0,#d3e6e0 55%,#bcd6cf 100%)}
+html[data-theme=dark] #gnGate{background:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='rgba%28255%2C255%2C255%2C.13%29'%20stroke-width='.9'%20stroke-linecap='round'%20stroke-linejoin='round'%3E%3Cpath%20d='M15%203h4a2%202%200%200%201%202%202v14a2%202%200%200%201-2%202h-4'/%3E%3Cpath%20d='m10%2017%205-5-5-5'/%3E%3Cpath%20d='M15%2012H3'/%3E%3C/svg%3E") no-repeat 50% 22px/min(52vw,200px),radial-gradient(circle at 18% 12%,rgba(46,160,140,.30) 0,transparent 42%),radial-gradient(circle at 88% 82%,rgba(91,155,255,.20) 0,transparent 46%),radial-gradient(circle at 50% 30%,#232b33 0,#14181d 70%)}
+#gnCard{background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);border:1px solid rgba(255,255,255,.75);box-shadow:0 12px 44px rgba(20,60,50,.20)}
+html[data-theme=dark] #gnCard{background:rgba(35,39,47,.62);border-color:rgba(255,255,255,.12);box-shadow:0 12px 44px rgba(0,0,0,.45)}
+#gnGate .gnbadge{width:64px;height:64px;margin:0 auto 8px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(145deg,#2a9d8f,#1f6f5c);box-shadow:0 6px 18px rgba(31,111,92,.38),0 0 0 6px rgba(255,255,255,.35)}
+#gnGate .gnbadge svg{width:30px;height:30px}
+html[data-theme=dark] #gnGate .gnbadge{box-shadow:0 6px 18px rgba(0,0,0,.5),0 0 0 6px rgba(255,255,255,.08)}
+#gnGate .gni,#gnGate .gnp{position:relative}
+#gnGate .gnic{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:#1f6f5c;opacity:.9;pointer-events:none;display:flex}
+#gnGate .gnic svg{width:20px;height:20px}
+html[data-theme=dark] #gnGate .gnic{color:#6fc3a9}
+#gnGate .gni input,#gnGate .gnp input{padding-right:42px!important}
+#gnGate input[type=text],#gnGate input[type=password]{background:rgba(255,255,255,.78)}
+html[data-theme=dark] #gnGate input[type=text],html[data-theme=dark] #gnGate input[type=password]{background:rgba(45,49,57,.8)}
+#gnGate .gnbtn{background:linear-gradient(145deg,#2a9d8f,#1f6f5c);box-shadow:0 4px 14px rgba(31,111,92,.32)}
+#gnGate .gnbtn.g{background:rgba(232,241,238,.85);box-shadow:none}
 </style>
 <script>
 /* v22: promise-based confirm dialog (replaces native confirm: no site title, Persian buttons) */
@@ -4990,10 +5007,8 @@ $('pickMe').onclick=async()=>{
  map.setView([fx.lat,fx.lon],Math.max(map.getZoom(),17))};
 
 /* ---- use the picker for single-point selections ---- */
-$('bMk').onclick=()=>{
- if(mkMode){openSheet('sMark');return}
- if(mkType==='pg'){openSheet('sMark');mkTypeSet('pg');return}
- pickMap({title:'محل نشانگر را انتخاب کنید — نقشه را تکان دهید',ok:'انتخاب محل',onPick:ll=>{openSheet('sMark');placePend(ll)}})};
+/* «نشانگر»: مستقیم کادر ثبت با سه تب نقطه / خط / چندضلعی باز می‌شود (بدون مرحله‌ی «انتخاب محل» جداگانه) */
+$('bMk').onclick=()=>openSheet('sMark');
 function rtPickMap(w){
  pickMap({title:(w==='A'?'مبدأ':'مقصد')+' را انتخاب کنید — نقشه را تکان دهید',ok:w==='A'?'انتخاب مبدأ':'انتخاب مقصد',
   onPick:ll=>{rtSet(w,ll);const other=w==='A'?'B':'A';if(!rt[other])setTimeout(()=>rtPickMap(other),300)}})}
@@ -5753,10 +5768,13 @@ const GNA=(()=>{
  function setMsg(m,ok){msg=m||'';msgOk=!!ok}
  const stop=()=>{clearInterval(tmr);tmr=0};
  function mark(){shownAt=Date.now();inputs=0}
- function fld(id,label,type,extra){return `<label class="gnl" for="${id}">${label}</label><input id="${id}" type="${type||'text'}" autocomplete="off" autocapitalize="off" spellcheck="false" ${extra||''}>`}
- function pwField(id,label,ac){return `<label class="gnl" for="${id}">${label}</label><div class="gnp"><input id="${id}" type="password" autocomplete="${ac||'off'}" spellcheck="false"><button type="button" class="gnt" data-eye="${id}" aria-label="نمایش رمز">👁</button></div>`}
+ const IC_USER='<span class="gnic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>';
+ const IC_KEY='<span class="gnic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 20 3"/><path d="m16 7 3 3"/><path d="m13.5 9.5 2 2"/></svg></span>';
+ const IC_LOGIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>';
+ function fld(id,label,type,extra){const ic=id==='gnU'?IC_USER:id==='gnR'?IC_KEY:'';const inp=`<input id="${id}" type="${type||'text'}" autocomplete="off" autocapitalize="off" spellcheck="false" ${extra||''}>`;return `<label class="gnl" for="${id}">${label}</label>`+(ic?`<div class="gni">${ic}${inp}</div>`:inp)}
+ function pwField(id,label,ac){return `<label class="gnl" for="${id}">${label}</label><div class="gnp">${IC_KEY}<input id="${id}" type="password" autocomplete="${ac||'off'}" spellcheck="false"><button type="button" class="gnt" data-eye="${id}" aria-label="نمایش رمز">👁</button></div>`}
  function wireEyes(){card.querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{const i=$(b.dataset.eye);i.type=i.type==='password'?'text':'password'})}
- const brand='<div class="gnb"><div class="gnn">ژئونگار</div><div class="gns">ورود به سامانه</div></div>';
+ const brand='<div class="gnb"><div class="gnbadge">'+IC_LOGIN+'</div><div class="gnn">ژئونگار</div><div class="gns">ورود به سامانه</div></div>';
  /* --- setup --- */
  function renderSetup(){
   stop();mark();
