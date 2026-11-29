@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#087fbd">
 <script>try{var __t=JSON.parse(localStorage.getItem("webgis_settings")||"{}").theme,__h=new Date().getHours();document.documentElement.dataset.theme=(__t==="dark"||(__t==="auto"&&(__h<6||__h>=18)))?"dark":"light"}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.43">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.43">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.43">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.44">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.44">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.44">
 <link rel="stylesheet" href="lib/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'">
 <style>
 :root{--bg:#f4f6f3;--fg:#17261f;--pri:#1f6f5c;--pri2:#e8f1ee;--bd:#cfd9d3}
@@ -268,6 +268,10 @@ html[data-theme=dark] .pill,html[data-theme=dark] button.pill{color:#fff}
 /* v41: join form like QGIS */
 .sjh{font-weight:700;font-size:13px;margin:10px 0 2px}.sjc{font-weight:400;font-size:12px;color:var(--mt,#555)}
 #atAct[hidden]{display:none}
+.pgv{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #8e44ad;box-sizing:border-box;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.mkc{border:1px solid var(--bd);border-radius:10px;padding:8px;margin:6px 0;background:var(--pri2)}
+.mkc .g2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:3px 0}
+.mkc input,.mkc select{width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--sf,#fff);color:var(--fg);min-width:0}
 .bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
 .bgrid.c2{grid-template-columns:repeat(2,1fr)}
 .bgrid>.btn{width:100%;margin:0;padding:11px 6px;font-size:13px;line-height:1.5;text-align:center;box-sizing:border-box}
@@ -371,10 +375,20 @@ return new Promise(function(r){res=r})}})();
 </div></div>
 
 <div id="sMark" class="sheet"><h3>نشانگر جدید</h3>
-<div style="font-size:13px">نقطه را بکشید تا دقیق‌تر شود، یا جای دیگری از نقشه ضربه بزنید.</div>
-<div class="row"><input type="text" id="mName" placeholder="نام نشانگر" style="direction:rtl"><input type="text" id="mDesc" placeholder="توضیحات (اختیاری)" style="direction:rtl"></div>
+<div class="seg" id="mkType"><button data-t="pt" class="on">📍 نقطه</button><button data-t="pg">⬠ چندضلعی</button></div>
+<div id="mkHint" style="font-size:13px"></div>
+<div id="mkPgBar" hidden>
+<div id="pgSt" style="font-size:13px;margin:6px 0"></div>
+<div class="bgrid c2"><button class="btn g" id="pgUndo">↩ برگشت رأس</button><button class="btn r" id="pgClr">🗑 پاک کردن</button><button class="btn g" id="pgMe">📍 رأس = موقعیت من</button><button class="btn" id="pgDone">✔ پایان رسم</button></div>
+</div>
+<div id="mkForm">
+<div class="row"><input type="text" id="mName" placeholder="نام" style="direction:rtl"><input type="text" id="mDesc" placeholder="توضیحات (اختیاری)" style="direction:rtl"></div>
+<div class="sjh">ستون‌های دلخواه (نام و مقدار)</div>
+<div id="mkCols"></div>
+<div class="bgrid c2"><button class="btn g" id="mkColAdd">+ افزودن ستون</button></div>
 <div class="row"><button class="btn g" id="mShot">📷 گرفتن عکس</button><input type="file" id="mCam" accept="image/*" capture="environment" hidden><label class="btn g">🖼 انتخاب از گالری<input type="file" id="mGal" accept="image/*" hidden></label><img id="mThumb" class="thumb" alt="" style="display:none"><button class="btn r" id="mPhotoDel" style="display:none">حذف عکس</button></div>
-<div class="row"><button class="btn" id="mCenter">ثبت نشانگر</button><button class="btn g" id="mMe">موقعیت من</button><button class="btn r" id="mCancel">لغو</button></div>
+<div class="bgrid c2"><button class="btn" id="mCenter">ثبت نشانگر</button><button class="btn g" id="mMe">موقعیت من</button><button class="btn g" id="pgBack" style="display:none">✏ ویرایش رأس‌ها</button><button class="btn r" id="mCancel">لغو</button></div>
+</div>
 <div id="mInfo" style="font-size:13px"></div></div>
 
 <div id="sRule" class="sheet mini"><div id="rInfo" style="font-size:14px;margin-bottom:6px"></div>
@@ -2872,13 +2886,15 @@ async function addMarker(lat,lon){
  if(addBusy)return;addBusy=true;
  let fx;try{fx=await userFix(true)}finally{addBusy=false}
  if(!fx)return;
- const props={'نام':name};const d=$('mDesc').value.trim();if(d)props['توضیحات']=d;const j=jalali();if(j)props['تاریخ شمسی']=j;props['زمان']=greg();if(mPhoto)props['عکس']=await PH.put(mPhoto);
+ const props={'نام':name};const d=$('mDesc').value.trim();if(d)props['توضیحات']=d;
+ const cx=mkColsRead();if(!cx)return;Object.assign(props,cx);
+ const j=jalali();if(j)props['تاریخ شمسی']=j;props['زمان']=greg();if(mPhoto)props['عکس']=await PH.put(mPhoto);
  const f={type:'Feature',properties:props,geometry:{type:'Point',coordinates:[+lon.toFixed(7),+lat.toFixed(7)]}};
  applyStamp(f,fx,'ایجاد');
  if(!userL||!layers.includes(userL))userL=mkLayer('نشانگرهای من',{type:'FeatureCollection',features:[]},true);
  if(!userL.on){userL.on=true;userL.lyr.addTo(map)}
  userL.geo.features.push(f);rebuild(userL);
- $('mName').value='';$('mDesc').value='';clearPhoto();
+ $('mName').value='';$('mDesc').value='';mkColsClear();clearPhoto();
  rmPend();$('sMark').classList.remove('show');toast('«'+name+'» ثبت شد؛ برای نقطه بعدی روی نقشه ضربه بزنید',4000)}
 function clearPhoto(){mPhoto=null;$('mThumb').style.display='none';$('mPhotoDel').style.display='none'}
 function setMPhoto(d){mPhoto=d;$('mThumb').src=d;$('mThumb').style.display='';$('mPhotoDel').style.display='';toast('عکس آماده شد (حدود '+Math.round(d.length*.75/1024)+' کیلوبایت)')}
@@ -2907,7 +2923,7 @@ $('camShot').onclick=()=>{const v=$('camV');if(!v.videoWidth)return toast('دو�
  c.width=Math.round(v.videoWidth*k);c.height=Math.round(v.videoHeight*k);c.getContext('2d').drawImage(v,0,0,c.width,c.height);camClose(c.toDataURL('image/jpeg',.72))};
 async function shootPhoto(cb,fb){const r=await camOpen();if(r===false){if(fb)fb.click();return}if(r)cb(r)}
 function rmPend(){if(pend){map.removeLayer(pend);pend=null}}
-function setMk(on){mkMode=on;$('bMk').classList.toggle('on',on);if(!on)rmPend()}
+function setMk(on){mkMode=on;$('bMk').classList.toggle('on',on);if(!on){rmPend();pgReset()}}
 function updPend(){if(!pend)return;const p=pend.getLatLng(),u=UTM.fwd(p.lat,p.lng);
  $('mInfo').innerHTML=`طول: <b dir="ltr">${p.lng.toFixed(6)}</b> | عرض: <b dir="ltr">${p.lat.toFixed(6)}</b><br>UTM (زون 39N): <b dir="ltr">${u.E.toFixed(0)} / ${u.N.toFixed(0)}</b>`}
 function placePend(ll){
@@ -2918,16 +2934,140 @@ function placePend(ll){
  setTimeout(()=>{const top=$('sMark').getBoundingClientRect().top,pt=map.latLngToContainerPoint(pend.getLatLng());if(pt.y>top-40)map.panBy([0,pt.y-top+60])},60)}
 map.on('click',e=>{
  if(idm.active&&idm.phase==='draw'&&idm.tab!=='sel'){idClick(e.latlng);return}
- if(mkMode)placePend(e.latlng);
+ if(mkMode){if(mkType==='pg')pgClick(e.latlng);else placePend(e.latlng)}
  else if(ruler){rp.push(e.latlng);rDraw()}
  else if(ed.active&&ed.mode==='line')addVertex(e.latlng);
  else if(ed.active&&ed.mode==='point')putPP(e.latlng)
  else if(rt.active&&rt.pick)rtSet(rt.pick,e.latlng)});
 map.on('popupopen',e=>{if(mkMode||ruler||drawing||(idm.active&&idm.phase==='draw')||(ed.active&&ed.mode!=='attr')||rt.pick)e.popup.remove()});
 map.on('moveend',()=>{if(ed.active&&ed.pts.length)edDraw()});
-$('mCancel').onclick=()=>{rmPend();$('sMark').classList.remove('show')};
-$('mCenter').onclick=()=>{if(!pend)return toast('ابتدا روی نقشه ضربه بزنید');const p=pend.getLatLng();addMarker(p.lat,p.lng)};
+$('mCancel').onclick=()=>{rmPend();pgReset();$('sMark').classList.remove('show')};
+$('mCenter').onclick=()=>{if(mkType==='pg')return savePoly();if(!pend)return toast('ابتدا روی نقشه ضربه بزنید');const p=pend.getLatLng();addMarker(p.lat,p.lng)};
 $('mMe').onclick=()=>{if(!myPos)return toast('ابتدا «موقعیت من» را فعال کنید');placePend(L.latLng(myPos[0],myPos[1]));map.panTo(myPos)};
+
+/* ---------- Custom columns for markers / polygons ---------- */
+const MK_RES=['نام','توضیحات','مساحت (متر مربع)','محیط (متر)','تاریخ شمسی','زمان','عکس'];
+const MK_LS='geonegar-mk-cols-v1';
+function mkColsSave(){try{localStorage.setItem(MK_LS,JSON.stringify([...document.querySelectorAll('#mkCols .mkc')].map(r=>({n:r.querySelector('.n').value.trim(),t:r.querySelector('.t').value}))))}catch(e){}}
+function mkColAdd(pre){
+ const r=document.createElement('div');r.className='mkc';
+ r.innerHTML='<div class="g2"><input class="n" type="text" placeholder="نام ستون" maxlength="40" style="direction:rtl"><input class="v" type="text" placeholder="مقدار" style="direction:rtl"></div><div class="g2"><select class="t"><option value="text">نوع: متن</option><option value="num">نوع: عدد</option></select><button type="button" class="btn r x" style="padding:8px">✕ حذف ستون</button></div>';
+ if(pre){r.querySelector('.n').value=pre.n||'';r.querySelector('.t').value=pre.t==='num'?'num':'text'}
+ r.querySelector('.n').oninput=r.querySelector('.t').onchange=mkColsSave;
+ r.querySelector('.x').onclick=()=>{r.remove();mkColsSave()};
+ $('mkCols').appendChild(r);mkColsSave();return r}
+function mkColsClear(){document.querySelectorAll('#mkCols .mkc .v').forEach(i=>{i.value=''})}
+/* returns {column:value} or null (error shown) */
+function mkColsRead(){
+ const out={},seen=new Set();
+ for(const r of document.querySelectorAll('#mkCols .mkc')){
+  const n=r.querySelector('.n').value.trim(),v=r.querySelector('.v').value.trim(),t=r.querySelector('.t').value;
+  if(!n&&!v)continue;
+  if(!n){toast('برای مقدار واردشده، نام ستون را بنویسید');return null}
+  if(MK_RES.includes(n)||UKEYS.includes(n)){toast('نام ستون «'+n+'» رزرو است؛ نام دیگری بگذارید',5000);return null}
+  if(seen.has(n)){toast('نام ستون «'+n+'» تکراری است',5000);return null}
+  seen.add(n);
+  if(t==='num'){
+   if(v==='')out[n]=null;
+   else if(isNum(v))out[n]=numOf(v);
+   else{toast('مقدار ستون «'+n+'» باید عدد باشد',5000);return null}}
+  else out[n]=v}
+ return out}
+$('mkColAdd').onclick=()=>mkColAdd();
+(function(){let a=[];try{a=JSON.parse(localStorage.getItem(MK_LS)||'[]')}catch(e){}if(Array.isArray(a))a.slice(0,30).forEach(c=>{if(c&&typeof c==='object')mkColAdd(c)})})();
+
+/* ---------- Polygon drawing (Leaflet: tap to add vertices, drag to adjust) ---------- */
+let mkType='pt';try{if(localStorage.getItem('mk_type')==='pg')mkType='pg'}catch(e){}
+const pg={pts:[],phase:'draw',grp:L.layerGroup(),shape:null,mks:[]};
+const PG_HINT={pt:'نقطه را بکشید تا دقیق‌تر شود، یا جای دیگری از نقشه ضربه بزنید.',
+ pg:'رأس‌های چندضلعی را با ضربه روی نقشه بگذارید (حداقل ۳ رأس). هر رأس با کشیدن جابه‌جا می‌شود. در پایان «پایان رسم» را بزنید.'};
+function pgPoly(){const P=pg.pts;if(P.length<3)return null;const r=P.map(p=>[+p.lng.toFixed(7),+p.lat.toFixed(7)]);r.push(r[0].slice());return turf.polygon([r])}
+function pgStats(){
+ const f=pgPoly();if(!f)return null;
+ let a=0,per=0;try{a=turf.area(f)}catch(e){}
+ try{per=turf.length(turf.polygonToLine(f),{units:'meters'})}catch(e){const P=pg.pts;for(let i=0;i<P.length;i++)per+=P[i].distanceTo(P[(i+1)%P.length])}
+ return{f,a,per}}
+function pgInfo(){
+ const st=pgStats(),n=pg.pts.length;
+ $('pgSt').innerHTML='رأس‌ها: <b>'+n+'</b>'+(st?' | مساحت: <b>'+(st.a>=1e6?(st.a/1e6).toFixed(3)+' کیلومتر مربع':st.a.toFixed(1)+' متر مربع')+'</b> | محیط: <b>'+fmtD(st.per)+'</b>':'')}
+function pgShape(){
+ if(pg.shape){pg.grp.removeLayer(pg.shape);pg.shape=null}
+ const P=pg.pts;
+ if(P.length>2)pg.shape=L.polygon(P,{color:'#8e44ad',weight:3,fillColor:'#8e44ad',fillOpacity:.15,interactive:false});
+ else if(P.length===2)pg.shape=L.polyline(P,{color:'#8e44ad',weight:3,dashArray:'6 6',interactive:false});
+ if(pg.shape)pg.grp.addLayer(pg.shape);
+ pgInfo()}
+function pgMarkers(){
+ pg.mks.forEach(m=>pg.grp.removeLayer(m));pg.mks=[];
+ if(pg.phase!=='draw')return;
+ pg.pts.forEach((ll,i)=>{
+  const m=L.marker(ll,{draggable:true,icon:L.divIcon({className:'',html:'<div class="pgv"></div>',iconSize:[22,22],iconAnchor:[11,11]})});
+  m.on('drag',e=>{pg.pts[i]=e.target.getLatLng();pgShape()});
+  pg.grp.addLayer(m);pg.mks.push(m)})}
+function pgReset(){
+ pg.pts=[];pg.phase='draw';pg.shape=null;pg.mks=[];pg.grp.clearLayers();
+ try{map.removeLayer(pg.grp)}catch(e){}
+ if(mkMode&&mkType==='pg')mkUI()}
+function mkUI(){
+ const pgm=mkType==='pg',draw=pgm&&pg.phase==='draw';
+ document.querySelectorAll('#mkType button').forEach(b=>b.classList.toggle('on',b.dataset.t===mkType));
+ $('mkHint').textContent=pgm&&pg.phase==='form'?'مشخصات چندضلعی را وارد و «ثبت چندضلعی» را بزنید.':PG_HINT[mkType];
+ $('mkPgBar').hidden=!draw;$('mkForm').hidden=draw;
+ $('mCenter').textContent=pgm?'ثبت چندضلعی':'ثبت نشانگر';
+ $('mMe').style.display=pgm?'none':'';$('pgBack').style.display=pgm?'':'none';
+ $('mInfo').style.display=pgm?'none':'';
+ $('sMark').classList.toggle('mini',draw);
+ if(pgm)pgInfo()}
+function mkTypeSet(t){
+ mkType=t;try{localStorage.setItem('mk_type',t)}catch(e){}
+ if(t==='pg'){rmPend()}else{pgReset()}
+ pg.phase='draw';mkUI();
+ if(t==='pg')$('sMark').classList.add('show')}
+function pgShow(){
+ $('sMark').classList.add('show');
+ setTimeout(()=>{const P=pg.pts;if(!P.length)return;const top=$('sMark').getBoundingClientRect().top,pt=map.latLngToContainerPoint(P[P.length-1]);if(pt.y>top-40)map.panBy([0,pt.y-top+60])},60)}
+function pgClick(ll){
+ if(pg.phase!=='draw')return;
+ if(!map.hasLayer(pg.grp))pg.grp.addTo(map);
+ pg.pts.push(ll);pgMarkers();pgShape();mkUI();pgShow()}
+$('mkType').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.t===mkType)return;mkTypeSet(b.dataset.t)};
+$('pgUndo').onclick=()=>{pg.pts.pop();pgMarkers();pgShape()};
+$('pgClr').onclick=()=>{pg.pts=[];pgMarkers();pgShape()};
+$('pgMe').onclick=async()=>{
+ toast('در حال دریافت موقعیت GPS ...',6000);
+ const fx=await getFixNow();
+ if(!fx)return toast('موقعیت GPS در دسترس نیست؛ GPS را روشن کنید یا روی نقشه ضربه بزنید',5000);
+ const ll=L.latLng(fx.lat,fx.lon);pgClick(ll);map.panTo(ll)};
+$('pgDone').onclick=async()=>{
+ if(pg.pts.length<3)return toast('حداقل ۳ رأس لازم است');
+ const st=pgStats();
+ try{const k=turf.kinks(st.f);if(k&&k.features&&k.features.length&&!await dlg('اضلاع چندضلعی همدیگر را قطع می‌کنند (خودبرخورد). با همین شکل ادامه می‌دهید؟'))return}catch(e){}
+ pg.phase='form';pgMarkers();mkUI();
+ try{map.fitBounds(L.latLngBounds(pg.pts),{paddingTopLeft:[30,70],paddingBottomRight:[30,Math.min($('sMark').offsetHeight+60,innerHeight*.6)],maxZoom:19})}catch(e){}}
+$('pgBack').onclick=()=>{pg.phase='draw';pgMarkers();mkUI()};
+async function savePoly(){
+ if(pg.pts.length<3)return toast('حداقل ۳ رأس لازم است');
+ const name=$('mName').value.trim();
+ if(!name)return toast('ابتدا نام چندضلعی را وارد کنید');
+ const cx=mkColsRead();if(!cx)return;
+ if(addBusy)return;addBusy=true;
+ let fx;try{fx=await userFix(true)}finally{addBusy=false}
+ if(!fx)return;
+ const st=pgStats();let poly=st.f;try{poly=turf.rewind(poly,{reverse:false})}catch(e){}
+ const props={'نام':name};const d=$('mDesc').value.trim();if(d)props['توضیحات']=d;
+ props['مساحت (متر مربع)']=Math.round(st.a*100)/100;props['محیط (متر)']=Math.round(st.per*100)/100;
+ Object.assign(props,cx);
+ const j=jalali();if(j)props['تاریخ شمسی']=j;props['زمان']=greg();if(mPhoto)props['عکس']=await PH.put(mPhoto);
+ const f={type:'Feature',properties:props,geometry:poly.geometry};
+ applyStamp(f,fx,'ایجاد');
+ let pl=layers.find(l=>l.user&&l.name==='چندضلعی‌های من');
+ if(!pl){pl=mkLayer('چندضلعی‌های من',{type:'FeatureCollection',features:[]},true);pl.color='#8e44ad'}
+ if(!pl.on){pl.on=true;pl.lyr.addTo(map)}
+ pl.geo.features.push(f);rebuild(pl);
+ $('mName').value='';$('mDesc').value='';mkColsClear();clearPhoto();
+ pgReset();$('sMark').classList.remove('show');
+ toast('«'+name+'» در لایه‌ی «چندضلعی‌های من» ثبت شد؛ برای چندضلعی بعدی روی نقشه ضربه بزنید',5000)}
+mkUI();
 
 /* ---------- Ruler ---------- */
 let ruler=false,rp=[];
@@ -4246,7 +4386,7 @@ function uiBuild(){
  ['bR','bE','bFx','bS','bB','bPx','bSet','bGd'].forEach(id=>{const b=$(id);if(b){b.classList.add('tile');grid.appendChild(b)}});
  ['bL','bMk','bI','bT'].forEach(id=>bar.appendChild($(id)));
  bar.appendChild($('bMore'))}
-const APP_VER='1.05.43'; /* major.minor.counter — the last number grows by 1 with every change */
+const APP_VER='1.05.44'; /* major.minor.counter — the last number grows by 1 with every change */
 $('verLbl').textContent='ژئونگار — نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 $('bMore').onclick=()=>openSheet('sMore');
 $('bFx').onclick=()=>openSheet('sFix');$('bPx').onclick=()=>openSheet('sPrx');$('bSet').onclick=()=>openSheet('sSet');$('bGd').onclick=()=>openSheet('sGuide');
@@ -4662,6 +4802,7 @@ $('pickMe').onclick=async()=>{
 /* ---- use the picker for single-point selections ---- */
 $('bMk').onclick=()=>{
  if(mkMode){openSheet('sMark');return}
+ if(mkType==='pg'){openSheet('sMark');mkTypeSet('pg');return}
  pickMap({title:'محل نشانگر را انتخاب کنید — نقشه را تکان دهید',ok:'انتخاب محل',onPick:ll=>{openSheet('sMark');placePend(ll)}})};
 function rtPickMap(w){
  pickMap({title:(w==='A'?'مبدأ':'مقصد')+' را انتخاب کنید — نقشه را تکان دهید',ok:w==='A'?'انتخاب مبدأ':'انتخاب مقصد',
