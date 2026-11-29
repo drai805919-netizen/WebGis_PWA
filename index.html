@@ -459,7 +459,7 @@ return new Promise(function(r){res=r})}})();
 <div id="verLbl"></div></div>
 <div id="sGuide" class="sheet"><h3>راهنمای سامانه</h3><iframe id="guideFrame" title="راهنمای سامانه"></iframe></div>
 <div id="sTbl" class="sheet"><h3>جدول مشخصات</h3>
-<div class="row" style="align-items:center;margin-top:8px"><input type="search" id="atQ" placeholder="جستجو در همه‌ی ستون‌ها ..." style="flex:1;min-width:140px"><span id="atInfo" style="font-size:12px;color:var(--mt,#555)"></span></div>
+<div class="row" style="align-items:center;margin-top:8px"><select id="atQc" style="max-width:42%"></select><input type="search" id="atQ" placeholder="متن جستجو ..." style="flex:1;min-width:120px"><span id="atInfo" style="font-size:12px;color:var(--mt,#555)"></span></div>
 <div class="atw" id="atW"></div>
 <div class="row" id="atPg" style="justify-content:center;align-items:center;margin-top:8px"><button type="button" class="btn g" id="atPrev">قبلی</button><span id="atPn" style="font-size:13px"></span><button type="button" class="btn g" id="atNext">بعدی</button></div></div>
 
@@ -5178,7 +5178,7 @@ $('slRun').onclick=()=>{
 slq.tool=slDef().tool||'attr';
 
 /* ---------- Attribute table: a separate page listing every column of a layer ---------- */
-const AT={L:null,cols:[],idx:[],sort:null,q:'',pg:0,PS:100};
+const AT={L:null,cols:[],idx:[],sort:null,q:'',qc:-1,pg:0,PS:100};
 function atCols(L_){const names=[],seen=new Set();for(const f of L_.geo.features){const p=f&&f.properties;if(!p)continue;for(const k in p)if(!seen.has(k)){seen.add(k);names.push(k)}}return names}
 function atCell(v){
  if(v==null)return'';
@@ -5190,7 +5190,7 @@ function atView(){
  for(let i=0;i<F.length;i++){
   if(!q){idx.push(i);continue}
   const p=(F[i]&&F[i].properties)||{};
-  for(const k of AT.cols){const v=p[k];if(v!=null&&!isImg(v)&&String(v).toLowerCase().includes(q)){idx.push(i);break}}}
+  for(const k of (AT.qc>=0&&AT.cols[AT.qc]!==undefined?[AT.cols[AT.qc]]:AT.cols)){const v=p[k];if(v!=null&&!isImg(v)&&String(v).toLowerCase().includes(q)){idx.push(i);break}}}
  if(AT.sort){
   const k=AT.cols[AT.sort.c],d=AT.sort.d,get=i=>{const p=F[i]&&F[i].properties;return p?p[k]:null};
   idx.sort((a,b)=>{
@@ -5219,17 +5219,19 @@ function atRender(){
  $('atPrev').disabled=AT.pg<=0;$('atNext').disabled=AT.pg>=pages-1;
  $('atPg').style.display=pages>1?'':'none'}
 function atOpen(L_){
- AT.L=L_;AT.cols=atCols(L_);AT.q='';AT.pg=0;AT.sort=null;$('atQ').value='';
+ AT.L=L_;AT.cols=atCols(L_);AT.q='';AT.qc=-1;AT.pg=0;AT.sort=null;$('atQ').value='';
+ $('atQc').innerHTML='<option value="-1">همه‌ی ستون‌ها</option>'+AT.cols.map((c,j)=>`<option value="${j}">${esc(c)}</option>`).join('');
  const tt=$('sTbl').querySelector('.shd .ttl');if(tt)tt.textContent='جدول مشخصات — '+L_.name;
  atView();atRender();
- if(!$('sTbl').classList.contains('show'))openSheet('sTbl','sLayers');
+ if(!$('sTbl').classList.contains('show'))openSheet('sTbl','sLayers');else sheetPeek('sTbl',false);
  $('atW').scrollTop=0}
 function atZoom(i){
  const f=AT.L&&AT.L.geo.features[i];
  if(!f||!f.geometry)return toast('این عارضه هندسه ندارد');
  let b=null;try{b=L.geoJSON(f).getBounds()}catch(e){}
  if(!b||!b.isValid())return toast('زوم روی این عارضه ممکن نشد');
- openSheet('sTbl');                                   /* closes the table page (it is open) */
+ sheetPeek('sTbl',true);                              /* table slides down to a thin strip; tap/pull it up to bring the table back */
+ toast('برای برگشت به جدول، نوار پایین صفحه را لمس کنید یا بالا بکشید',4000);
  if(!map.hasLayer(AT.L.lyr))AT.L.lyr.addTo(map);
  map.invalidateSize();
  try{map.fitBounds(b,{padding:[40,40],maxZoom:19})}catch(e){}
@@ -5242,6 +5244,7 @@ $('atW').onclick=e=>{
  AT.sort=AT.sort&&AT.sort.c===c?(AT.sort.d>0?{c,d:-1}:null):{c,d:1};
  AT.pg=0;atView();atRender()};
 let _atT=0;
+$('atQc').onchange=()=>{AT.qc=+$('atQc').value;AT.pg=0;atView();atRender()};
 $('atQ').oninput=()=>{clearTimeout(_atT);_atT=setTimeout(()=>{AT.q=$('atQ').value;AT.pg=0;atView();atRender()},250)};
 $('atPrev').onclick=()=>{AT.pg--;atRender();$('atW').scrollTop=0};
 $('atNext').onclick=()=>{AT.pg++;atRender();$('atW').scrollTop=0};
