@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>رهنگار</title>
+<title>ژئونگار — GeoNegar</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f5f4e">
 <script>try{var __t=JSON.parse(localStorage.getItem("webgis_settings")||"{}").theme,__h=new Date().getHours();document.documentElement.dataset.theme=(__t==="dark"||(__t==="auto"&&(__h<6||__h>=18)))?"dark":"light"}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.37">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.37">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.37">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.38">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.38">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.38">
 <link rel="stylesheet" href="lib/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'">
 <style>
 :root{--bg:#f4f6f3;--fg:#17261f;--pri:#1f6f5c;--pri2:#e8f1ee;--bd:#cfd9d3}
@@ -249,6 +249,22 @@ html[data-theme=dark] #bar button.on span{color:#fff!important}
 html[data-theme=dark] #top{color:#fff}
 html[data-theme=dark] #tSearch,html[data-theme=dark] .ib{color:#fff!important}
 html[data-theme=dark] .pill,html[data-theme=dark] button.pill{color:#fff}
+/* ===== v38: identify → selection & spatial join tab ===== */
+.chg{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+.chp{display:inline-flex!important;align-items:center;gap:4px;font-size:12px;padding:5px 9px;border:1px solid var(--bd);border-radius:16px;background:var(--pri2)}
+.chp input{margin:0}
+#saRows .sar{margin:4px 0}
+#saRows select,#saRows input.v{font:inherit;font-size:13px;padding:7px;border:1px solid var(--bd);border-radius:8px;background:var(--sf,#fff);color:var(--fg);min-width:0}
+#saRows .row{gap:4px;flex-wrap:nowrap}#saRows .row select{flex:1}
+/* ===== v38: GeoNegar brand card ===== */
+#brandC{margin:14px auto 6px;max-width:340px;padding:14px 12px;border:1px solid var(--bd);border-radius:20px;text-align:center}
+#brandC img{border-radius:16px;border:1px solid var(--bd);background:#f2f2f2}
+#brandC .bn{font-size:24px;font-weight:800;color:#1b8f94;margin-top:6px;line-height:1.4}
+#brandC .be{font-size:19px;font-weight:800;direction:ltr}
+#brandC .bs{font-size:11px;letter-spacing:.4px;color:#777;direction:ltr;margin:2px 0 8px}
+#brandC .bt{font-size:14px;font-weight:800;border-top:1px solid var(--bd);padding-top:8px}
+#brandC .bd{font-size:12px;color:#777;line-height:1.9}
+html[data-theme=dark] #brandC .bn{color:#4fc3c8}html[data-theme=dark] #brandC .bs,html[data-theme=dark] #brandC .bd{color:var(--mt,#a9b0b9)}
 </style>
 <script>
 /* v22: promise-based confirm dialog (replaces native confirm: no site title, Persian buttons) */
@@ -289,14 +305,50 @@ return new Promise(function(r){res=r})}})();
 <div class="row"><button class="btn" id="cDone">پایان و شمارش</button><button class="btn g" id="cUndo">برگشت</button><button class="btn r" id="cClear">پاک کردن</button></div>
 <div id="cRes"></div></div>
 
-<div id="sId" class="sheet"><h3>شناسایی عوارض اطراف</h3>
+<div id="sId" class="sheet"><h3>شناسایی و تحلیل مکانی</h3>
+<div class="seg" id="idTab"><button data-t="id" class="on">🎯 شناسایی</button><button data-t="sel">🧮 انتخاب و تحلیل</button></div>
+<div id="idPaneId">
 <div class="seg" id="idTool"><button data-t="point" class="on">نقطه + شعاع</button><button data-t="line">خط</button><button data-t="poly">چندضلعی</button></div>
 <div class="row"><label id="idRL" for="idR" style="font-size:13px">شعاع (متر):</label><input type="number" id="idR" value="100" min="0" step="any" inputmode="decimal"></div>
 <div id="idHint" style="font-size:12px;color:#555;margin-bottom:4px"></div>
 <div id="idSt" style="font-size:13px;margin:2px 0"></div>
 <label style="display:block;font-size:12px;margin:2px 0"><input type="checkbox" id="idOn"> فقط لایه‌های روشن (نمایش‌داده‌شده)</label>
 <div class="row"><button class="btn" id="idRun">شناسایی عوارض</button><button class="btn g" id="idPick">انتخاب از نقشه</button><button class="btn g" id="idMe">نقطه = موقعیت من</button><button class="btn g" id="idUndo">برگشت</button><button class="btn r" id="idClr">پاک</button></div>
-<div id="idRes"></div></div>
+<div id="idRes"></div>
+</div>
+<div id="idPaneSel" hidden>
+<div class="seg" id="slTool"><button data-t="attr" class="on">انتخاب با ویژگی</button><button data-t="loc">انتخاب با موقعیت</button><button data-t="join">اتصال با موقعیت (خلاصه)</button></div>
+<div id="slHint" style="font-size:12px;color:var(--mt,#555);margin:2px 0 6px"></div>
+<div id="slAttr">
+<label>لایه‌ی ورودی<select id="saL"></select></label>
+<div style="font-weight:700;font-size:13px;margin:6px 0 2px">شرط‌ها</div>
+<div id="saRows"></div><datalist id="saDL"></datalist>
+<div class="row"><button type="button" class="btn g" id="saAdd">+ افزودن شرط</button><button type="button" class="btn g" id="saRebuild">بازسازی فرمول از شرط‌ها</button></div>
+<label>فرمول (قابل ویرایش)<textarea id="saExpr" rows="3" dir="ltr" style="font-family:monospace;font-size:13px" placeholder='"Population" > 100000 AND "Name" LIKE &apos;%Rasht%&apos;'></textarea></label>
+<div style="font-size:11px;color:var(--mt,#555)">عملگرها: = &nbsp; &lt;&gt; &nbsp; &gt; &nbsp; &lt; &nbsp; &gt;= &nbsp; &lt;= &nbsp; AND &nbsp; OR &nbsp; NOT &nbsp; LIKE (با % و _) &nbsp; IN (...) &nbsp; IS NULL &nbsp; BETWEEN. نام ستون داخل «&quot;»، متن داخل «&apos;».</div>
+</div>
+<div id="slLoc" hidden>
+<label>انتخاب عوارض از لایه‌ی (ورودی)<select id="slA"></select></label>
+<label>که نسبت به عوارض لایه‌ی دوم …<select id="slP"></select></label>
+<label>لایه‌ی دوم (مقایسه)<select id="slB"></select></label>
+<div id="slDistRow" hidden><label>فاصله (متر)<input type="number" id="slD" value="100" min="0" step="any" inputmode="decimal"></label></div>
+</div>
+<div id="slJoin" hidden>
+<label>لایه‌ی ورودی (عوارضی که ستون‌های جدید می‌گیرند)<select id="sjA"></select></label>
+<label>لایه‌ی اتصال (منبع ویژگی‌ها)<select id="sjB"></select></label>
+<label>شرط مکانی (عارضه‌ی ورودی … عارضه‌ی اتصال)<select id="sjP"></select></label>
+<div id="sjDistRow" hidden><label>فاصله (متر)<input type="number" id="sjD" value="100" min="0" step="any" inputmode="decimal"></label></div>
+<div style="font-weight:700;font-size:13px;margin:6px 0 2px">ستون‌های لایه‌ی اتصال برای خلاصه‌سازی</div>
+<div class="row"><button type="button" class="btn g" id="sjAll" style="font-size:12px">همه</button><button type="button" class="btn g" id="sjNone" style="font-size:12px">هیچ</button></div>
+<div id="sjF" class="chg"></div>
+<div style="font-weight:700;font-size:13px;margin:6px 0 2px">آمارها</div>
+<div id="sjS" class="chg"></div>
+<label>پیشوند نام ستون‌های جدید (اختیاری)<input type="text" id="sjPre" dir="ltr" placeholder="مثلاً b_"></label>
+<label style="display:block;font-size:13px;margin:4px 0"><input type="checkbox" id="sjDrop"> حذف عوارضی که با هیچ عارضه‌ای تطابق نداشتند</label>
+</div>
+<div class="row"><button type="button" class="btn" id="slRun">اجرا و ساخت لایه‌ی نتیجه</button><button type="button" class="btn r" id="slClr">توقف / پاک</button></div>
+<div id="slRes"></div>
+</div></div>
 
 <div id="sMark" class="sheet"><h3>نشانگر جدید</h3>
 <div style="font-size:13px">نقطه را بکشید تا دقیق‌تر شود، یا جای دیگری از نقشه ضربه بزنید.</div>
@@ -403,7 +455,9 @@ return new Promise(function(r){res=r})}})();
 <button id="pvPrev" aria-label="قبلی">›</button><button id="pvNext" aria-label="بعدی">‹</button>
 </div>
 
-<div id="sMore" class="sheet"><h3>همه‌ی منوها</h3><div id="moreGrid"></div><div id="verLbl"></div></div>
+<div id="sMore" class="sheet"><h3>همه‌ی منوها</h3><div id="moreGrid"></div>
+<div id="brandC"><img src="icon-192.png" alt="" width="72" height="72"><div class="bn">ژئونگار</div><div class="be">GeoNegar</div><div class="bs">SMART GEOSPATIAL PLATFORM</div><div class="bt">از مکان تا هوشمندی</div><div class="bd">سامانه جامع مدیریت، پردازش و تحلیل اطلاعات مکانی</div></div>
+<div id="verLbl"></div></div>
 <div id="sGuide" class="sheet"><h3>راهنمای سامانه</h3><iframe id="guideFrame" title="راهنمای سامانه"></iframe></div>
 
 <div id="pxBan"></div>
@@ -1424,7 +1478,7 @@ function gpkgWrite(items){
    const root=buildTable(rows.map((v,i)=>({rid:i+1,p:rec(v)})));
    master.push(['table',tn,tn,root,sql]);
    let idn=it.name+' ('+fa+')';while(used.has(idn))idn+='_';used.add(idn);
-   contents.push([tn,'features',idn,'Rahnegar export',now,bb[0],bb[1],bb[2],bb[3],4326]);
+   contents.push([tn,'features',idn,'GeoNegar export',now,bb[0],bb[1],bb[2],bb[3],4326]);
    gcols.push([tn,'geom',gtn,4326,0,0])})});
  mk('gpkg_contents','CREATE TABLE gpkg_contents (table_name TEXT NOT NULL, data_type TEXT NOT NULL, identifier TEXT, description TEXT DEFAULT \'\', last_change DATETIME NOT NULL, min_x DOUBLE, min_y DOUBLE, max_x DOUBLE, max_y DOUBLE, srs_id INTEGER)',contents);
  mk('gpkg_geometry_columns','CREATE TABLE gpkg_geometry_columns (table_name TEXT NOT NULL, column_name TEXT NOT NULL, geometry_type_name TEXT NOT NULL, srs_id INTEGER NOT NULL, z TINYINT NOT NULL, m TINYINT NOT NULL)',gcols);
@@ -2816,7 +2870,7 @@ function placePend(ll){
  $('sMark').classList.add('show');updPend();
  setTimeout(()=>{const top=$('sMark').getBoundingClientRect().top,pt=map.latLngToContainerPoint(pend.getLatLng());if(pt.y>top-40)map.panBy([0,pt.y-top+60])},60)}
 map.on('click',e=>{
- if(idm.active&&idm.phase==='draw'){idClick(e.latlng);return}
+ if(idm.active&&idm.phase==='draw'&&idm.tab!=='sel'){idClick(e.latlng);return}
  if(mkMode)placePend(e.latlng);
  else if(ruler){rp.push(e.latlng);rDraw()}
  else if(ed.active&&ed.mode==='line')addVertex(e.latlng);
@@ -2916,8 +2970,8 @@ function qgsXml(en,bb){
   const tip=e.photo?`<mapTip enabled="1">${esc(`<div style="direction:rtl"><b>[% coalesce(attribute($currentfeature,'نام'),'') %]</b><br><img src="file:///[% @project_folder %]/[% "photo" %]" width="240"></div>`)}</mapTip>`:'';
   return `<maplayer type="vector" geometry="${gt[e.type]}" autoRefreshEnabled="0"><id>${e.id}</id><datasource>./${e.file}|layername=${e.base}</datasource><layername>${esc(e.name)}</layername><srs>${QGS_CRS}</srs><provider encoding="UTF-8">ogr</provider>${fc}${tip}</maplayer>`}).join('');
  return `<!DOCTYPE qgis PUBLIC 'http://mrcc.com/qgis.dtd' 'SYSTEM'>
-<qgis projectname="Rahnegar" version="3.28.0-Firenze">
-<title>Rahnegar export</title>
+<qgis projectname="GeoNegar" version="3.28.0-Firenze">
+<title>GeoNegar export</title>
 <projectCrs>${QGS_CRS}</projectCrs>
 <layer-tree-group><customproperties/>${tree}</layer-tree-group>
 <projectlayers>${lyr}</projectlayers>
@@ -2946,8 +3000,8 @@ async function buildQgis(sel){
    en.push({id:base+'_'+Math.random().toString(36).slice(2,8),base,file:base+'.geojson',name:L_.name+' ('+{Point:'نقطه',LineString:'خط',Polygon:'چندضلعی'}[k]+')',type:k,photo:hasPh})})});
  if(!en.length)throw new Error('عارضه‌ای برای خروجی وجود ندارد');
  if(bb[0]>bb[2])bb.splice(0,4,44,25,63,40);
- zip.file('rahnegar.qgs',qgsXml(en,bb));
- zip.file('README.txt',`بسته خروجی رهنگار برای QGIS — ${jalali()}\r\n\r\n1) پوشه ZIP را کامل Extract کنید (نه اینکه داخل ZIP باز کنید).\r\n2) فایل rahnegar.qgs را در QGIS 3.x باز کنید.\r\n   اگر پروژه باز نشد: فایل‌های *.geojson را به QGIS بکشید و رها کنید (سیستم مختصات EPSG:4326).\r\n3) عکس‌ها در پوشه photos/ هستند و مسیر نسبی آن‌ها در فیلد photo ذخیره شده است.\r\n   - نمایش با Map Tips: View > Show Map Tips و نگه داشتن ماوس روی عارضه.\r\n   - نمایش در فرم: Layer Properties > Attributes Form > فیلد photo > Widget Type = Attachment (Relative to project path).\r\n\r\nلایه‌ها: ${en.length} | عکس‌ها: ${pn}\r\n${en.map(e=>e.file+' = '+e.name).join('\r\n')}\r\n`);
+ zip.file('geonegar.qgs',qgsXml(en,bb));
+ zip.file('README.txt',`بسته خروجی ژئونگار برای QGIS — ${jalali()}\r\n\r\n1) پوشه ZIP را کامل Extract کنید (نه اینکه داخل ZIP باز کنید).\r\n2) فایل geonegar.qgs را در QGIS 3.x باز کنید.\r\n   اگر پروژه باز نشد: فایل‌های *.geojson را به QGIS بکشید و رها کنید (سیستم مختصات EPSG:4326).\r\n3) عکس‌ها در پوشه photos/ هستند و مسیر نسبی آن‌ها در فیلد photo ذخیره شده است.\r\n   - نمایش با Map Tips: View > Show Map Tips و نگه داشتن ماوس روی عارضه.\r\n   - نمایش در فرم: Layer Properties > Attributes Form > فیلد photo > Widget Type = Attachment (Relative to project path).\r\n\r\nلایه‌ها: ${en.length} | عکس‌ها: ${pn}\r\n${en.map(e=>e.file+' = '+e.name).join('\r\n')}\r\n`);
  return{blob:await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:4}}),n:en.length,pn}}
 $('svGo').onclick=async()=>{
  const sel=layers.filter(l=>svSel.has(l.id));
@@ -2959,24 +3013,24 @@ $('svGo').onclick=async()=>{
   if(fmt==='geojson'){
    if(selI.length===1)await dl(selI[0].name,{type:'FeatureCollection',features:selI[0].geo.features});
    else{const fs=[];selI.forEach(L_=>L_.geo.features.forEach(f=>fs.push({type:'Feature',properties:Object.assign({},f.properties,{'لایه':L_.name}),geometry:f.geometry})));
-    await dl('rahnegar-selected-'+stampNow(),{type:'FeatureCollection',features:fs})}}
+    await dl('geonegar-selected-'+stampNow(),{type:'FeatureCollection',features:fs})}}
   else if(fmt==='zip'){
    const zip=new JSZip(),used=new Set();
    selI.forEach(L_=>{let n=safeName(L_.name),k=n,i=1;while(used.has(k))k=n+'_'+(++i);used.add(k);
     zip.file(k+'.geojson',JSON.stringify({type:'FeatureCollection',features:L_.geo.features}))});
-   await saveBlob('rahnegar-layers-'+stampNow()+'.zip',await zip.generateAsync({type:'blob',compression:'DEFLATE'}),['application/zip','application/octet-stream'],sh)}
+   await saveBlob('geonegar-layers-'+stampNow()+'.zip',await zip.generateAsync({type:'blob',compression:'DEFLATE'}),['application/zip','application/octet-stream'],sh)}
   else if(fmt==='gpkg'){
    toast('در حال ساخت GeoPackage ...',2500);await new Promise(r=>setTimeout(r,50));
    const u8=gpkgWrite(selI.map(L_=>({name:L_.name,geo:L_.geo})));
-   await saveBlob('rahnegar-'+stampNow()+'.gpkg',new Blob([u8],{type:'application/geopackage+sqlite3'}),['application/geopackage+sqlite3','application/octet-stream'],sh);
+   await saveBlob('geonegar-'+stampNow()+'.gpkg',new Blob([u8],{type:'application/geopackage+sqlite3'}),['application/geopackage+sqlite3','application/octet-stream'],sh);
    toast(`GeoPackage: ${sel.length} لایه، ${(u8.length/1048576).toFixed(2)} مگابایت`,5000)}
   else if(fmt==='csv'){
    const csv=csvOf(sel);
-   await saveBlob('rahnegar-'+stampNow()+'.csv',new Blob([csv],{type:'text/csv;charset=utf-8'}),['text/csv','text/plain'],sh)}
+   await saveBlob('geonegar-'+stampNow()+'.csv',new Blob([csv],{type:'text/csv;charset=utf-8'}),['text/csv','text/plain'],sh)}
   else{
    toast('در حال ساخت بسته QGIS ...',2500);
    const r=await buildQgis(selI);
-   await saveBlob('rahnegar-qgis-'+stampNow()+'.zip',r.blob,['application/zip','application/octet-stream'],sh);
+   await saveBlob('geonegar-qgis-'+stampNow()+'.zip',r.blob,['application/zip','application/octet-stream'],sh);
    toast(`بسته QGIS: ${r.n} لایه، ${r.pn} عکس`,5000)}
  }catch(e){toast('خطا در ساخت خروجی: '+e.message,7000)}
  b.disabled=false};
@@ -3652,7 +3706,7 @@ $('bkMake').onclick=async()=>{
   const refs=new Set();all.forEach(l=>l.geo.features.forEach(f=>{const q=f.properties;if(q)for(const k in q)if(PH.isRef(q[k]))refs.add(q[k])}));
    const photos=[];for(const r of refs){const d=await PH.dataUrl(r);if(d)photos.push({id:r.slice(6),data:d})}
    const o={app:'webgis-pwa',schema:2,created:greg(),created_fa:jalali(),count:all.length,settings:st,photos,layers:all};
-  await saveBlob('rahnegar-backup-'+stampNow()+'.json',new Blob([JSON.stringify(o)],{type:'application/json'}),['text/plain','application/json'],$('bkShare').checked);
+  await saveBlob('geonegar-backup-'+stampNow()+'.json',new Blob([JSON.stringify(o)],{type:'application/json'}),['text/plain','application/json'],$('bkShare').checked);
   toast('پشتیبان '+all.length+' لایه و '+photos.length+' عکس آماده شد',4000)
  }catch(e){toast('پشتیبان‌گیری ناموفق: '+e.message,7000)}};
 function removeLayerObj(L_,dbDel){
@@ -3665,7 +3719,7 @@ $('bkFile').onchange=async e=>{
  try{
   if(f.size>300*1024*1024)throw new Error('حجم فایل بیش از ۳۰۰ مگابایت است');
   let o;try{o=JSON.parse(await f.text())}catch(_){throw new Error('فایل JSON معتبر نیست')}
-  if(!o||o.app!=='webgis-pwa'||!Array.isArray(o.layers))throw new Error('این فایل، پشتیبان رهنگار نیست');
+  if(!o||o.app!=='webgis-pwa'||!Array.isArray(o.layers))throw new Error('این فایل، پشتیبان ژئونگار نیست');
   const good=[];let bad=0;
   o.layers.forEach(l=>{try{
    if(!l||!l.geo||l.geo.type!=='FeatureCollection'||!Array.isArray(l.geo.features))throw 0;
@@ -4145,8 +4199,8 @@ function uiBuild(){
  ['bR','bE','bFx','bS','bB','bPx','bSet','bGd'].forEach(id=>{const b=$(id);if(b){b.classList.add('tile');grid.appendChild(b)}});
  ['bL','bMk','bI','bT'].forEach(id=>bar.appendChild($(id)));
  bar.appendChild($('bMore'))}
-const APP_VER='1.05.37'; /* major.minor.counter — the last number grows by 1 with every change */
-$('verLbl').textContent='رهنگار — نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const APP_VER='1.05.38'; /* major.minor.counter — the last number grows by 1 with every change */
+$('verLbl').textContent='ژئونگار — نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 $('bMore').onclick=()=>openSheet('sMore');
 $('bFx').onclick=()=>openSheet('sFix');$('bPx').onclick=()=>openSheet('sPrx');$('bSet').onclick=()=>openSheet('sSet');$('bGd').onclick=()=>openSheet('sGuide');
 uiBuild();
@@ -4592,6 +4646,499 @@ $('idPick').onclick=idPkStart;
 $('idPkOk').onclick=()=>idPkEnd(true);$('idPkCancel').onclick=()=>idPkEnd(false);
 $('idPkUndo').onclick=()=>{idm.pts.pop();idDraw()};
 $('idPkR').oninput=()=>{$('idR').value=$('idPkR').value;idDraw()};
+
+/*PURE-START*/
+/* ---------- Spatial tools engine: Select By Attribute / Select By Location / Join attributes by location (summary) ---------- */
+const dg=s=>String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const nfa=s=>String(s).replace(/ي/g,'ی').replace(/ك/g,'ک').trim();
+const nrm=v=>dg(v).trim().replace(/٫/g,'.');
+const numOf=v=>typeof v==='number'?v:parseFloat(nrm(v));
+const isNum=v=>typeof v==='number'?isFinite(v):typeof v==='string'&&/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(nrm(v));
+
+/* ----- SQL-like expression: "Population" > 100000 AND "Name" LIKE '%Rasht%' ----- */
+const SQL_KW=new Set(['AND','OR','NOT','LIKE','ILIKE','IN','IS','NULL','TRUE','FALSE','BETWEEN']);
+function sqlTok(src){
+ const t=[];let i=0;const n=src.length;
+ while(i<n){
+  const c=src[i];
+  if(/\s/.test(c)){i++;continue}
+  if(c==='"'||c==='['){
+   const close=c==='"'?'"':']';let j=i+1,s='';
+   while(j<n){if(src[j]===close){if(close==='"'&&src[j+1]==='"'){s+='"';j+=2;continue}break}s+=src[j++]}
+   if(j>=n)throw new Error('نام ستون بسته نشده است');
+   t.push({k:'id',v:s});i=j+1;continue}
+  if(c==="'"){
+   let j=i+1,s='';
+   while(j<n){if(src[j]==="'"){if(src[j+1]==="'"){s+="'";j+=2;continue}break}s+=src[j++]}
+   if(j>=n)throw new Error('متن (داخل «\'») بسته نشده است');
+   t.push({k:'str',v:s});i=j+1;continue}
+  const m2=src.substr(i,2);
+  if(m2==='<>'||m2==='!='||m2==='>='||m2==='<='||m2==='=='){t.push({k:'op',v:m2==='!='?'<>':m2==='=='?'=':m2});i+=2;continue}
+  if('=<>+-*/(),'.includes(c)){t.push({k:'op',v:c});i++;continue}
+  const rest=src.slice(i);
+  const mn=/^[0-9۰-۹٠-٩]+(?:[.٫][0-9۰-۹٠-٩]+)?(?:[eE][+-]?\d+)?/.exec(rest);
+  if(mn){t.push({k:'num',v:parseFloat(dg(mn[0]).replace('٫','.'))});i+=mn[0].length;continue}
+  const mw=/^[A-Za-z_\u0600-\u06FF][A-Za-z0-9_\u0600-\u06FF.]*/.exec(rest);
+  if(mw){const w=mw[0],u=w.toUpperCase();t.push(SQL_KW.has(u)?{k:'kw',v:u}:{k:'id',v:w,bare:true});i+=w.length;continue}
+  throw new Error('نویسه‌ی نامعتبر «'+c+'» در فرمول');
+ }
+ return t}
+const likeCache=new Map();
+function likeV(a,b){
+ if(a==null||b==null)return false;
+ let re=likeCache.get(b);
+ if(!re){const p=nfa(String(b)).replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/%/g,'[\\s\\S]*').replace(/_/g,'[\\s\\S]');re=new RegExp('^'+p+'$','i');if(likeCache.size>500)likeCache.clear();likeCache.set(b,re)}
+ return re.test(nfa(String(a)))}
+function cmpV(a,b,op){
+ if(a==null||b==null)return false;
+ let x,y;
+ if(isNum(a)&&isNum(b)){x=numOf(a);y=numOf(b)}else{x=nfa(String(a));y=nfa(String(b))}
+ switch(op){case'=':return x===y;case'<>':return x!==y;case'<':return x<y;case'>':return x>y;case'<=':return x<=y;case'>=':return x>=y}
+ return false}
+const SQL_FN={
+ UPPER:v=>v==null?null:String(v).toUpperCase(),LOWER:v=>v==null?null:String(v).toLowerCase(),
+ LENGTH:v=>v==null?null:String(v).length,TRIM:v=>v==null?null:String(v).trim(),
+ ABS:v=>v==null||!isNum(v)?null:Math.abs(numOf(v)),
+ ROUND:(v,d)=>v==null||!isNum(v)?null:+numOf(v).toFixed(d==null?0:numOf(d))};
+function sqlCompile(src,fields){
+ const T=sqlTok(src);let p=0;
+ const isKw=v=>T[p]&&T[p].k==='kw'&&T[p].v===v;
+ const isOp=v=>T[p]&&T[p].k==='op'&&T[p].v===v;
+ const fmap=new Map();fields.forEach(f=>{fmap.set(f,f);const l=f.toLowerCase();if(!fmap.has(l))fmap.set(l,f)});
+ const resolve=nm=>fmap.get(nm)||fmap.get(nm.toLowerCase())||null;
+ const truthy=v=>v===true||(v!=null&&typeof v!=='boolean'&&v!==''&&v!==0&&v!=='0'&&v!=='false');
+ function orE(){let a=andE();while(isKw('OR')){p++;const b=andE(),x=a;a=f=>truthy(x(f))||truthy(b(f))}return a}
+ function andE(){let a=notE();while(isKw('AND')){p++;const b=notE(),x=a;a=f=>truthy(x(f))&&truthy(b(f))}return a}
+ function notE(){if(isKw('NOT')){p++;const e=notE();return f=>!truthy(e(f))}return cmpE()}
+ function cmpE(){
+  const a=addE();
+  if(T[p]&&T[p].k==='op'&&['=','<>','<','>','<=','>='].includes(T[p].v)){const op=T[p++].v,b=addE();return f=>cmpV(a(f),b(f),op)}
+  let neg=false;
+  if(isKw('NOT')){const nx=T[p+1];if(nx&&nx.k==='kw'&&['LIKE','ILIKE','IN','BETWEEN'].includes(nx.v)){p++;neg=true}}
+  if(isKw('LIKE')||isKw('ILIKE')){p++;const b=addE(),r=f=>likeV(a(f),b(f));return neg?f=>!r(f):r}
+  if(isKw('IN')){
+   p++;if(!isOp('('))throw new Error('بعد از IN باید پرانتز باز بیاید');p++;
+   const L=[];for(;;){L.push(addE());if(isOp(','))p++;else break}
+   if(!isOp(')'))throw new Error('پرانتز IN بسته نشده است');p++;
+   const r=f=>{const v=a(f);return v!=null&&L.some(e=>cmpV(v,e(f),'='))};return neg?f=>!r(f):r}
+  if(isKw('BETWEEN')){
+   p++;const lo=addE();if(!isKw('AND'))throw new Error('BETWEEN باید با AND کامل شود');p++;const hi=addE();
+   const r=f=>{const v=a(f);return cmpV(v,lo(f),'>=')&&cmpV(v,hi(f),'<=')};return neg?f=>!r(f):r}
+  if(isKw('IS')){
+   p++;let n2=false;if(isKw('NOT')){p++;n2=true}
+   if(!isKw('NULL'))throw new Error('بعد از IS باید NULL بیاید');p++;
+   return f=>{const v=a(f),e=v==null||v==='';return n2?!e:e}}
+  return a}
+ function addE(){
+  let a=mulE();
+  while(isOp('+')||isOp('-')){
+   const o=T[p++].v,b=mulE(),x=a;
+   a=o==='+'?f=>{const u=x(f),v=b(f);if(u==null||v==null)return null;return isNum(u)&&isNum(v)?numOf(u)+numOf(v):String(u)+String(v)}
+    :f=>{const u=x(f),v=b(f);return u==null||v==null||!isNum(u)||!isNum(v)?null:numOf(u)-numOf(v)}}
+  return a}
+ function mulE(){
+  let a=unE();
+  while(isOp('*')||isOp('/')){
+   const o=T[p++].v,b=unE(),x=a;
+   a=f=>{const u=x(f),v=b(f);if(u==null||v==null||!isNum(u)||!isNum(v))return null;const y=numOf(v);return o==='*'?numOf(u)*y:(y===0?null:numOf(u)/y)}}
+  return a}
+ function unE(){if(isOp('-')){p++;const e=unE();return f=>{const v=e(f);return v==null||!isNum(v)?null:-numOf(v)}}return prim()}
+ function prim(){
+  const t=T[p++];if(!t)throw new Error('فرمول ناقص است');
+  if(t.k==='num')return()=>t.v;
+  if(t.k==='str'){const s=t.v;return()=>s}
+  if(t.k==='kw'){
+   if(t.v==='NULL')return()=>null;if(t.v==='TRUE')return()=>true;if(t.v==='FALSE')return()=>false;
+   throw new Error('کلمه‌ی «'+t.v+'» در این جا معنی ندارد')}
+  if(t.k==='op'&&t.v==='('){const e=orE();if(!isOp(')'))throw new Error('پرانتز بسته نشده است');p++;return e}
+  if(t.k==='id'){
+   if(t.bare&&isOp('(')&&SQL_FN[t.v.toUpperCase()]){
+    p++;const A=[];
+    if(!isOp(')'))for(;;){A.push(orE());if(isOp(','))p++;else break}
+    if(!isOp(')'))throw new Error('پرانتز تابع بسته نشده است');p++;
+    const fn=SQL_FN[t.v.toUpperCase()];return f=>fn(...A.map(e=>e(f)))}
+   const nm=resolve(t.v);
+   if(nm==null)throw new Error('ستونی با نام «'+t.v+'» در این لایه پیدا نشد');
+   return f=>{const v=(f.properties||{})[nm];return v===undefined?null:v}}
+  throw new Error('عبارت نامعتبر در فرمول')}
+ if(!T.length)throw new Error('فرمول خالی است');
+ const e=orE();
+ if(p<T.length)throw new Error('بخش اضافی در پایان فرمول: «'+T[p].v+'»');
+ return f=>truthy(e(f))}
+
+/* ----- geometry predicates on projected parts {pts,lines,polys} (uses gProj/gParts/gLines/gBox/gDist/segPt/inPoly) ----- */
+const EPS=1e-6;
+const PE=polys=>({pts:[],lines:[],polys});
+function ptOnLine(p,l){if(l.length===1)return Math.hypot(p[0]-l[0][0],p[1]-l[0][1])<=EPS;for(let i=1;i<l.length;i++)if(segPt(p,l[i-1],l[i]).d2<=EPS*EPS)return true;return false}
+function ptOnBoundary(p,P){for(const l of gLines(P))if(ptOnLine(p,l))return true;for(const q of P.pts)if(Math.hypot(p[0]-q[0],p[1]-q[1])<=EPS)return true;return false}
+const ptInPolys=(p,P)=>P.polys.some(pl=>inPoly(p,pl));
+const inclB=(p,P)=>ptInPolys(p,P)||ptOnBoundary(p,P);
+const strictIn=(p,P)=>ptInPolys(p,P)&&!ptOnBoundary(p,PE(P.polys));
+const isEnd=(p,l)=>Math.hypot(p[0]-l[0][0],p[1]-l[0][1])<=EPS||Math.hypot(p[0]-l[l.length-1][0],p[1]-l[l.length-1][1])<=EPS;
+function segT(a,b,c,d){
+ const r=[b[0]-a[0],b[1]-a[1]],s=[d[0]-c[0],d[1]-c[1]],den=r[0]*s[1]-r[1]*s[0],qp=[c[0]-a[0],c[1]-a[1]];
+ if(Math.abs(den)<1e-12){
+  const rr=r[0]*r[0]+r[1]*r[1];if(!rr)return[];
+  const cr=qp[0]*r[1]-qp[1]*r[0];if(Math.abs(cr)>1e-9*Math.max(1,Math.sqrt(rr)))return[];
+  const t0=(qp[0]*r[0]+qp[1]*r[1])/rr,t1=t0+(s[0]*r[0]+s[1]*r[1])/rr,lo=Math.max(0,Math.min(t0,t1)),hi=Math.min(1,Math.max(t0,t1));
+  if(hi<lo-1e-12)return[];return hi-lo<1e-12?[lo]:[lo,hi]}
+ const t=(qp[0]*s[1]-qp[1]*s[0])/den,u=(qp[0]*r[1]-qp[1]*r[0])/den;
+ return(t>=-1e-9&&t<=1+1e-9&&u>=-1e-9&&u<=1+1e-9)?[Math.min(1,Math.max(0,t))]:[]}
+function splitTs(a,b,Ls){
+ const ts=[0,1];
+ for(const l of Ls)for(let j=1;j<l.length;j++)for(const x of segT(a,b,l[j-1],l[j]))if(x>1e-9&&x<1-1e-9)ts.push(x);
+ return ts.sort((u,v)=>u-v)}
+function sampleLine(l,Ls,out){
+ for(const q of l)out.push(q);
+ for(let i=1;i<l.length;i++){
+  const a=l[i-1],b=l[i],ts=splitTs(a,b,Ls);
+  for(let k=1;k<ts.length;k++)if(ts[k]-ts[k-1]>1e-9){const t=(ts[k]+ts[k-1])/2;out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}}
+function segProper(a,b,c,d){
+ const o=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);
+ const d1=o(c,d,a),d2=o(c,d,b),d3=o(a,b,c),d4=o(a,b,d);
+ return((d1>0&&d2<0)||(d1<0&&d2>0))&&((d3>0&&d4<0)||(d3<0&&d4>0))}
+function linesCross(LA,LB){
+ for(const la of LA)for(let i=1;i<la.length;i++)for(const lb of LB)for(let j=1;j<lb.length;j++)if(segProper(la[i-1],la[i],lb[j-1],lb[j]))return true;
+ return false}
+function linesCollinear(LA,LB){
+ for(const la of LA)for(let i=1;i<la.length;i++){
+  const a=la[i-1],b=la[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]);
+  for(const lb of LB)for(let j=1;j<lb.length;j++){const ts=segT(a,b,lb[j-1],lb[j]);if(ts.length===2&&Math.abs(ts[1]-ts[0])*L>1e-4)return true}}
+ return false}
+const pInter=(A,B)=>gDist(A,B,EPS).d<=EPS;
+function pWithin(A,B){
+ if(!A.pts.length&&!A.lines.length&&!A.polys.length)return false;
+ if(A.polys.length&&!B.polys.length)return false;
+ if(A.lines.length&&!B.lines.length&&!B.polys.length)return false;
+ const LB=gLines(B);
+ for(const p of A.pts)if(!inclB(p,B))return false;
+ const S=[];A.lines.forEach(l=>sampleLine(l,LB,S));A.polys.forEach(pl=>pl.forEach(r=>sampleLine(r,LB,S)));
+ for(const p of S)if(!inclB(p,B))return false;
+ if(A.polys.length&&B.polys.length)for(const pb of B.polys)for(let h=1;h<pb.length;h++){const hv=pb[h][0];if(A.polys.some(pa=>inPoly(hv,pa))&&!ptOnBoundary(hv,PE(A.polys)))return false}
+ return true}
+function polyInterOverlap(A,B){
+ for(const pa of A.polys)for(const pb of B.polys){
+  const PA=PE([pa]),PB=PE([pb]),sa=[],sb=[];
+  pa.forEach(r=>sampleLine(r,gLines(PB),sa));pb.forEach(r=>sampleLine(r,gLines(PA),sb));
+  if(sa.some(p=>inPoly(p,pb)&&!ptOnBoundary(p,PB)))return true;
+  if(sb.some(p=>inPoly(p,pa)&&!ptOnBoundary(p,PA)))return true;
+  if(linesCross(gLines(PA),gLines(PB)))return true;
+  if(sa.every(p=>ptOnBoundary(p,PB))&&sb.every(p=>ptOnBoundary(p,PA)))return true}
+ return false}
+const lineInPoly=(Lg,Pg,mode)=>{ /* mode 'any' → some part strictly inside ; returns {ins,out} */
+ const r={ins:false,out:false};if(!Lg.lines.length||!Pg.polys.length)return r;
+ const LB=gLines(PE(Pg.polys)),S=[],PP=PE(Pg.polys);Lg.lines.forEach(l=>sampleLine(l,LB,S));
+ for(const p of S){if(ptOnBoundary(p,PP))continue;if(ptInPolys(p,Pg))r.ins=true;else r.out=true}
+ return r};
+function interiorsMeet(A,B){
+ if(A.polys.length&&B.polys.length&&polyInterOverlap(A,B))return true;
+ if(lineInPoly(A,B).ins||lineInPoly(B,A).ins)return true;
+ const ppt=(Pt,Pg)=>Pt.pts.some(p=>strictIn(p,Pg));
+ if(ppt(A,B)||ppt(B,A))return true;
+ if(A.lines.length&&B.lines.length&&(linesCross(A.lines,B.lines)||linesCollinear(A.lines,B.lines)))return true;
+ const pl=(Pt,Ln)=>Pt.pts.some(p=>Ln.lines.some(l=>ptOnLine(p,l)&&!isEnd(p,l)));
+ if(pl(A,B)||pl(B,A))return true;
+ if(A.pts.some(p=>B.pts.some(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<=EPS)))return true;
+ return false}
+const pTouches=(A,B)=>pInter(A,B)&&!interiorsMeet(A,B);
+function pCrosses(A,B){
+ if(A.lines.length&&B.lines.length&&!A.polys.length&&!B.polys.length)return linesCross(A.lines,B.lines)&&!pWithin(A,B)&&!pWithin(B,A);
+ if(A.lines.length&&!A.polys.length&&B.polys.length){const r=lineInPoly(A,B);return r.ins&&r.out}
+ if(A.pts.length>1&&!A.lines.length&&!A.polys.length){let ins=false,out=false;for(const p of A.pts){if(inclB(p,B))ins=true;else out=true}return ins&&out}
+ return false}
+function pOverlaps(A,B){
+ if(A.polys.length&&B.polys.length&&!A.lines.length&&!B.lines.length)return polyInterOverlap(A,B)&&!pWithin(A,B)&&!pWithin(B,A);
+ if(!A.polys.length&&!B.polys.length&&A.lines.length&&B.lines.length)return linesCollinear(A.lines,B.lines)&&!pWithin(A,B)&&!pWithin(B,A);
+ if(!A.polys.length&&!A.lines.length&&!B.polys.length&&!B.lines.length&&A.pts.length&&B.pts.length){
+  const sh=A.pts.some(p=>B.pts.some(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<=EPS));return sh&&!pWithin(A,B)&&!pWithin(B,A)}
+ return false}
+const SL_FN={intersects:pInter,within:pWithin,contains:(A,B)=>pWithin(B,A),touches:pTouches,crosses:pCrosses,overlaps:pOverlaps,equals:(A,B)=>pWithin(A,B)&&pWithin(B,A)};
+
+function gridIdx(items){
+ let x0=1/0,y0=1/0,x1=-1/0,y1=-1/0;
+ items.forEach(it=>{const b=it.box;if(b[0]<x0)x0=b[0];if(b[1]<y0)y0=b[1];if(b[2]>x1)x1=b[2];if(b[3]>y1)y1=b[3]});
+ const n=Math.max(1,Math.min(200,Math.ceil(Math.sqrt(items.length)))),cw=(x1-x0)/n||1,ch=(y1-y0)/n||1,cells=new Map(),big=[];
+ const rng=b=>[Math.max(0,Math.min(n-1,Math.floor((b[0]-x0)/cw))),Math.max(0,Math.min(n-1,Math.floor((b[2]-x0)/cw))),Math.max(0,Math.min(n-1,Math.floor((b[1]-y0)/ch))),Math.max(0,Math.min(n-1,Math.floor((b[3]-y0)/ch)))];
+ items.forEach((it,i)=>{
+  const r=rng(it.box);
+  if((r[1]-r[0]+1)*(r[3]-r[2]+1)>400){big.push(i);return}
+  for(let a=r[0];a<=r[1];a++)for(let b=r[2];b<=r[3];b++){const k=a*n+b;let c=cells.get(k);if(!c)cells.set(k,c=[]);c.push(i)}});
+ let stamp=0;const seen=new Int32Array(items.length);
+ return{query(b){
+  if(b[2]<x0||b[0]>x1||b[3]<y0||b[1]>y1)return big.slice();
+  const r=rng(b),out=big.slice();stamp++;for(const i of big)seen[i]=stamp;
+  for(let a=r[0];a<=r[1];a++)for(let c=r[2];c<=r[3];c++){const l=cells.get(a*n+c);if(l)for(const i of l)if(seen[i]!==stamp){seen[i]=stamp;out.push(i)}}
+  return out}}}
+function geoBox(F,box){
+ let a=box?box[0]:180,b=box?box[1]:90,c=box?box[2]:-180,d=box?box[3]:-90;
+ const w=x=>{if(typeof x[0]==='number'){if(x[0]<a)a=x[0];if(x[0]>c)c=x[0];if(x[1]<b)b=x[1];if(x[1]>d)d=x[1]}else for(const y of x)w(y)};
+ const g=o=>{if(!o)return;if(o.type==='GeometryCollection')o.geometries.forEach(g);else if(o.coordinates)w(o.coordinates)};
+ F.forEach(f=>g(f&&f.geometry));return[a,b,c,d]}
+/* matcher: for an A feature → list of B items satisfying predicate(A,B); items carry .f (B feature) */
+function slMatcher(FA,FB,pred,dist){
+ const bb=geoBox(FB,geoBox(FA));
+ const pr=gProj((bb[0]+bb[2])/2,(bb[1]+bb[3])/2);
+ const items=[];
+ FB.forEach(f=>{if(!f||!f.geometry)return;const P=gParts(f.geometry,pr),box=gBox(P);if(isFinite(box[0]))items.push({f,P,box})});
+ const idx=items.length?gridIdx(items):{query:()=>[]};
+ const pad=pred==='distance'?dist:EPS;
+ return{items,
+  match(fa){
+   const PA=gParts(fa.geometry,pr),ba=gBox(PA);if(!isFinite(ba[0]))return[];
+   const q=[ba[0]-pad,ba[1]-pad,ba[2]+pad,ba[3]+pad],out=[];
+   for(const i of idx.query(q)){
+    const it=items[i],b=it.box;
+    if(b[0]>q[2]||b[2]<q[0]||b[1]>q[3]||b[3]<q[1])continue;
+    let ok;
+    if(pred==='distance')ok=gDist(PA,it.P,dist).d<=dist;
+    else if(pred==='disjoint')ok=pInter(PA,it.P);
+    else ok=SL_FN[pred](PA,it.P);
+    if(ok)out.push(it)}
+   if(pred==='disjoint'){const hit=new Set(out);return items.filter(it=>!hit.has(it))}
+   return out}}}
+
+/* ----- statistics for "Join attributes by location (summary)" ----- */
+const JS_STATS=[['count','تعداد (غیرخالی)'],['sum','جمع'],['mean','میانگین'],['median','میانه'],['min','کمینه'],['max','بیشینه'],['range','دامنه'],['stdev','انحراف معیار'],['first','اولین مقدار'],['last','آخرین مقدار'],['unique','تعداد مقادیر یکتا'],['concat','اتصال همه‌ی مقادیر'],['concat_unique','اتصال مقادیر یکتا'],['majority','پرتکرارترین مقدار']];
+function jsStat(stat,vals){
+ if(stat==='count')return vals.length;
+ if(!vals.length)return null;
+ const nums=vals.filter(isNum).map(numOf);
+ switch(stat){
+  case'sum':return nums.length?+nums.reduce((a,b)=>a+b,0).toFixed(10):null;
+  case'mean':return nums.length?+(nums.reduce((a,b)=>a+b,0)/nums.length).toFixed(10):null;
+  case'median':{if(!nums.length)return null;const s=nums.slice().sort((a,b)=>a-b),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2}
+  case'range':return nums.length?Math.max(...nums)-Math.min(...nums):null;
+  case'stdev':{if(nums.length<2)return nums.length?0:null;const m=nums.reduce((a,b)=>a+b,0)/nums.length;return +Math.sqrt(nums.reduce((a,b)=>a+(b-m)*(b-m),0)/nums.length).toFixed(10)}
+  case'min':case'max':{
+   if(nums.length===vals.length)return stat==='min'?Math.min(...nums):Math.max(...nums);
+   const s=vals.map(String).sort((a,b)=>a.localeCompare(b,'fa'));return stat==='min'?s[0]:s[s.length-1]}
+  case'first':return vals[0];
+  case'last':return vals[vals.length-1];
+  case'unique':return new Set(vals.map(String)).size;
+  case'concat':return vals.map(String).join(', ');
+  case'concat_unique':return [...new Set(vals.map(String))].join(', ');
+  case'majority':{const c=new Map();let best=null,bn=0;vals.forEach(v=>{const k=String(v),n=(c.get(k)||0)+1;c.set(k,n);if(n>bn){bn=n;best=v}});return best}}
+ return null}
+/*PURE-END*/
+
+/* ---------- Identify → tab "انتخاب و تحلیل": UI ---------- */
+idm.tab='id';
+const slq={tool:'attr',run:0,man:false,sig:'',resL:null};
+const SL_K='webgis_selq';
+const slDef=()=>{try{return JSON.parse(localStorage.getItem(SL_K))||{}}catch(e){return{}}};
+const slSave=o=>{try{localStorage.setItem(SL_K,JSON.stringify(Object.assign(slDef(),o)))}catch(e){}};
+const SL_PRED=[['intersects','برخورد / اشتراک دارد (Intersect)'],['contains','شامل می‌شود (Contain)'],['within','داخل است (Within)'],['touches','مماس است (Touch)'],['crosses','عبور می‌کند (Cross)'],['overlaps','هم‌پوشانی دارد (Overlap)'],['equals','برابر است (Equal)'],['disjoint','جدا است / برخورد ندارد (Disjoint)'],['distance','در فاصله‌ی مشخص است (Within distance)']];
+const SL_OPS=[['=','=  مساوی'],['<>','<>  نامساوی'],['>','>  بزرگ‌تر'],['<','<  کوچک‌تر'],['>=','≥  بزرگ‌تر یا مساوی'],['<=','≤  کوچک‌تر یا مساوی'],['LIKE','LIKE  شامل متن'],['NOT LIKE','NOT LIKE  شامل نباشد'],['IN','IN  یکی از (با ویرگول)'],['NOT IN','NOT IN  هیچ‌کدام از'],['NULL','خالی است'],['NNULL','خالی نیست']];
+const SL_HINT={
+ attr:'یک یا چند شرط روی ستون‌های لایه بسازید (یا فرمول را مستقیم بنویسید). عوارضی که شرط را دارند به‌صورت یک لایه‌ی جدید در منوی «لایه‌ها» ساخته می‌شوند.',
+ loc:'عوارض لایه‌ی اول که با عوارض لایه‌ی دوم رابطه‌ی مکانی انتخاب‌شده را دارند، در یک لایه‌ی جدید در منوی «لایه‌ها» ساخته می‌شوند.',
+ join:'ویژگی‌های عوارض لایه‌ی دوم که با هر عارضه‌ی لایه‌ی اول رابطه‌ی مکانی دارند، خلاصه (جمع، میانگین، تعداد و ...) و به همان عارضه اضافه می‌شود؛ خروجی یک لایه‌ی جدید است.'};
+const slMsg=(m,bad)=>{const el=$('slRes');el.innerHTML='';if(!m)return;const d=document.createElement('div');d.style.cssText='font-size:13px;margin:6px 0;color:'+(bad?'#a5281b':'inherit');d.textContent=m;el.appendChild(d)};
+const slL=sel=>layers.find(l=>String(l.id)===sel.value);
+
+/* layer lists (kept across refreshes; defaults remembered per tool) */
+function slFill(force){
+ const sig=layers.map(l=>l.id+':'+l.name+':'+l.geo.features.length).join('|');
+ if(!force&&sig===slq.sig)return;slq.sig=sig;
+ const d=slDef(),map_=[['saL','attrA'],['slA','locA'],['slB','locB'],['sjA','joinA'],['sjB','joinB']];
+ map_.forEach(([id,k])=>{
+  const el=$(id),cur=el.value,hadCur=!!cur;
+  el.innerHTML=layers.length?layers.map(L_=>`<option value="${L_.id}">${esc(L_.name)} (${L_.geo.features.length})${L_.res?' — نتیجه':''}</option>`).join(''):'<option value="">— لایه‌ای بارگذاری نشده —</option>';
+  const want=hadCur?cur:d[k],has=v=>v!=null&&[...el.options].some(o=>o.value===String(v));
+  if(has(want))el.value=String(want);
+  else if(k==='locB'||k==='joinB')el.selectedIndex=Math.min(1,el.options.length-1);
+  else el.selectedIndex=0});
+ slAttrFields();sjFields()}
+
+/* fields of a layer */
+const _fc=new WeakMap();
+function lyFields(L_){
+ const F=L_.geo.features,c=_fc.get(L_.geo);
+ if(c&&c.n===F.length)return c;
+ const names=[],seen=new Set(),st={},step=Math.max(1,Math.floor(F.length/5000));
+ for(let i=0;i<F.length;i+=step){
+  const p=F[i]&&F[i].properties||{};
+  for(const k in p){
+   if(!seen.has(k)){seen.add(k);names.push(k);st[k]={n:0,num:0}}
+   const v=p[k];if(v==null||v===''||isImg(v))continue;st[k].n++;if(isNum(v))st[k].num++}}
+ const num=new Set(names.filter(k=>st[k].n&&st[k].num/st[k].n>=.9));
+ const r={n:F.length,names,num};_fc.set(L_.geo,r);return r}
+function lyVals(L_,f){
+ const F=L_.geo.features,m=new Map(),step=Math.max(1,Math.floor(F.length/8000));
+ for(let i=0;i<F.length&&m.size<150;i+=step){const v=F[i]&&F[i].properties&&F[i].properties[f];if(v==null||v===''||isImg(v))continue;const k=String(v).slice(0,60);m.set(k,1)}
+ return[...m.keys()].sort((a,b)=>a.localeCompare(b,'fa'))}
+
+/* ---- Select By Attribute: condition builder ---- */
+function saAddRow(pre){
+ const L_=slL($('saL'));if(!L_)return toast('ابتدا یک لایه انتخاب کنید');
+ const fl=lyFields(L_),r=document.createElement('div');r.className='sar lay';r.style.padding='6px';
+ r.innerHTML=`<div class="row cr"><select class="c"><option value="AND">AND — هر دو شرط</option><option value="OR">OR — حداقل یکی</option></select></div>
+ <div class="row"><select class="f">${fl.names.map(n=>`<option>${esc(n)}</option>`).join('')}</select><select class="o">${SL_OPS.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>
+ <div class="row"><input class="v" list="saDL" placeholder="مقدار" style="flex:1;min-width:90px"><button type="button" class="btn r x" style="padding:6px 12px">✕</button></div>`;
+ if(pre){if(pre.f)r.querySelector('.f').value=pre.f;if(pre.o)r.querySelector('.o').value=pre.o}
+ const upd=()=>{saConn();if(!slq.man)$('saExpr').value=saBuild()};
+ r.querySelector('.f').onchange=()=>{saVals(r);upd()};
+ r.querySelector('.o').onchange=()=>{const o=r.querySelector('.o').value;r.querySelector('.v').style.display=(o==='NULL'||o==='NNULL')?'none':'';upd()};
+ r.querySelector('.v').oninput=upd;r.querySelector('.v').onfocus=()=>saVals(r);
+ r.querySelector('.c').onchange=upd;
+ r.querySelector('.x').onclick=()=>{r.remove();upd()};
+ $('saRows').appendChild(r);saConn();upd()}
+const saConn=()=>document.querySelectorAll('#saRows .sar').forEach((r,i)=>{r.querySelector('.cr').style.display=i?'':'none'});
+function saVals(r){const L_=slL($('saL'));if(!L_)return;const f=r.querySelector('.f').value;$('saDL').innerHTML=f?lyVals(L_,f).map(v=>`<option value="${esc(v)}">`).join(''):''}
+function saBuild(){
+ const L_=slL($('saL'));if(!L_)return'';const fl=lyFields(L_);let out='';
+ const qs=x=>"'"+String(x).replace(/'/g,"''")+"'";
+ document.querySelectorAll('#saRows .sar').forEach(r=>{
+  const f=r.querySelector('.f').value,op=r.querySelector('.o').value,v=r.querySelector('.v').value.trim();if(!f)return;
+  const lit=x=>fl.num.has(f)&&isNum(x)?String(numOf(x)):qs(x);
+  let t='"'+f.replace(/"/g,'""')+'"';
+  if(op==='NULL')t+=' IS NULL';else if(op==='NNULL')t+=' IS NOT NULL';
+  else if(op==='LIKE'||op==='NOT LIKE'){if(v==='')return;t+=' '+op+' '+qs(/[%_]/.test(v)?v:'%'+v+'%')}
+  else if(op==='IN'||op==='NOT IN'){const it=v.split(/[,،]/).map(s=>s.trim()).filter(Boolean);if(!it.length)return;t+=' '+op+' ('+it.map(lit).join(', ')+')'}
+  else{if(v==='')return;t+=' '+op+' '+lit(v)}
+  out+=(out?' '+r.querySelector('.c').value+' ':'')+t});
+ return out}
+function slAttrFields(){
+ const L_=slL($('saL'));
+ /* rebuild the rows' column lists when the layer changes; keep rows that still make sense */
+ document.querySelectorAll('#saRows .sar').forEach(r=>{
+  const f=r.querySelector('.f'),cur=f.value,names=L_?lyFields(L_).names:[];
+  f.innerHTML=names.map(n=>`<option>${esc(n)}</option>`).join('');if(names.includes(cur))f.value=cur});
+ if(!slq.man&&$('saExpr'))$('saExpr').value=saBuild()}
+
+/* ---- Join: fields / stats checkboxes ---- */
+function sjFields(){
+ const L_=slL($('sjB')),box=$('sjF'),old=new Set([...box.querySelectorAll('input:checked')].map(i=>i.value));
+ box.innerHTML='';if(!L_)return;
+ const fl=lyFields(L_);
+ if(!fl.names.length){box.textContent='این لایه ستونی ندارد';return}
+ fl.names.forEach(n=>{
+  const l=document.createElement('label');l.className='chp';
+  l.innerHTML=`<input type="checkbox" value="${esc(n)}" ${old.has(n)?'checked':''}> ${esc(n)}${fl.num.has(n)?' <small>(عددی)</small>':''}`;box.appendChild(l)})}
+(function(){
+ const box=$('sjS'),d=slDef().stats||['count','sum','mean'];
+ JS_STATS.forEach(([k,t])=>{const l=document.createElement('label');l.className='chp';l.innerHTML=`<input type="checkbox" value="${k}" ${d.includes(k)?'checked':''}> ${t}`;box.appendChild(l)});
+ [$('slP'),$('sjP')].forEach(s=>{s.innerHTML=SL_PRED.map(p=>`<option value="${p[0]}">${p[1]}</option>`).join('')});
+ const d0=slDef();if(d0.locP)$('slP').value=d0.locP;if(d0.joinP)$('sjP').value=d0.joinP;if(d0.locD)$('slD').value=d0.locD;if(d0.joinD)$('sjD').value=d0.joinD;
+ if(d0.pre)$('sjPre').value=d0.pre;$('sjDrop').checked=!!d0.drop})();
+
+/* ---- tool switching ---- */
+function slToolSet(t){
+ slq.tool=t;slSave({tool:t});
+ document.querySelectorAll('#slTool button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ $('slAttr').hidden=t!=='attr';$('slLoc').hidden=t!=='loc';$('slJoin').hidden=t!=='join';
+ $('slHint').textContent=SL_HINT[t];slDistVis();slMsg('')}
+function slDistVis(){$('slDistRow').hidden=$('slP').value!=='distance';$('sjDistRow').hidden=$('sjP').value!=='distance'}
+function idTabSet(t){
+ idm.tab=t;
+ document.querySelectorAll('#idTab button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ $('idPaneId').hidden=t!=='id';$('idPaneSel').hidden=t!=='sel';
+ if(t==='sel'){map.getContainer().style.cursor='';slFill(true);slToolSet(slq.tool);if(!$('saRows').children.length)saAddRow()}
+ else if(idm.active)map.getContainer().style.cursor=idm.phase==='draw'?'crosshair':''}
+$('idTab').onclick=e=>{const b=e.target.closest('button');if(b)idTabSet(b.dataset.t)};
+$('slTool').onclick=e=>{const b=e.target.closest('button');if(b)slToolSet(b.dataset.t)};
+$('saL').onchange=()=>{slSave({attrA:$('saL').value});slAttrFields()};
+$('slA').onchange=()=>slSave({locA:$('slA').value});$('slB').onchange=()=>slSave({locB:$('slB').value});
+$('sjA').onchange=()=>slSave({joinA:$('sjA').value});$('sjB').onchange=()=>{slSave({joinB:$('sjB').value});sjFields()};
+$('slP').onchange=()=>{slSave({locP:$('slP').value});slDistVis()};$('sjP').onchange=()=>{slSave({joinP:$('sjP').value});slDistVis()};
+$('slD').onchange=()=>slSave({locD:$('slD').value});$('sjD').onchange=()=>slSave({joinD:$('sjD').value});
+$('saAdd').onclick=()=>saAddRow();
+$('saRebuild').onclick=()=>{slq.man=false;$('saExpr').value=saBuild()};
+$('saExpr').oninput=()=>{slq.man=true};
+$('sjAll').onclick=()=>$('sjF').querySelectorAll('input').forEach(i=>i.checked=true);
+$('sjNone').onclick=()=>$('sjF').querySelectorAll('input').forEach(i=>i.checked=false);
+$('slClr').onclick=()=>{slq.run++;slMsg('');$('slRun').disabled=false};
+
+/* ---- results ---- */
+function slFinish(title,Lsrc,feats,col,note){
+ if(!feats.length){slq.resL=null;slMsg('هیچ عارضه‌ای انتخاب نشد.'+(note?' ('+note+')':''),true);return}
+ const R=mkResLayer(title+' — '+Lsrc.name+' ('+feats.length+') '+jalali(),feats);
+ R.color=col;rebuild(R);R.on=true;R.lyr.addTo(map);saveL(R);renderList();slq.resL=R;
+ try{map.fitBounds(R.lyr.getBounds(),{paddingTopLeft:[20,70],paddingBottomRight:[20,Math.min($('sId').offsetHeight+130,innerHeight*.6)],maxZoom:19})}catch(e){}
+ const el=$('slRes');el.innerHTML='';
+ const h=document.createElement('div');h.style.cssText='font-size:14px;margin:8px 0 4px';
+ h.innerHTML=`<b style="font-size:16px">${feats.length}</b> عارضه ${note?esc(note):''} — لایه‌ی «<b>${esc(R.name)}</b>» در منوی «لایه‌ها» ساخته شد.`;
+ el.appendChild(h);
+ const row=document.createElement('div');row.className='row';
+ const mk=(t,c,fn)=>{const b=document.createElement('button');b.className='btn '+c;b.textContent=t;b.onclick=fn;row.appendChild(b)};
+ mk('زوم روی نتیجه','g',()=>{try{map.fitBounds(R.lyr.getBounds(),{paddingTopLeft:[20,70],paddingBottomRight:[20,Math.min($('sId').offsetHeight+130,innerHeight*.6)],maxZoom:19})}catch(e){}});
+ mk('خروجی / ذخیره (GPKG، GeoJSON، CSV ...)','',()=>exportResult(R));
+ mk('منوی لایه‌ها','g',()=>openSheet('sLayers'));
+ el.appendChild(row)}
+const slYield=()=>new Promise(z=>setTimeout(z));
+function slBusy(on){$('slRun').disabled=on}
+
+/* ---- run: Select By Attribute ---- */
+async function saRun(){
+ const L_=slL($('saL'));if(!L_)return toast('لایه‌ای انتخاب نشده است');
+ const src=$('saExpr').value.trim();if(!src)return slMsg('شرط یا فرمول خالی است؛ حداقل یک شرط بسازید.',true);
+ let pred;try{pred=sqlCompile(src,lyFields(L_).names)}catch(e){return slMsg('خطا در فرمول: '+e.message,true)}
+ const my=++slq.run,F=L_.geo.features,out=[];slBusy(true);slMsg('در حال انتخاب ...');
+ let last=performance.now();
+ try{
+  for(let i=0;i<F.length;i++){
+   const f=F[i];if(f&&f.geometry&&pred(f))out.push(f);
+   if(performance.now()-last>40){if(slq.run!==my)return;slMsg('در حال انتخاب ... '+(i+1)+' از '+F.length);await slYield();last=performance.now()}}
+ }catch(e){slBusy(false);return slMsg('خطا هنگام ارزیابی شرط: '+e.message,true)}
+ slBusy(false);if(slq.run!==my)return;
+ slFinish('انتخاب با ویژگی',L_,out.map(f=>copyFeat(f,{})),'#00acc1','از '+F.length+' عارضه انتخاب شد')}
+
+/* ---- run: Select By Location ---- */
+function slDistVal(id){const v=parseFloat(dg($(id).value).replace(',','.'));return isFinite(v)&&v>=0?v:NaN}
+async function slLocRun(){
+ const LA=slL($('slA')),LB=slL($('slB'));if(!LA||!LB)return toast('هر دو لایه را انتخاب کنید');
+ const pred=$('slP').value,dist=pred==='distance'?slDistVal('slD'):0;
+ if(pred==='distance'&&!(dist>=0))return slMsg('فاصله را (به متر) درست وارد کنید.',true);
+ const my=++slq.run;slBusy(true);slMsg('در حال آماده‌سازی ...');await slYield();
+ let M;try{M=slMatcher(LA.geo.features,LB.geo.features,pred,dist)}catch(e){slBusy(false);return slMsg('خطا: '+e.message,true)}
+ if(!M.items.length&&pred!=='disjoint'){slBusy(false);return slMsg('لایه‌ی دوم عارضه‌ی دارای هندسه ندارد.',true)}
+ const FA=LA.geo.features,out=[];let last=performance.now();
+ try{
+  for(let i=0;i<FA.length;i++){
+   const f=FA[i];
+   if(f&&f.geometry){const m=M.match(f);if(pred==='disjoint'?m.length===M.items.length:m.length>0)out.push(f)}
+   if(performance.now()-last>40){if(slq.run!==my)return;slMsg('در حال بررسی ... '+(i+1)+' از '+FA.length);await slYield();last=performance.now()}}
+ }catch(e){slBusy(false);return slMsg('خطا هنگام محاسبه: '+e.message,true)}
+ slBusy(false);if(slq.run!==my)return;
+ const pn=SL_PRED.find(p=>p[0]===pred)[1].replace(/\s*\(.*\)/,'');
+ slFinish('انتخاب با موقعیت',LA,out.map(f=>copyFeat(f,{})),'#fb8c00','«'+LA.name+'» '+pn+(pred==='distance'?' ('+fmtD(dist)+')':'')+' «'+LB.name+'»: '+out.length+' از '+FA.length)}
+
+/* ---- run: Join attributes by location (summary) ---- */
+async function sjRun(){
+ const LA=slL($('sjA')),LB=slL($('sjB'));if(!LA||!LB)return toast('هر دو لایه را انتخاب کنید');
+ const pred=$('sjP').value,dist=pred==='distance'?slDistVal('sjD'):0;
+ if(pred==='distance'&&!(dist>=0))return slMsg('فاصله را (به متر) درست وارد کنید.',true);
+ const fields=[...$('sjF').querySelectorAll('input:checked')].map(i=>i.value),stats=[...$('sjS').querySelectorAll('input:checked')].map(i=>i.value),pre=$('sjPre').value.trim(),drop=$('sjDrop').checked;
+ if(fields.length&&!stats.length)return slMsg('حداقل یک آمار (جمع، میانگین، ...) را انتخاب کنید.',true);
+ slSave({stats,pre,drop});
+ const my=++slq.run;slBusy(true);slMsg('در حال آماده‌سازی ...');await slYield();
+ let M;try{M=slMatcher(LA.geo.features,LB.geo.features,pred,dist)}catch(e){slBusy(false);return slMsg('خطا: '+e.message,true)}
+ const FA=LA.geo.features,out=[];let last=performance.now(),unmatched=0;
+ try{
+  for(let i=0;i<FA.length;i++){
+   const f=FA[i];
+   if(f&&f.geometry){
+    const ms=M.match(f).map(it=>it.f);
+    if(!ms.length)unmatched++;
+    if(ms.length||!drop){
+     const ex={join_count:ms.length},have=f.properties||{};
+     fields.forEach(fn=>{
+      const vals=ms.map(b=>b.properties&&b.properties[fn]).filter(v=>v!=null&&v!==''&&!isImg(v));
+      stats.forEach(s=>{let k=pre+fn+'_'+s;while(k in have||k in ex)k+='_';ex[k]=jsStat(s,vals)})});
+     out.push(copyFeat(f,ex))}}
+   if(performance.now()-last>40){if(slq.run!==my)return;slMsg('در حال اتصال ... '+(i+1)+' از '+FA.length);await slYield();last=performance.now()}}
+ }catch(e){slBusy(false);return slMsg('خطا هنگام محاسبه: '+e.message,true)}
+ slBusy(false);if(slq.run!==my)return;
+ slFinish('اتصال مکانی',LA,out,'#7e57c2','«'+LA.name+'» ← «'+LB.name+'»؛ '+(FA.length-unmatched)+' عارضه تطابق داشت'+(drop?'':' و '+unmatched+' عارضه بدون تطابق (join_count=0) ماند'))}
+
+$('slRun').onclick=()=>{
+ if(!layers.length)return toast('ابتدا یک فایل مکانی بارگذاری کنید');
+ ({attr:saRun,loc:slLocRun,join:sjRun})[slq.tool]()};
+
+/* keep pickers in sync when layers change; keep cursor/clicks away from the identify drawing while this tab is open */
+{const _rl=renderList;renderList=function(){const r=_rl.apply(this,arguments);if(idm.tab==='sel'&&idm.active)slFill();return r}}
+{const _si=setId;setId=function(on){_si.apply(this,arguments);if(on&&idm.tab==='sel'){map.getContainer().style.cursor='';slFill(true)}}}
+slq.tool=slDef().tool||'attr';
 
 /* ---------- PWA ---------- */
 (async()=>{
