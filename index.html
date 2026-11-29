@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f5f4e">
 <script>try{var __t=JSON.parse(localStorage.getItem("webgis_settings")||"{}").theme,__h=new Date().getHours();document.documentElement.dataset.theme=(__t==="dark"||(__t==="auto"&&(__h<6||__h>=18)))?"dark":"light"}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.39">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.39">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.39">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.40">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.40">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.40">
 <link rel="stylesheet" href="lib/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'">
 <style>
 :root{--bg:#f4f6f3;--fg:#17261f;--pri:#1f6f5c;--pri2:#e8f1ee;--bd:#cfd9d3}
@@ -114,6 +114,15 @@ button.pill{border:0;font:inherit;font-size:12px;color:var(--pri);font-weight:70
 .shd .back:active{background:#eceff1}
 .shd .ttl{font-size:18px;font-weight:700;color:#202124}
 .sheet.panel .shd .ttl{font-size:16px}
+/* attribute table page */
+#sTbl .shd .ttl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+#sTbl .atw{overflow:auto;max-height:calc(100vh - 215px);max-height:calc(100dvh - 215px);border:1px solid var(--bd,#dfe3e6);border-radius:10px;margin-top:8px;-webkit-overflow-scrolling:touch}
+#sTbl table{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%;direction:rtl}
+#sTbl th{position:sticky;top:0;z-index:2;background:var(--pri2,#eef3f1);color:var(--fg,#202124);font-weight:700;text-align:start;white-space:nowrap;padding:9px 12px;border-bottom:1px solid var(--bd,#cfd9d3);cursor:pointer;user-select:none}
+#sTbl td{padding:7px 12px;border-bottom:1px solid var(--bd,#eceff1);white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis;text-align:start;color:var(--fg,#202124)}
+#sTbl tbody tr:nth-child(even) td{background:rgba(127,127,127,.06)}
+#sTbl td.n,#sTbl th.n{text-align:center;color:var(--mt,#666);width:1%}
+#sTbl td button.zb{border:0;background:transparent;font-size:16px;padding:2px 6px;cursor:pointer}
 /* "Others" page: icon + name grid (3 rows x 4 columns) */
 #moreGrid{display:grid!important;grid-template-columns:repeat(4,1fr);gap:8px;padding:6px 0 2px}
 #moreGrid .tile{display:flex!important;flex-direction:column!important;align-items:center;justify-content:center;gap:3px;width:100%;min-height:64px;border:1px solid var(--bd)!important;background:var(--sf)!important;border-radius:12px!important;padding:5px 2px!important;text-align:center;position:relative}
@@ -337,7 +346,7 @@ return new Promise(function(r){res=r})}})();
 <label>پیشوند نام ستون‌های جدید (اختیاری)<input type="text" id="sjPre" dir="ltr" placeholder="مثلاً b_"></label>
 <label style="display:block;font-size:13px;margin:4px 0"><input type="checkbox" id="sjDrop"> حذف عوارضی که با هیچ عارضه‌ای تطابق نداشتند</label>
 </div>
-<div class="row"><button type="button" class="btn" id="slRun">اجرا و ساخت لایه‌ی نتیجه</button><button type="button" class="btn r" id="slClr">توقف / پاک</button></div>
+<div class="row"><button type="button" class="btn" id="slRun">اجرا</button><button type="button" class="btn r" id="slClr" style="display:none">توقف</button></div>
 <div id="slRes"></div>
 </div></div>
 
@@ -449,6 +458,10 @@ return new Promise(function(r){res=r})}})();
 <div id="sMore" class="sheet"><h3>همه‌ی منوها</h3><div id="moreGrid"></div>
 <div id="verLbl"></div></div>
 <div id="sGuide" class="sheet"><h3>راهنمای سامانه</h3><iframe id="guideFrame" title="راهنمای سامانه"></iframe></div>
+<div id="sTbl" class="sheet"><h3>جدول مشخصات</h3>
+<div class="row" style="align-items:center;margin-top:8px"><input type="search" id="atQ" placeholder="جستجو در همه‌ی ستون‌ها ..." style="flex:1;min-width:140px"><span id="atInfo" style="font-size:12px;color:var(--mt,#555)"></span></div>
+<div class="atw" id="atW"></div>
+<div class="row" id="atPg" style="justify-content:center;align-items:center;margin-top:8px"><button type="button" class="btn g" id="atPrev">قبلی</button><span id="atPn" style="font-size:13px"></span><button type="button" class="btn g" id="atNext">بعدی</button></div></div>
 
 <div id="pxBan"></div>
 
@@ -826,7 +839,7 @@ function updCoord(){const e=$('coord');if(e){const c=map.getCenter();e.textConte
 map.on('move',updCoord);updCoord();
 
 /* ---------- Sheets ---------- */
-const sheets=['sLayers','sCount','sMark','sRule','sSave','sEdit','sSearch','sRoute','sBackup','sSnap','sBase','sId','sTrack','sWork','sOffline','sMore','sFix','sSet','sPrx','sGuide'];
+const sheets=['sLayers','sCount','sMark','sRule','sSave','sEdit','sSearch','sRoute','sBackup','sSnap','sBase','sId','sTrack','sWork','sOffline','sMore','sFix','sSet','sPrx','sGuide','sTbl'];
 function openSheet(id,from){
  if($(id).classList.contains('peek')&&$(id).classList.contains('show')){sheetPeek(id,false);return}
  const was=$(id).classList.contains('show')||(id==='sMark'&&mkMode);
@@ -2516,7 +2529,7 @@ function renderList(){
   d.innerHTML=`<b>${esc(L_.name)}${L_.res?' <span class="pill">نتیجه تحلیل</span>':''}</b><div style="font-size:12px">نقطه ${s.p} | خط ${s.l} | چندضلعی ${s.a}</div>
   <div class="row"><label><input type="checkbox" ${L_.on?'checked':''}> نمایش</label><input type="color" value="${L_.color}">
    ${s.a?`<label style="font-size:12px"><input type="checkbox" class="fillcb" ${L_.fill!==false?'checked':''}> رنگ داخل</label><label style="font-size:12px"><input type="checkbox" class="dashcb" ${L_.dash?'checked':''}> خط‌چین</label>`:''}
-  ${s.p?`<button type="button" class="icb icsel"></button>`:''}<button type="button" class="icb symb">🎨 رنگ‌بندی</button><button type="button" class="icb labb">🏷 لیبل</button></div>
+  ${s.p?`<button type="button" class="icb icsel"></button>`:''}<button type="button" class="icb symb">🎨 رنگ‌بندی</button><button type="button" class="icb labb">🏷 لیبل</button><button type="button" class="icb tblb">📋 جدول مشخصات</button></div>
   <div class="icgrid" hidden></div>
   <div class="symt" id="symt-${L_.id}" style="font-size:12px;color:var(--mt)"></div><div class="sympanel" hidden></div>
   <div class="symt" id="labt-${L_.id}" style="font-size:12px;color:var(--mt)"></div><div class="labpanel" hidden></div>
@@ -2531,6 +2544,7 @@ function renderList(){
   const lb=d.querySelector('.labb'),lp=d.querySelector('.labpanel'),lt=d.querySelector('[id^=labt-]');if(L_.lab&&L_.lab.on)lt.textContent='لیبل: '+(L_.lab.src==='expr'?'عبارت محاسباتی':'ستون «'+L_.lab.field+'»');
   lb.onclick=()=>{lp.hidden=!lp.hidden;if(!lp.hidden)labPanel(L_,lp)}}
   bz.onclick=()=>zoomLayer(L_);
+  d.querySelector('.tblb').onclick=()=>atOpen(L_);
   bd.onclick=async()=>{if(await dlg('لایه «'+L_.name+'» حذف شود؟')){removeLayerObj(L_);renderList()}};
   el.appendChild(d)})}
 renderList();
@@ -4189,7 +4203,7 @@ function uiBuild(){
  ['bR','bE','bFx','bS','bB','bPx','bSet','bGd'].forEach(id=>{const b=$(id);if(b){b.classList.add('tile');grid.appendChild(b)}});
  ['bL','bMk','bI','bT'].forEach(id=>bar.appendChild($(id)));
  bar.appendChild($('bMore'))}
-const APP_VER='1.05.39'; /* major.minor.counter — the last number grows by 1 with every change */
+const APP_VER='1.05.40'; /* major.minor.counter — the last number grows by 1 with every change */
 $('verLbl').textContent='ژئونگار — نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 $('bMore').onclick=()=>openSheet('sMore');
 $('bFx').onclick=()=>openSheet('sFix');$('bPx').onclick=()=>openSheet('sPrx');$('bSet').onclick=()=>openSheet('sSet');$('bGd').onclick=()=>openSheet('sGuide');
@@ -4521,8 +4535,8 @@ addEventListener('popstate',()=>{
  if(hs.ign>0){hs.ign--;return}
  const n=hs.stk.pop();
  if(n==='pv')pvHide();else if(n==='pk')pickEnd(false);else if(n==='idpk')idPkEnd(false);else if(n==='nav')navBack()});
-const NAVP={},NAV_PD={sBase:'sLayers',sOffline:'sLayers',sFix:'sMore',sSet:'sMore',sBackup:'sMore',sSave:'sMore',sEdit:'sMore',sRule:'sMore',sPrx:'sMore',sGuide:'sMore',sSnap:'sEdit'};
-const PAGES=['sGuide','sSet','sLayers','sBackup','sSave','sBase','sOffline','sFix','sSnap','sSearch','sWork'];
+const NAVP={},NAV_PD={sBase:'sLayers',sOffline:'sLayers',sFix:'sMore',sSet:'sMore',sBackup:'sMore',sSave:'sMore',sEdit:'sMore',sRule:'sMore',sPrx:'sMore',sGuide:'sMore',sSnap:'sEdit',sTbl:'sLayers'};
+const PAGES=['sTbl','sGuide','sSet','sLayers','sBackup','sSave','sBase','sOffline','sFix','sSnap','sSearch','sWork'];
 const SH_TITLE={sRule:'خط‌کش',sEdit:'ویرایش عوارض',sMore:'سایر'};
 const ARROW='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>';
 const anySheet=()=>sheets.some(s=>$(s).classList.contains('show'));
@@ -4913,16 +4927,16 @@ function jsStat(stat,vals){
 
 /* ---------- Identify → tab "انتخاب و تحلیل": UI ---------- */
 idm.tab='id';
-const slq={tool:'attr',run:0,man:false,sig:'',resL:null};
+const slq={tool:'attr',run:0,man:false,sig:'',resL:null,pend:null};
 const SL_K='webgis_selq';
 const slDef=()=>{try{return JSON.parse(localStorage.getItem(SL_K))||{}}catch(e){return{}}};
 const slSave=o=>{try{localStorage.setItem(SL_K,JSON.stringify(Object.assign(slDef(),o)))}catch(e){}};
 const SL_PRED=[['intersects','برخورد / اشتراک دارد (Intersect)'],['contains','شامل می‌شود (Contain)'],['within','داخل است (Within)'],['touches','مماس است (Touch)'],['crosses','عبور می‌کند (Cross)'],['overlaps','هم‌پوشانی دارد (Overlap)'],['equals','برابر است (Equal)'],['disjoint','جدا است / برخورد ندارد (Disjoint)'],['distance','در فاصله‌ی مشخص است (Within distance)']];
 const SL_OPS=[['=','=  مساوی'],['<>','<>  نامساوی'],['>','>  بزرگ‌تر'],['<','<  کوچک‌تر'],['>=','≥  بزرگ‌تر یا مساوی'],['<=','≤  کوچک‌تر یا مساوی'],['LIKE','LIKE  شامل متن'],['NOT LIKE','NOT LIKE  شامل نباشد'],['IN','IN  یکی از (با ویرگول)'],['NOT IN','NOT IN  هیچ‌کدام از'],['NULL','خالی است'],['NNULL','خالی نیست']];
 const SL_HINT={
- attr:'یک یا چند شرط روی ستون‌های لایه بسازید (یا فرمول را مستقیم بنویسید). عوارضی که شرط را دارند به‌صورت یک لایه‌ی جدید در منوی «لایه‌ها» ساخته می‌شوند.',
- loc:'عوارض لایه‌ی اول که با عوارض لایه‌ی دوم رابطه‌ی مکانی انتخاب‌شده را دارند، در یک لایه‌ی جدید در منوی «لایه‌ها» ساخته می‌شوند.',
- join:'ویژگی‌های عوارض لایه‌ی دوم که با هر عارضه‌ی لایه‌ی اول رابطه‌ی مکانی دارند، خلاصه (جمع، میانگین، تعداد و ...) و به همان عارضه اضافه می‌شود؛ خروجی یک لایه‌ی جدید است.'};
+ attr:'یک یا چند شرط روی ستون‌های لایه بسازید (یا فرمول را مستقیم بنویسید) و «اجرا» را بزنید. اجرا فقط محاسبه می‌کند و لایه‌ای نمی‌سازد؛ بعد از اجرا با «افزودن خروجی به لایه‌ها» نتیجه به منوی «لایه‌ها» اضافه می‌شود.',
+ loc:'عوارض لایه‌ی اول که با عوارض لایه‌ی دوم رابطه‌ی مکانی انتخاب‌شده را دارند با «اجرا» پیدا می‌شوند؛ هیچ لایه‌ای ساخته نمی‌شود تا «افزودن خروجی به لایه‌ها» را بزنید.',
+ join:'ویژگی‌های عوارض لایه‌ی دوم که با هر عارضه‌ی لایه‌ی اول رابطه‌ی مکانی دارند، گروه‌بندی و خلاصه (جمع، میانگین، تعداد و ...) می‌شوند. برای هر ستون انتخاب‌شده یک لایه‌ی خروجی جدا ساخته می‌شود که مقدارهای محاسبه‌شده کنار عوارض نوشته شده است. لایه‌ها فقط پس از «افزودن خروجی به لایه‌ها» ساخته می‌شوند.'};
 const slMsg=(m,bad)=>{const el=$('slRes');el.innerHTML='';if(!m)return;const d=document.createElement('div');d.style.cssText='font-size:13px;margin:6px 0;color:'+(bad?'#a5281b':'inherit');d.textContent=m;el.appendChild(d)};
 const slL=sel=>layers.find(l=>String(l.id)===sel.value);
 
@@ -5014,7 +5028,7 @@ function sjFields(){
 
 /* ---- tool switching ---- */
 function slToolSet(t){
- slq.tool=t;slSave({tool:t});
+ slq.tool=t;slq.pend=null;slSave({tool:t});
  document.querySelectorAll('#slTool button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
  $('slAttr').hidden=t!=='attr';$('slLoc').hidden=t!=='loc';$('slJoin').hidden=t!=='join';
  $('slHint').textContent=SL_HINT[t];slDistVis();slMsg('')}
@@ -5037,26 +5051,47 @@ $('saRebuild').onclick=()=>{slq.man=false;$('saExpr').value=saBuild()};
 $('saExpr').oninput=()=>{slq.man=$('saExpr').value.trim()!==''};
 $('sjAll').onclick=()=>$('sjF').querySelectorAll('input').forEach(i=>i.checked=true);
 $('sjNone').onclick=()=>$('sjF').querySelectorAll('input').forEach(i=>i.checked=false);
-$('slClr').onclick=()=>{slq.run++;slMsg('');$('slRun').disabled=false};
+$('slClr').onclick=()=>{slq.run++;slq.pend=null;slMsg('');slBusy(false)};
 
 /* ---- results ---- */
-function slFinish(title,Lsrc,feats,col,note){
- if(!feats.length){slq.resL=null;slMsg('هیچ عارضه‌ای با این شرط/رابطه انتخاب نشد؛ شرط، لایه‌ها یا رابطه‌ی مکانی را بررسی کنید.',true);return}
- const R=mkResLayer(title+' — '+Lsrc.name+' ('+feats.length+') '+jalali(),feats);
- R.color=col;rebuild(R);R.on=true;R.lyr.addTo(map);saveL(R);renderList();slq.resL=R;
- try{map.fitBounds(R.lyr.getBounds(),{paddingTopLeft:[20,70],paddingBottomRight:[20,Math.min($('sId').offsetHeight+130,innerHeight*.6)],maxZoom:19})}catch(e){}
+/* run = compute only. The result waits in slq.pend until the person taps «افزودن خروجی به لایه‌ها» (no layer is made by running). */
+function slPrepare(outs,note){
+ slq.pend=null;
  const el=$('slRes');el.innerHTML='';
+ const n=outs.length?outs[0].feats.length:0;
+ if(!n){slMsg('هیچ عارضه‌ای با این شرط/رابطه انتخاب نشد؛ شرط، لایه‌ها یا رابطه‌ی مکانی را بررسی کنید.',true);return}
+ slq.pend=outs;
  const h=document.createElement('div');h.style.cssText='font-size:14px;margin:8px 0 4px';
- h.innerHTML=`<b style="font-size:16px">${feats.length}</b> عارضه ${note?esc(note):''} — لایه‌ی «<b>${esc(R.name)}</b>» در منوی «لایه‌ها» ساخته شد.`;
+ h.innerHTML=`<b style="font-size:16px">${n}</b> عارضه ${note?esc(note):''}.`+(outs.length>1?`<br>${outs.length} لایه‌ی خروجی آماده است (یکی برای هر ستون): ${outs.map(o=>'«'+esc(o.tag)+'»').join('، ')}`:'')+`<div style="font-size:12px;color:var(--mt,#555);margin-top:4px">اجرا انجام شد؛ هنوز لایه‌ای ساخته نشده است.</div>`;
  el.appendChild(h);
  const row=document.createElement('div');row.className='row';
- const mk=(t,c,fn)=>{const b=document.createElement('button');b.className='btn '+c;b.textContent=t;b.onclick=fn;row.appendChild(b)};
- mk('زوم روی نتیجه','g',()=>{try{map.fitBounds(R.lyr.getBounds(),{paddingTopLeft:[20,70],paddingBottomRight:[20,Math.min($('sId').offsetHeight+130,innerHeight*.6)],maxZoom:19})}catch(e){}});
- mk('خروجی / ذخیره (GPKG، GeoJSON، CSV ...)','',()=>exportResult(R));
+ const mk=(t,c,fn)=>{const b=document.createElement('button');b.type='button';b.className='btn '+c;b.textContent=t;b.onclick=fn;row.appendChild(b)};
+ mk('➕ افزودن خروجی به لایه‌ها','',slCommit);
+ mk('رد کردن نتیجه','g',()=>{slq.pend=null;slMsg('')});
+ el.appendChild(row)}
+function slCommit(){
+ const outs=slq.pend;if(!outs||!outs.length)return;
+ slq.pend=null;
+ const Rs=outs.map(o=>{
+  const R=mkResLayer(o.title+' — '+o.Lsrc.name+' ('+o.feats.length+') '+jalali(),o.feats);
+  R.color=o.col;if(o.lab)R.lab=cleanLab(o.lab);
+  rebuild(R);R.on=true;R.lyr.addTo(map);saveL(R);return R});
+ renderList();slq.resL=Rs[Rs.length-1];
+ const fit=()=>{try{map.fitBounds(Rs[0].lyr.getBounds(),{paddingTopLeft:[20,70],paddingBottomRight:[20,Math.min($('sId').offsetHeight+130,innerHeight*.6)],maxZoom:19})}catch(e){}};
+ fit();
+ const el=$('slRes');el.innerHTML='';
+ const h=document.createElement('div');h.style.cssText='font-size:14px;margin:8px 0 4px';
+ h.innerHTML=Rs.length===1?`لایه‌ی «<b>${esc(Rs[0].name)}</b>» (${Rs[0].geo.features.length} عارضه) در منوی «لایه‌ها» ساخته شد.`:`<b>${Rs.length}</b> لایه در منوی «لایه‌ها» ساخته شد:<br>${Rs.map(R=>'• '+esc(R.name)).join('<br>')}`;
+ el.appendChild(h);
+ const row=document.createElement('div');row.className='row';
+ const mk=(t,c,fn)=>{const b=document.createElement('button');b.type='button';b.className='btn '+c;b.textContent=t;b.onclick=fn;row.appendChild(b)};
+ mk('زوم روی نتیجه','g',fit);
+ mk('جدول مشخصات','g',()=>atOpen(Rs[0]));
+ mk('خروجی / ذخیره (GPKG، GeoJSON، CSV ...)','',()=>{svSel.clear();Rs.forEach(R=>{svSel.add(R.id);svSeen.add(R.id)});$('sSave').classList.remove('show');openSheet('sSave')});
  mk('منوی لایه‌ها','g',()=>openSheet('sLayers'));
  el.appendChild(row)}
 const slYield=()=>new Promise(z=>setTimeout(z));
-function slBusy(on){$('slRun').disabled=on}
+function slBusy(on){$('slRun').disabled=on;$('slClr').style.display=on?'':'none'}
 
 /* ---- run: Select By Attribute ---- */
 async function saRun(){
@@ -5073,7 +5108,7 @@ async function saRun(){
    if(performance.now()-last>40){if(slq.run!==my)return;slMsg('در حال انتخاب ... '+(i+1)+' از '+F.length);await slYield();last=performance.now()}}
  }catch(e){slBusy(false);return slMsg('خطا هنگام ارزیابی شرط: '+e.message,true)}
  slBusy(false);if(slq.run!==my)return;
- slFinish('انتخاب با ویژگی',L_,out.map(f=>copyFeat(f,{})),'#00acc1','از '+F.length+' عارضه انتخاب شد')}
+ slPrepare([{title:'انتخاب با ویژگی',tag:'انتخاب با ویژگی',Lsrc:L_,feats:out.map(f=>copyFeat(f,{})),col:'#00acc1'}],'از '+F.length+' عارضه انتخاب شد')}
 
 /* ---- run: Select By Location ---- */
 function slDistVal(id){const v=parseFloat(dg($(id).value).replace(',','.'));return isFinite(v)&&v>=0?v:NaN}
@@ -5093,44 +5128,123 @@ async function slLocRun(){
  }catch(e){slBusy(false);return slMsg('خطا هنگام محاسبه: '+e.message,true)}
  slBusy(false);if(slq.run!==my)return;
  const pn=SL_PRED.find(p=>p[0]===pred)[1].replace(/\s*\(.*\)/,'');
- slFinish('انتخاب با موقعیت',LA,out.map(f=>copyFeat(f,{})),'#fb8c00','«'+LA.name+'» '+pn+(pred==='distance'?' ('+fmtD(dist)+')':'')+' «'+LB.name+'»: '+out.length+' از '+FA.length)}
+ slPrepare([{title:'انتخاب با موقعیت',tag:'انتخاب با موقعیت',Lsrc:LA,feats:out.map(f=>copyFeat(f,{})),col:'#fb8c00'}],'«'+LA.name+'» '+pn+(pred==='distance'?' ('+fmtD(dist)+')':'')+' «'+LB.name+'»: '+out.length+' از '+FA.length)}
 
 /* ---- run: Join attributes by location (summary) ---- */
 async function sjRun(){
- const LA=slL($('sjA')),LB=slL($('sjB'));if(!LA||!LB)return toast('هر دو لایه را انتخاب کنید');
- const pred=$('sjP').value,dist=pred==='distance'?slDistVal('sjD'):0;
- if(pred==='distance'&&!(dist>=0))return slMsg('فاصله را (به متر) درست وارد کنید.',true);
- const fields=[...$('sjF').querySelectorAll('input:checked')].map(i=>i.value),stats=[...$('sjS').querySelectorAll('input:checked')].map(i=>i.value),pre=$('sjPre').value.trim(),drop=$('sjDrop').checked;
- if(fields.length&&!stats.length)return slMsg('حداقل یک آمار (جمع، میانگین، ...) را انتخاب کنید.',true);
- slSave({stats,pre,drop});
- const my=++slq.run;slBusy(true);slMsg('در حال آماده‌سازی ...');await slYield();
- let M;try{M=slMatcher(LA.geo.features,LB.geo.features,pred,dist)}catch(e){slBusy(false);return slMsg('خطا: '+e.message,true)}
- const FA=LA.geo.features,out=[];let last=performance.now(),unmatched=0;
- try{
-  for(let i=0;i<FA.length;i++){
-   const f=FA[i];
-   if(f&&f.geometry){
-    const ms=M.match(f).map(it=>it.f);
-    if(!ms.length)unmatched++;
-    if(ms.length||!drop){
-     const ex={join_count:ms.length},have=f.properties||{};
-     fields.forEach(fn=>{
-      const vals=ms.map(b=>b.properties&&b.properties[fn]).filter(v=>v!=null&&v!==''&&!isImg(v));
-      stats.forEach(s=>{let k=pre+fn+'_'+s;while(k in have||k in ex)k+='_';ex[k]=jsStat(s,vals)})});
-     out.push(copyFeat(f,ex))}}
-   if(performance.now()-last>40){if(slq.run!==my)return;slMsg('در حال اتصال ... '+(i+1)+' از '+FA.length);await slYield();last=performance.now()}}
- }catch(e){slBusy(false);return slMsg('خطا هنگام محاسبه: '+e.message,true)}
- slBusy(false);if(slq.run!==my)return;
- slFinish('اتصال مکانی',LA,out,'#7e57c2','«'+LA.name+'» ← «'+LB.name+'»؛ '+(FA.length-unmatched)+' عارضه تطابق داشت'+(drop?'':' و '+unmatched+' عارضه بدون تطابق (join_count=0) ماند'))}
+  const LA=slL($('sjA')),LB=slL($('sjB'));if(!LA||!LB)return toast('هر دو لایه را انتخاب کنید');
+  const pred=$('sjP').value,dist=pred==='distance'?slDistVal('sjD'):0;
+  if(pred==='distance'&&!(dist>=0))return slMsg('فاصله را (به متر) درست وارد کنید.',true);
+  const fields=[...$('sjF').querySelectorAll('input:checked')].map(i=>i.value),stats=[...$('sjS').querySelectorAll('input:checked')].map(i=>i.value),pre=$('sjPre').value.trim(),drop=$('sjDrop').checked;
+  if(fields.length&&!stats.length)return slMsg('حداقل یک آمار (جمع، میانگین، ...) را انتخاب کنید.',true);
+  slSave({stats,pre,drop});
+  const my=++slq.run;slBusy(true);slMsg('در حال آماده‌سازی ...');await slYield();
+  let M;try{M=slMatcher(LA.geo.features,LB.geo.features,pred,dist)}catch(e){slBusy(false);return slMsg('خطا: '+e.message,true)}
+  /* one output layer per summarized column (or a single join_count layer when no column is ticked) */
+  const cols=fields.length?fields:[null],buckets=cols.map(()=>({feats:[],lab:null}));
+  const FA=LA.geo.features;let last=performance.now(),unmatched=0;
+  try{
+   for(let i=0;i<FA.length;i++){
+    const f=FA[i];
+    if(f&&f.geometry){
+     const ms=M.match(f).map(it=>it.f);
+     if(!ms.length)unmatched++;
+     if(ms.length||!drop){
+      const have=f.properties||{};
+      cols.forEach((fn,j)=>{
+       const ex={join_count:ms.length};let first='join_count';
+       if(fn!==null){
+        const vals=ms.map(b=>b.properties&&b.properties[fn]).filter(v=>v!=null&&v!==''&&!isImg(v));
+        stats.forEach((s,si)=>{let k=pre+fn+'_'+s;while(k in have||k in ex)k+='_';ex[k]=jsStat(s,vals);if(si===0)first=k})}
+       buckets[j].feats.push(copyFeat(f,ex));
+       if(!buckets[j].lab)buckets[j].lab=first})}}
+    if(performance.now()-last>40){if(slq.run!==my)return;slMsg('در حال اتصال ... '+(i+1)+' از '+FA.length);await slYield();last=performance.now()}}
+  }catch(e){slBusy(false);return slMsg('خطا هنگام محاسبه: '+e.message,true)}
+  slBusy(false);if(slq.run!==my)return;
+  const outs=cols.map((fn,j)=>({title:'اتصال مکانی'+(fn!==null?' ['+fn+']':''),tag:fn!==null?fn:'join_count',Lsrc:LA,feats:buckets[j].feats,col:'#7e57c2',
+   lab:buckets[j].lab?{on:true,src:'col',field:buckets[j].lab,size:13,bold:true,color:'#111111',halo:'#ffffff',minZoom:14}:null}));
+  slPrepare(outs,'«'+LA.name+'» ← «'+LB.name+'»؛ '+(FA.length-unmatched)+' عارضه تطابق داشت'+(drop?'':' و '+unmatched+' عارضه بدون تطابق (join_count=0) ماند'))}
 
 $('slRun').onclick=()=>{
  if(!layers.length)return toast('ابتدا یک فایل مکانی بارگذاری کنید');
+ slq.pend=null;
  ({attr:saRun,loc:slLocRun,join:sjRun})[slq.tool]()};
+/* changing any input invalidates a waiting (not yet added) result */
+['change','input'].forEach(ev=>$('idPaneSel').addEventListener(ev,e=>{if(e.target.closest&&e.target.closest('#slRes'))return;if(slq.pend){slq.pend=null;slMsg('')}}));
 
 /* keep pickers in sync when layers change; keep cursor/clicks away from the identify drawing while this tab is open */
 {const _rl=renderList;renderList=function(){const r=_rl.apply(this,arguments);if(idm.tab==='sel'&&idm.active)slFill();return r}}
 {const _si=setId;setId=function(on){_si.apply(this,arguments);if(on&&idm.tab==='sel'){map.getContainer().style.cursor='';slFill(true)}}}
 slq.tool=slDef().tool||'attr';
+
+/* ---------- Attribute table: a separate page listing every column of a layer ---------- */
+const AT={L:null,cols:[],idx:[],sort:null,q:'',pg:0,PS:100};
+function atCols(L_){const names=[],seen=new Set();for(const f of L_.geo.features){const p=f&&f.properties;if(!p)continue;for(const k in p)if(!seen.has(k)){seen.add(k);names.push(k)}}return names}
+function atCell(v){
+ if(v==null)return'';
+ if(typeof v==='object')return JSON.stringify(v);
+ if(isImg(v)||(typeof v==='string'&&DATA_IMG.test(v)))return'🖼 تصویر';
+ const s=String(v);return s.length>300?s.slice(0,300)+'…':s}
+function atView(){
+ const F=AT.L.geo.features,q=AT.q.trim().toLowerCase();let idx=[];
+ for(let i=0;i<F.length;i++){
+  if(!q){idx.push(i);continue}
+  const p=(F[i]&&F[i].properties)||{};
+  for(const k of AT.cols){const v=p[k];if(v!=null&&!isImg(v)&&String(v).toLowerCase().includes(q)){idx.push(i);break}}}
+ if(AT.sort){
+  const k=AT.cols[AT.sort.c],d=AT.sort.d,get=i=>{const p=F[i]&&F[i].properties;return p?p[k]:null};
+  idx.sort((a,b)=>{
+   const x=get(a),y=get(b),ex=x==null||x==='',ey=y==null||y==='';
+   if(ex||ey)return ex&&ey?0:ex?1:-1;
+   return d*(isNum(x)&&isNum(y)?numOf(x)-numOf(y):String(x).localeCompare(String(y),'fa'))})}
+ AT.idx=idx}
+function atRender(){
+ const F=AT.L.geo.features,n=AT.idx.length,pages=Math.max(1,Math.ceil(n/AT.PS));
+ AT.pg=Math.min(Math.max(0,AT.pg),pages-1);
+ const from=AT.pg*AT.PS,part=AT.idx.slice(from,from+AT.PS);
+ let h='<table><thead><tr><th class="n">#</th><th class="n"></th>';
+ AT.cols.forEach((c,j)=>{h+=`<th data-c="${j}">${esc(c)}${AT.sort&&AT.sort.c===j?(AT.sort.d>0?' ▲':' ▼'):''}</th>`});
+ h+='</tr></thead><tbody>';
+ part.forEach(i=>{
+  const p=(F[i]&&F[i].properties)||{};
+  h+=`<tr><td class="n">${i+1}</td><td class="n"><button type="button" class="zb" data-z="${i}" aria-label="زوم">🔍</button></td>`;
+  AT.cols.forEach(c=>{const s=atCell(p[c]);h+=`<td title="${esc(s)}">${esc(s)}</td>`});
+  h+='</tr>'});
+ h+='</tbody></table>';
+ if(!AT.cols.length)h='<div style="padding:14px;font-size:13px">این لایه ستونی (ویژگی) ندارد.</div>';
+ else if(!n)h+='<div style="padding:14px;font-size:13px">ردیفی با این جستجو پیدا نشد.</div>';
+ $('atW').innerHTML=h;
+ $('atInfo').textContent=(AT.q.trim()?n+' از '+F.length:F.length)+' عارضه | '+AT.cols.length+' ستون';
+ $('atPn').textContent='صفحه '+(AT.pg+1)+' از '+pages;
+ $('atPrev').disabled=AT.pg<=0;$('atNext').disabled=AT.pg>=pages-1;
+ $('atPg').style.display=pages>1?'':'none'}
+function atOpen(L_){
+ AT.L=L_;AT.cols=atCols(L_);AT.q='';AT.pg=0;AT.sort=null;$('atQ').value='';
+ const tt=$('sTbl').querySelector('.shd .ttl');if(tt)tt.textContent='جدول مشخصات — '+L_.name;
+ atView();atRender();
+ if(!$('sTbl').classList.contains('show'))openSheet('sTbl','sLayers');
+ $('atW').scrollTop=0}
+function atZoom(i){
+ const f=AT.L&&AT.L.geo.features[i];
+ if(!f||!f.geometry)return toast('این عارضه هندسه ندارد');
+ let b=null;try{b=L.geoJSON(f).getBounds()}catch(e){}
+ if(!b||!b.isValid())return toast('زوم روی این عارضه ممکن نشد');
+ openSheet('sTbl');                                   /* closes the table page (it is open) */
+ if(!map.hasLayer(AT.L.lyr))AT.L.lyr.addTo(map);
+ map.invalidateSize();
+ try{map.fitBounds(b,{padding:[40,40],maxZoom:19})}catch(e){}
+ const hl=L.geoJSON(f,{style:()=>({color:'#ffeb3b',weight:7,fillOpacity:.15}),pointToLayer:(ft,ll)=>L.circleMarker(ll,{radius:16,color:'#ffeb3b',weight:5,fillOpacity:.1})}).addTo(map);
+ setTimeout(()=>{try{map.removeLayer(hl)}catch(e){}},4000)}
+$('atW').onclick=e=>{
+ const z=e.target.closest('[data-z]');if(z)return atZoom(+z.dataset.z);
+ const th=e.target.closest('th[data-c]');if(!th)return;
+ const c=+th.dataset.c;
+ AT.sort=AT.sort&&AT.sort.c===c?(AT.sort.d>0?{c,d:-1}:null):{c,d:1};
+ AT.pg=0;atView();atRender()};
+let _atT=0;
+$('atQ').oninput=()=>{clearTimeout(_atT);_atT=setTimeout(()=>{AT.q=$('atQ').value;AT.pg=0;atView();atRender()},250)};
+$('atPrev').onclick=()=>{AT.pg--;atRender();$('atW').scrollTop=0};
+$('atNext').onclick=()=>{AT.pg++;atRender();$('atW').scrollTop=0};
 
 /* ---------- PWA ---------- */
 (async()=>{
