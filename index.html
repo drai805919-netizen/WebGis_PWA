@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#087fbd">
 <script>try{var __t=JSON.parse(localStorage.getItem("webgis_settings")||"{}").theme,__h=new Date().getHours();document.documentElement.dataset.theme=(__t==="dark"||(__t==="auto"&&(__h<6||__h>=18)))?"dark":"light"}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.54">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.54">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.54">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.53">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.53">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.53">
 <link rel="stylesheet" href="lib/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'">
 <style>
 :root{--bg:#f4f6f3;--fg:#17261f;--pri:#1f6f5c;--pri2:#e8f1ee;--bd:#cfd9d3}
@@ -429,7 +429,7 @@ return new Promise(function(r){res=r})}})();
 <div id="gnGate" role="dialog" aria-modal="true" aria-label="ورود به ژئونگار"><div id="gnCard"></div></div>
 <div id="startupSplash" role="status" aria-label="در حال آماده‌سازی ژئونگار">
  <div id="startupBrand">ژئونگار</div>
- <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=1.05.54" alt="نشان ژئونگار"></div>
+ <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=1.05.53" alt="نشان ژئونگار"></div>
  <div id="startupCaption">سامانه اطلاعات مکانی</div>
 </div>
 
@@ -1188,12 +1188,10 @@ function pulse(g,o){
  o=o||{};const col=o.color||'#ff1493';
  try{
   plInit();pulseStop();if(!g)return;
-  if(Array.isArray(g)&&g.length&&typeof g[0]==='object'&&g[0]&&g[0].type)g={type:'FeatureCollection',features:g};
-  else if(Array.isArray(g))g={type:'Point',coordinates:[g[1],g[0]]};
+  if(Array.isArray(g))g={type:'Point',coordinates:[g[1],g[0]]};
   else if(g.lat!=null&&g.lng!=null&&!g.type)g={type:'Point',coordinates:[g.lng,g.lat]};
   const R=PL.rend;
   const add=(gj,isPt)=>{
-   if(gj&&gj.type==='FeatureCollection'){gj.features.forEach(x=>add(x));return}
    const g0=gj.geometry||gj,t=g0&&g0.type;if(!t)return;
    if(t==='GeometryCollection'){(g0.geometries||[]).forEach(x=>add(x));return}
    const pt=t==='Point'||t==='MultiPoint',ln=t==='LineString'||t==='MultiLineString';
@@ -1374,13 +1372,12 @@ function checkCoords(g){
 const ICONS={circle:['دایره','<circle cx="12" cy="12" r="8"/>'],pin:['سنجاق','<path d="M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5" fill="#fff" stroke="none"/>',1],
  square:['مربع','<rect x="5" y="5" width="14" height="14" rx="2"/>'],triangle:['مثلث','<path d="M12 3 22 20H2z"/>'],diamond:['لوزی','<path d="M12 2 22 12 12 22 2 12z"/>'],
  star:['ستاره','<path d="M12 2l3 7 7.5.6-5.7 4.9 1.8 7.4L12 18l-6.6 3.9 1.8-7.4L1.5 9.6 9 9z"/>'],cross:['بعلاوه','<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>'],
- valve:['شیر','<path d="M2 7H5V9H19V7H22V19H19V17H5V19H2Z M7 2H17V5.5H13.5V10H10.5V5.5H7Z M12 10.4a2.6 2.6 0 1 0 0 5.2a2.6 2.6 0 1 0 0-5.2Z"/>'],
  flag:['پرچم','<path d="M5 2h2v20H5z"/><path d="M7 3h12l-3.5 4.5L19 12H7z"/>',1]};
 const icSvg=(k,c,z)=>`<svg viewBox="0 0 24 24" width="${z}" height="${z}" fill="${c}" stroke="#fff" stroke-width="1.5" style="filter:drop-shadow(0 0 1px rgba(0,0,0,.65))">${(ICONS[k]||ICONS.circle)[1]}</svg>`;
 function mkIcon(k,c){const i=ICONS[k]||ICONS.circle;
  return L.divIcon({className:'',html:`<svg viewBox="0 0 24 24" width="26" height="26" fill="${c}" stroke="#fff" stroke-width="1.5" style="filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))">${i[1]}</svg>`,iconSize:[26,26],iconAnchor:i[2]?[13,25]:[13,13],popupAnchor:[0,-12]})}
 /* ---------- Canvas icon marker: pin / flag / square ... drawn on the map canvas (thousands of DOM markers made zoom/pan slow) ---------- */
-const ICON_PATH={valve:'M2 7H5V9H19V7H22V19H19V17H5V19H2Z M7 2H17V5.5H13.5V10H10.5V5.5H7Z M12 10.4a2.6 2.6 0 1 0 0 5.2a2.6 2.6 0 1 0 0-5.2Z',circle:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z',pin:'M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z',square:'M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z',triangle:'M12 3 22 20H2z',diamond:'M12 2 22 12 12 22 2 12z',star:'M12 2l3 7 7.5.6-5.7 4.9 1.8 7.4L12 18l-6.6 3.9 1.8-7.4L1.5 9.6 9 9z',cross:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',flag:'M5 2h2v20H5z M7 3h12l-3.5 4.5L19 12H7z'};
+const ICON_PATH={circle:'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z',pin:'M12 22s7-7.2 7-12a7 7 0 1 0-14 0c0 4.8 7 12 7 12z',square:'M7 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z',triangle:'M12 3 22 20H2z',diamond:'M12 2 22 12 12 22 2 12z',star:'M12 2l3 7 7.5.6-5.7 4.9 1.8 7.4L12 18l-6.6 3.9 1.8-7.4L1.5 9.6 9 9z',cross:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',flag:'M5 2h2v20H5z M7 3h12l-3.5 4.5L19 12H7z'};
 const ICON_DOT='M12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',ICON_P2D={};
 const icP2D=k=>ICON_P2D[k]||(ICON_P2D[k]=new Path2D(ICON_PATH[k]||ICON_PATH.circle));
 const IconMarker=L.CircleMarker.extend({
@@ -4370,8 +4367,7 @@ const FX_TYPES={
  dangle:{t:'انتهای آویزان (نزدیک خط دیگر ولی وصل نیست)',fix:true},
  cross:{t:'تقاطع خطوط بدون Node',fix:true},
  dupline:{t:'خط تکراری',fix:true},
- overlap:{t:'هم‌پوشانی چندضلعی‌ها (فقط گزارش)',fix:false},
- duppt:{t:'نقطه‌ی تکراری (دو نقطه روی هم)',fix:false}};
+ overlap:{t:'هم‌پوشانی چندضلعی‌ها (فقط گزارش)',fix:false}};
 const fxKM=111320;
 const fxK=lat=>Math.max(.05,Math.cos(lat*Math.PI/180));
 const fxD=(a,b)=>Math.hypot((b[0]-a[0])*fxK((a[1]+b[1])/2)*fxKM,(b[1]-a[1])*fxKM);
@@ -4403,11 +4399,8 @@ function fxCenter(f){let sx=0,sy=0,n=0;fxAllCoords(f.geometry,c=>{sx+=c[0];sy+=c
 function fxScan(geo,opt){
  opt=Object.assign({endTol:1,types:null,targets:[],overlap:true},opt||{});
  const want=t=>!opt.types||opt.types.includes(t),out=[],add=(type,f,ll,extra)=>out.push(Object.assign({type,f,ll:ll||fxCenter(f)},extra||{}));
- const ptSeen=new Map();
  geo.features.forEach(f=>{
   const g=f.geometry;if(!g)return;
-  /* duplicate points */
-  if(want('duppt')&&(g.type==='Point'||g.type==='MultiPoint')){(g.type==='Point'?[g.coordinates]:g.coordinates).forEach(c=>{if(!c||!isFinite(c[0])||!isFinite(c[1]))return;const k=c[0].toFixed(7)+','+c[1].toFixed(7),o=ptSeen.get(k);if(o&&o!==f)add('duppt',f,c,{other:o});else if(!o)ptSeen.set(k,f)})}
   /* range / swapped */
   if(want('range')){let bad=null;fxAllCoords(g,c=>{if(!bad&&(!isFinite(c[0])||!isFinite(c[1])||Math.abs(c[0])>180||Math.abs(c[1])>90))bad=c});if(bad)add('range',f,[0,0],{c:bad})}
   /* duplicate vertices */
@@ -4701,7 +4694,7 @@ const FX_COL={feat:'#d500f9',spot:'#ff1744',before:'#ff6d00',after:'#00c853'};
 const fxStyle=c=>({color:c,weight:6,opacity:.8,fillColor:c,fillOpacity:.18}),fxPt=c=>(f,ll)=>L.circleMarker(ll,{radius:9,color:c,weight:4,fillColor:'#fff',fillOpacity:.6});
 const fxPad=()=>({paddingTopLeft:[40,70],paddingBottomRight:[40,Math.round(innerHeight*.5)],maxZoom:19});
 /* draw the erroneous features (purple) and the exact error spots (red ring, tooltip = error type) BEFORE any correction */
-function fxDrawIssues(list,peek){
+function fxDrawIssues(list){
  fxHL.clearLayers();fxCmp.clearLayers();fxBefore.clearLayers();fxAfter.clearLayers();
  const MAX=600,use=list.filter(i=>i.type!=='range').slice(0,MAX),fs=new Set();
  use.forEach(i=>{fs.add(i.f);if(i.other)fs.add(i.other)});
@@ -4715,21 +4708,7 @@ function fxDrawIssues(list,peek){
   if(i.type==='dangle'&&i.to&&i.ll)L.polyline([[i.ll[1],i.ll[0]],[i.to[1],i.to[0]]],{color:FX_COL.spot,weight:3,dashArray:'4 5',interactive:false}).addTo(fxHL);
   if(i.type==='overlap'&&i.shape)L.geoJSON(i.shape,{style:{color:FX_COL.spot,weight:2,fillColor:FX_COL.spot,fillOpacity:.45},interactive:false}).addTo(fxHL)});
  if(list.length>MAX)toast(`فقط ${MAX} مورد اول روی نقشه نشان داده شد`,4000);
- if(peek){map.invalidateSize();try{if(b.isValid())map.fitBounds(b,{paddingTopLeft:[40,70],paddingBottomRight:[40,110],maxZoom:19})}catch(e){}}
- else try{if(b.isValid())map.fitBounds(b,fxPad())}catch(e){}}
-/* «نمایش»: کادر پایین می‌رود، نقشه روی محل خطاها زوم می‌شود و محل خطا نبض می‌زند */
-function fxFocus(list){
- const use=list.filter(i=>i.type!=='range');
- if(!use.length)return toast('این نوع خطا مختصات قابل نمایش روی نقشه ندارد (مختصات خارج از بازه است)',4500);
- sheetPeek('sFix',true);
- toast('برای برگشت به فهرست، نوار پایین صفحه را لمس کنید یا بالا بکشید',4000);
- fxDrawIssues(list,true);
- const fs=[];
- use.slice(0,200).forEach(i=>{
-  (i.pts&&i.pts.length?i.pts:[i.ll]).slice(0,20).forEach(p=>{if(p&&isFinite(p[0])&&isFinite(p[1])&&Math.abs(p[0])<=180&&Math.abs(p[1])<=90)fs.push({type:'Feature',properties:{},geometry:{type:'Point',coordinates:[p[0],p[1]]}})});
-  if(i.type==='overlap'&&i.shape)fs.push({type:'Feature',properties:{},geometry:i.shape.geometry||i.shape});
-  else if(use.length<=40&&i.f&&i.f.geometry&&i.f.geometry.type!=='Point')fs.push({type:'Feature',properties:{},geometry:i.f.geometry})});
- setTimeout(()=>pulse(fs,{color:'#ff1744',ms:9000}),450)}
+ try{if(b.isValid())map.fitBounds(b,fxPad())}catch(e){}}
 /* after the fix: original geometry (orange dashed) vs corrected geometry (green), toggle each */
 function fxShowCompare(beforeG,geo,preSet,spots){
  fxHL.clearLayers();fxCmp.clearLayers();fxBefore.clearLayers();fxAfter.clearLayers();
@@ -4762,29 +4741,17 @@ function fxRender(){
  const R=fxS,el=$('fxRes');fxHL.clearLayers();fxCmp.clearLayers();el.innerHTML='';
  const by={};R.issues.forEach(i=>(by[i.type]=by[i.type]||[]).push(i));
  const keys=Object.keys(by);
- /* انواع هندسه‌ی موجود در لایه */
- const kd={pt:0,ln:0,pg:0};
- R.L_.geo.features.forEach(f=>{const t=f.geometry&&f.geometry.type;if(!t)return;if(/Point/.test(t))kd.pt++;else if(/Line/.test(t))kd.ln++;else kd.pg++});
- const sec=[['عمومی (همه‌ی انواع)',['range'],true],['نقطه‌ای',['duppt'],kd.pt>0],['خطی و چندضلعی',['dupv','short'],kd.ln+kd.pg>0],['خطی',['dangle','cross','dupline'],kd.ln>0],['چندضلعی',['open','orient','kink','overlap'],kd.pg>0]].filter(x=>x[2]);
- const checked=sec.reduce((n,x)=>n+x[1].length,0),bad=sec.reduce((n,x)=>n+x[1].filter(k=>by[k]).length,0);
- $('fxInfo').innerHTML=`لایه‌ی «${esc(R.L_.name)}» — نقطه: <b>${kd.pt}</b> | خط: <b>${kd.ln}</b> | چندضلعی: <b>${kd.pg}</b><br><b>${checked}</b> نوع بررسی انجام شد: `+
-  (R.issues.length?`<b style="color:#c0392b">${bad} نوع دارای خطا (${R.issues.length} مورد)</b> و ${checked-bad} نوع سالم`:'<b style="color:#27ae60">✔ هیچ خطایی پیدا نشد</b>');
+ $('fxInfo').innerHTML=keys.length?`<b>${R.issues.length}</b> مورد در <b>${keys.length}</b> نوع خطا — لایه‌ی «${esc(R.L_.name)}»`:'<span style="color:#27ae60"><b>✔ خطایی پیدا نشد.</b></span>';
  $('fxDo').style.display=keys.some(k=>FX_TYPES[k].fix)?'':'none';
- if(keys.length){const r=document.createElement('div');r.className='row';r.innerHTML='<button class="btn g" style="font-size:12px">نمایش همه‌ی خطاها روی نقشه</button>';r.firstChild.onclick=()=>fxFocus(R.issues);el.appendChild(r)}
- sec.forEach(([title,ks])=>{
-  const h=document.createElement('div');h.style.cssText='font-weight:700;font-size:13px;margin:10px 0 4px;color:#1f3a4d';h.textContent='بررسی خطاهای '+title;el.appendChild(h);
-  ks.forEach(k=>{
-   const list=by[k]||[],row=document.createElement('div');row.className='lay';row.style.cssText='display:flex;gap:8px;align-items:center';
-   if(!list.length){
-    row.style.opacity='.8';
-    row.innerHTML=`<span style="width:20px;flex:none;color:#27ae60;font-weight:700;text-align:center">✔</span><span style="flex:1;font-size:13px">${esc(FX_TYPES[k].t)}</span><span style="background:#27ae60;color:#fff;border-radius:12px;padding:1px 10px">0</span>`;
-    el.appendChild(row);return}
-   const can=FX_TYPES[k].fix,def=can&&k!=='dupline'&&k!=='kink';
-   row.innerHTML=`<input type="checkbox" data-t="${k}" ${can?'':'disabled'} ${def?'checked':''} style="width:20px;height:20px;flex:none"><span style="flex:1;font-size:13px"><b>${esc(FX_TYPES[k].t)}</b><br><span style="font-size:11px;color:#666">${can?(k==='dupline'?'رفع = حذف خط تکراری (با تأیید)':k==='kink'?'رفع = شکستن به چندضلعی‌های معتبر':'قابل رفع خودکار'):'فقط گزارش'}</span></span><span style="background:#c0392b;color:#fff;border-radius:12px;padding:1px 10px">${list.length}</span><button class="btn g" style="padding:4px 10px;font-size:12px">نمایش</button>`;
-   row.querySelector('button').onclick=()=>fxFocus(list);
-   el.appendChild(row)})});
+ keys.forEach(k=>{
+  const row=document.createElement('div');row.className='lay';row.style.cssText='display:flex;gap:8px;align-items:center';
+  const can=FX_TYPES[k].fix,def=can&&k!=='dupline'&&k!=='kink';
+  row.innerHTML=`<input type="checkbox" data-t="${k}" ${can?'':'disabled'} ${def?'checked':''} style="width:20px;height:20px;flex:none"><span style="flex:1;font-size:13px"><b>${esc(FX_TYPES[k].t)}</b><br><span style="font-size:11px;color:#666">${can?(k==='dupline'?'رفع = حذف خط تکراری (با تأیید)':k==='kink'?'رفع = شکستن به چندضلعی‌های معتبر':'قابل رفع خودکار'):'فقط گزارش'}</span></span><span style="background:#c0392b;color:#fff;border-radius:12px;padding:1px 10px">${by[k].length}</span><button class="btn g" style="padding:4px 10px;font-size:12px">نمایش</button>`;
+  row.querySelector('button').onclick=()=>fxDrawIssues(by[k]);
+  el.appendChild(row)});
  if(keys.length){fxDrawIssues(R.issues);
-  const n=document.createElement('div');n.style.cssText='font-size:12px;margin-top:6px';n.innerHTML='<span style="color:'+FX_COL.feat+'">■ عارضه‌ی دارای خطا</span> &nbsp; <span style="color:'+FX_COL.spot+'">◯ محل دقیق خطا</span> — با «نمایش» کادر پایین می‌رود و محل خطا روی نقشه چشمک می‌زند';el.appendChild(n)}}
+  $('fxInfo').innerHTML+='<div style="font-size:12px;margin-top:4px"><span style="color:'+FX_COL.feat+'">■ عارضه‌ی دارای خطا</span> &nbsp; <span style="color:'+FX_COL.spot+'">◯ محل دقیق خطا</span> — با «نمایش» هر نوع را جدا ببینید</div>';
+  const r=document.createElement('div');r.className='row';r.innerHTML='<button class="btn g" style="font-size:12px">نمایش همه‌ی خطاها روی نقشه</button>';r.firstChild.onclick=()=>fxDrawIssues(R.issues);el.insertBefore(r,el.firstChild)}}
 $('fxDo').onclick=async()=>{
  const R=fxS;if(!R)return;
  const types=[...$('fxRes').querySelectorAll('input[data-t]:checked')].map(i=>i.dataset.t);
@@ -4839,7 +4806,7 @@ function uiBuild(){
  ['bR','bE','bFx','bS','bB','bPx','bSet','bGd'].forEach(id=>{const b=$(id);if(b){b.classList.add('tile');grid.appendChild(b)}});
  ['bL','bMk','bI','bT'].forEach(id=>bar.appendChild($(id)));
  bar.appendChild($('bMore'))}
-const APP_VER='1.05.54'; /* major.minor.counter — the last number grows by 1 with every change */
+const APP_VER='1.05.53'; /* major.minor.counter — the last number grows by 1 with every change */
 $('verLbl').textContent='ژئونگار — نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 $('bMore').onclick=()=>openSheet('sMore');
 $('bFx').onclick=()=>openSheet('sFix');$('bPx').onclick=()=>openSheet('sPrx');$('bSet').onclick=()=>openSheet('sSet');$('bGd').onclick=()=>openSheet('sGuide');
