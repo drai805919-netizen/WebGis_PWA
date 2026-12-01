@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#087fbd">
 <script>try{var __t=JSON.parse(localStorage.getItem("webgis_settings")||"{}").theme,__h=new Date().getHours();document.documentElement.dataset.theme=(__t==="dark"||(__t==="auto"&&(__h<6||__h>=18)))?"dark":"light"}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.52">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.52">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.52">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.53">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.53">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.53">
 <link rel="stylesheet" href="lib/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'">
 <style>
 :root{--bg:#f4f6f3;--fg:#17261f;--pri:#1f6f5c;--pri2:#e8f1ee;--bd:#cfd9d3}
@@ -131,6 +131,12 @@ button.pill{border:0;font:inherit;font-size:12px;color:var(--pri);font-weight:70
 .shd .back:active{background:#eceff1}
 .shd .ttl{font-size:18px;font-weight:700;color:#202124}
 .sheet.panel .shd .ttl{font-size:16px}
+/* blinking beacon (go-to coordinates / my coordinates) */
+.bcn{position:relative;width:44px;height:44px;--c:#ff5722}
+.bcn b{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--c);opacity:0;animation:bcnP 1.2s ease-out infinite}
+.bcn i{position:absolute;left:13px;top:13px;width:18px;height:18px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 2px var(--c),0 0 14px 4px var(--c);animation:bcnB .9s steps(1,end) infinite}
+@keyframes bcnP{0%{transform:scale(.25);opacity:.75}100%{transform:scale(1.15);opacity:0}}
+@keyframes bcnB{0%,50%{opacity:1}51%,100%{opacity:.12}}
 /* attribute table page */
 #sTbl .shd .ttl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
 #sTbl .atw{overflow:auto;max-height:calc(100vh - 215px);max-height:calc(100dvh - 215px);border:1px solid var(--bd,#dfe3e6);border-radius:10px;margin-top:8px;-webkit-overflow-scrolling:touch}
@@ -423,7 +429,7 @@ return new Promise(function(r){res=r})}})();
 <div id="gnGate" role="dialog" aria-modal="true" aria-label="ورود به ژئونگار"><div id="gnCard"></div></div>
 <div id="startupSplash" role="status" aria-label="در حال آماده‌سازی ژئونگار">
  <div id="startupBrand">ژئونگار</div>
- <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=1.05.52" alt="نشان ژئونگار"></div>
+ <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=1.05.53" alt="نشان ژئونگار"></div>
  <div id="startupCaption">سامانه اطلاعات مکانی</div>
 </div>
 
@@ -575,6 +581,7 @@ return new Promise(function(r){res=r})}})();
 <div class="row" id="inLL"><input type="number" id="iLat" step="any" placeholder="عرض مثلاً 37.28"><input type="number" id="iLon" step="any" placeholder="طول مثلاً 49.58"></div>
 <div class="row" id="inUTM" style="display:none"><input type="number" id="iE" placeholder="Easting"><input type="number" id="iN" placeholder="Northing"></div>
 <div class="row"><button class="btn" id="goBtn">رفتن به نقطه</button><button class="btn g" id="clrBtn">حذف نشانگر</button></div>
+<div class="row"><button class="btn g" id="goMe">📍 مختصات من (محل فعلی)</button></div>
 <div id="goAddr" style="font-size:13px;margin:6px 0"></div><div id="navInfo" style="font-size:13px"></div>
 <select id="cpFmt" style="display:none"><option value="ll">ll</option><option value="xy">xy</option><option value="url">url</option><option value="none">none</option></select>
 </div></div>
@@ -674,7 +681,7 @@ return new Promise(function(r){res=r})}})();
 <div style="font-size:11px;color:#666">کلید فقط روی همین دستگاه ذخیره می‌شود و در فایل پشتیبان نمی‌آید. ترافیک فقط برای حالت خودرو و موتورسیکلت لحاظ می‌شود و در شهرهایی که نشان پوشش می‌دهد دقیق است؛ دوچرخه و پیاده با OSRM محاسبه می‌شوند. اگر نشان پاسخ ندهد، مسیر با OSRM (بدون ترافیک) محاسبه و هشدار نمایش داده می‌شود.</div>
 <div class="setsec">برداشت مسیر</div>
 <label>حداکثر خطای GPS برای ثبت نقطه (متر)<input type="number" data-k="tkAcc" min="5" max="200" step="1"></label>
-<label>حداقل فاصله بین نقاط ثبت‌شده (متر)<input type="number" data-k="tkStep" min="1" max="50" step="1"></label>
+<label>فاصله‌ی نقاط خودکار روی خط مسیر (متر) — جدا از توقف و ثبت مانع<input type="number" data-k="tkStep" min="1" max="500" step="1"></label>
 <label><input type="checkbox" data-k="tkWake"> قفل بیداری صفحه هنگام برداشت</label>
 <label>انواع مانع (هر خط یک مورد)<textarea data-k="obs" data-t="lines" rows="5"></textarea></label>
 <div class="setsec">اصلاح عوارض</div>
@@ -1259,6 +1266,15 @@ async function adGo(){
 $('adGo').onclick=adGo;$('adQ').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();adGo()}};
 $('adClr').onclick=()=>{geoClear();$('adRes').innerHTML='';$('adSt').textContent=''};
 
+/* ---------- blinking beacon: stays until «حذف نشانگر» / a new position / 3 minutes ---------- */
+const BC={g:L.layerGroup().addTo(map),t:0};
+function bcnClear(){clearTimeout(BC.t);BC.g.clearLayers()}
+function bcnShow(ll,o){
+ o=o||{};bcnClear();const c=o.color||'#ff5722';
+ const ic=L.divIcon({className:'',html:'<div class="bcn" style="--c:'+c+'"><b></b><i></i></div>',iconSize:[44,44],iconAnchor:[22,22]});
+ L.marker(ll,{icon:ic,interactive:false,keyboard:false,zIndexOffset:2000}).addTo(BC.g);
+ if(o.acc>0&&o.acc<2000)L.circle(ll,{radius:o.acc,color:c,weight:1,fillColor:c,fillOpacity:.08,interactive:false}).addTo(BC.g);
+ BC.t=setTimeout(bcnClear,180000)}
 $('fmt').onchange=()=>{const u=$('fmt').value==='utm';$('inLL').style.display=u?'none':'flex';$('inUTM').style.display=u?'flex':'none';updCoord()};
 $('goBtn').onclick=()=>{
  let lat,lon;
@@ -1271,8 +1287,21 @@ $('goBtn').onclick=()=>{
  const pe=geoPopEl(lat,lon,'نقطه‌ی هدف','');pe.querySelector('.gp-t').dataset.def='1';$('goAddr').textContent='';
   tgtM=L.marker(tgt).addTo(map).bindPopup(pe,{maxWidth:300}).openPopup();
   geoAddrInto(pe,lat,lon,r=>{$('goAddr').textContent=r?'نشانی: '+[r.title,r.addr].filter((x,i,l)=>x&&l.indexOf(x)===i).join(' — '):''});
- map.setView(tgt,15);updNav();pulse(tgt,{color:'#ff5722'})};
-$('clrBtn').onclick=()=>{[tgtM,tgtL].forEach(l=>l&&map.removeLayer(l));tgt=tgtM=tgtL=null;$('navInfo').textContent='';$('goAddr').textContent=''};
+ map.setView(tgt,Math.max(map.getZoom(),17));updNav();pulse(tgt,{color:'#ff5722'});
+ bcnShow(tgt,{color:'#ff5722'});sheetPeek('sSearch',true);toast('نقطه با چراغ چشمک‌زن نمایش داده شد؛ برای بازگشت به فرم، نوار پایین را لمس کنید یا بالا بکشید',4500)};
+$('clrBtn').onclick=()=>{bcnClear();[tgtM,tgtL].forEach(l=>l&&map.removeLayer(l));tgt=tgtM=tgtL=null;$('navInfo').textContent='';$('goAddr').textContent=''};
+$('goMe').onclick=async()=>{
+ toast('در حال دریافت موقعیت GPS ...',8000);
+ const fx=await getFixNow();
+ if(!fx)return toast('موقعیت GPS در دسترس نیست؛ GPS را روشن کنید و دوباره امتحان کنید',5000);
+ const ll=[fx.lat,fx.lon];
+ $('iLat').value=fx.lat.toFixed(6);$('iLon').value=fx.lon.toFixed(6);
+ try{const u=UTM.fwd(fx.lat,fx.lon);$('iE').value=Math.round(u.E);$('iN').value=Math.round(u.N)}catch(e){}
+ $('goAddr').textContent='محل فعلی شما'+(fx.acc?' (دقت GPS ±'+Math.round(fx.acc)+' متر)':'');
+ map.setView(ll,Math.max(map.getZoom(),17));
+ bcnShow(ll,{color:'#1a73e8',acc:fx.acc});
+ sheetPeek('sSearch',true);
+ toast('محل فعلی شما با چراغ چشمک‌زن نمایش داده شد؛ برای بازگشت به فرم، نوار پایین را لمس کنید یا بالا بکشید',4500)};
 function updNav(){
  if(!tgt||!myPos)return;
  const a=turf.point([myPos[1],myPos[0]]),b=turf.point([tgt[1],tgt[0]]);
@@ -3211,13 +3240,13 @@ $('mkPickCancel').onclick=()=>{
 };
 function setMk(on){
  mkMode=on;$('bMk').classList.toggle('on',on);
- if(!on){if(mkPicking)mkPickStop();rmPend();pgReset();lnReset();$('sMark').classList.remove('mini')}
+ if(!on){if(mkPicking)mkPickStop();rmPend();pgReset();lnReset();$('sMark').classList.remove('mini');try{if(!(idm.active&&idm.phase==='draw'))map.getContainer().style.cursor=''}catch(e){}}
 }
 function updPend(){if(!pend)return;const p=pend.getLatLng(),u=UTM.fwd(p.lat,p.lng);
  $('mInfo').innerHTML=`طول: <b dir="ltr">${p.lng.toFixed(6)}</b> | عرض: <b dir="ltr">${p.lat.toFixed(6)}</b><br>UTM (زون 39N): <b dir="ltr">${u.E.toFixed(0)} / ${u.N.toFixed(0)}</b>`}
 map.on('click',e=>{
  if(idm.active&&idm.phase==='draw'&&idm.tab!=='sel'){idClick(e.latlng);return}
- if(mkMode){if(mkPicking)return;}
+ if(mkMode){if(mkPicking)return;if(pg.phase==='draw'){if(mkType==='ln')lnAdd(e.latlng);else if(mkType==='pg')pgClick(e.latlng)}}
  else if(ruler){rp.push(e.latlng);rDraw()}
  else if(ed.active&&ed.mode==='line')addVertex(e.latlng);
  else if(ed.active&&ed.mode==='point')putPP(e.latlng)
@@ -3296,9 +3325,11 @@ function mkUI(){
  $('mkHint').textContent=form?
   (type==='pt'?'مکان انتخاب شد؛ مشخصات نقطه را وارد کنید.':type==='ln'?'خط کامل شد؛ نام و مشخصات آن را وارد کنید.':'چندضلعی کامل شد؛ نام و مشخصات آن را وارد کنید.'):
   (type==='pt'?'برای انتخاب مکان، دکمه «انتخاب روی نقشه» را بزنید؛ سپس نقشه را حرکت دهید و مکان را تأیید کنید.':
-   type==='ln'?'با «انتخاب روی نقشه» وارد حالت ترسیم شوید؛ سپس با انگشت روی نقشه بکشید تا خط رسم شود. رأس‌ها با کشیدن قابل جابه‌جایی‌اند.':
-   'با «انتخاب روی نقشه» وارد حالت ترسیم شوید؛ سپس با انگشت روی نقشه بکشید تا چندضلعی رسم شود (حداقل سه رأس). رأس‌ها با کشیدن قابل جابه‌جایی‌اند.');
+   type==='ln'?'رأس‌های خط را روی نقشه ضربه بزنید (حداقل ۲ رأس)؛ هر ضربه یک رأس اضافه می‌کند و رأس‌ها با کشیدن جابه‌جا می‌شوند. در پایان «پایان ترسیم» را بزنید.':
+   'رأس‌های چندضلعی را روی نقشه ضربه بزنید (حداقل ۳ رأس)؛ هر ضربه یک رأس اضافه می‌کند و رأس‌ها با کشیدن جابه‌جا می‌شوند. در پایان «پایان ترسیم» را بزنید.');
  $('mkForm').hidden=!form;$('mkPickBar').hidden=form;
+ $('mkPick').style.display=type==='pt'?'':'none';
+  try{map.getContainer().style.cursor=(mkMode&&type!=='pt'&&!form&&!(idm.active&&idm.phase==='draw'))?'crosshair':(idm.active&&idm.phase==='draw'?'crosshair':'')}catch(e){}
  $('mCenter').textContent=type==='pt'?'ثبت نقطه':type==='ln'?'ثبت خط':'ثبت چندضلعی';
  $('mMe').style.display=type==='pt'?'':'none';
  $('mInfo').style.display=type==='pt'?'':'none';
@@ -3332,7 +3363,8 @@ function lnDraw(){
   m.on('dragend',()=>{mkUI();if(mkPicking)mkPickDockUI()});
   ln.mks.push(m)});
 }
-function lnAdd(ll){ln.pts.push(ll);lnDraw();mkUI()}
+function mkKeepVisible(P){setTimeout(()=>{if(!P.length||!$('sMark').classList.contains('show'))return;const top=$('sMark').getBoundingClientRect().top,pt=map.latLngToContainerPoint(P[P.length-1]);if(pt.y>top-40)map.panBy([0,pt.y-top+60])},60)}
+function lnAdd(ll){ln.pts.push(ll);lnDraw();mkUI();mkKeepVisible(ln.pts)}
 function mkUndo(){
  if(mkType==='pt')return;
  const P=mkType==='ln'?ln.pts:pg.pts,n=Math.min(FH.stack[mkType].pop()||1,P.length);
@@ -3345,7 +3377,7 @@ async function mkFinish(){
   if(ln.pts.length<2)return toast('برای ثبت خط حداقل دو رأس لازم است');
  }else if(mkType==='pg'){
   if(pg.pts.length<3)return toast('برای ثبت چندضلعی حداقل سه رأس لازم است');
-  const st=pgStats();try{const k=turf.kinks(st.f);if(k&&k.features&&k.features.length&&!await dlg('اضلاع چندضلعی همدیگر را قطع می‌کنند (خودبرخورد). با همین شکل ادامه می‌دهید؟')){mkPickStart();return}}catch(e){}
+  const st=pgStats();try{const k=turf.kinks(st.f);if(k&&k.features&&k.features.length&&!await dlg('اضلاع چندضلعی همدیگر را قطع می‌کنند (خودبرخورد). با همین شکل ادامه می‌دهید؟')){pg.phase='draw';mkUI();return}}catch(e){}
  }
  pg.phase='form';if(mkType==='pg')pgMarkers();mkUI();$('sMark').classList.add('show');
 }
@@ -4476,7 +4508,7 @@ function fxNode(c,p){
 
 /* ---------- Settings (user-defined options; other menus only operate) ---------- */
 const SET_DEF={theme:'light',user:'',cp:'ll',geoBias:'gilan',geoTap:true,geoUrl:'',rtProv:'osrm',obs:['درخت','ساختمان / دیوار','جاده / معبر','رودخانه / کانال','تأسیسات موجود','حصار / گیت','شیب / ناهمواری','سایر'],
- tkAcc:30,tkStep:4,tkWake:true,fxEnd:1,fxPt:2,
+ tkAcc:30,tkStep:10,tkWake:true,fxEnd:1,fxPt:2,
  prxDist:30,prxMode:'enter',prxSound:'two',prxVol:.8,prxVib:true,prxHold:60,prxWake:true};
 const S=(()=>{let o={};try{o=JSON.parse(localStorage.getItem('webgis_settings'))||{}}catch(e){}return Object.assign({},SET_DEF,o,{obs:Array.isArray(o.obs)&&o.obs.length?o.obs:SET_DEF.obs})})();
 const setSave=()=>{try{localStorage.setItem('webgis_settings',JSON.stringify(S))}catch(e){}};
@@ -4774,7 +4806,7 @@ function uiBuild(){
  ['bR','bE','bFx','bS','bB','bPx','bSet','bGd'].forEach(id=>{const b=$(id);if(b){b.classList.add('tile');grid.appendChild(b)}});
  ['bL','bMk','bI','bT'].forEach(id=>bar.appendChild($(id)));
  bar.appendChild($('bMore'))}
-const APP_VER='1.05.52'; /* major.minor.counter — the last number grows by 1 with every change */
+const APP_VER='1.05.53'; /* major.minor.counter — the last number grows by 1 with every change */
 $('verLbl').textContent='ژئونگار — نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 $('bMore').onclick=()=>openSheet('sMore');
 $('bFx').onclick=()=>openSheet('sFix');$('bPx').onclick=()=>openSheet('sPrx');$('bSet').onclick=()=>openSheet('sSet');$('bGd').onclick=()=>openSheet('sGuide');
@@ -4892,7 +4924,7 @@ function tkFix(p){
  TK.weak=c.accuracy>S.tkAcc;
  if(TK.weak){tkUI();return}
  const q=[c.longitude,c.latitude],l0=TK.pts[TK.pts.length-1];
- if(l0){const d=hav(l0[0],l0[1],q[0],q[1]);if(d<Math.max(S.tkStep,Math.min(c.accuracy/2,10))){tkUI();return}TK.len+=d}
+ if(l0){const d=hav(l0[0],l0[1],q[0],q[1]);if(d<Math.max(S.tkStep,Math.min(c.accuracy/2,10))){tkUI();return}TK.len+=d}      /* a new line point is created only after moving at least «tkStep» meters */
  TK.pts.push(q);tkLine.addLatLng([q[1],q[0]]);
  DB.st('trkpts','readwrite',s=>s.put({tid:TK.id,i:TK.seq++,x:q[0],y:q[1],t:Date.now(),a:Math.round(c.accuracy)}));
  if(TK.pts.length%10===0)tkMetaPut();
@@ -4904,7 +4936,7 @@ function tkUI(){
  $('tkResume').style.display=s==='pause'?'':'none';$('tkFinish').style.display=s==='pause'?'':'none';
  $('tkSug').style.display=s==='pause'?'':'none';
  if(s!=='pause')$('tkObsForm').style.display='none';
- let h=s==='idle'?'آماده — «شروع» را بزنید.':`<b>${s==='rec'?'● در حال ثبت':'⏸ متوقف'}</b> | طول: <b>${fmtD(TK.len)}</b> | نقطه: <b>${TK.pts.length}</b> | مانع: <b>${TK.obs.length}</b>`;
+ let h=s==='idle'?'آماده — «شروع» را بزنید.':`<b>${s==='rec'?'● در حال ثبت':'⏸ متوقف'}</b> | طول: <b>${fmtD(TK.len)}</b> | نقطه: <b>${TK.pts.length}</b> | مانع: <b>${TK.obs.length}</b> | فاصله‌ی نقاط: <b>${fmtD(S.tkStep)}</b>`;
  if(s==='rec'){h+=`<br><span style="font-size:12px;color:#555">${TK.raw?'دقت GPS ±'+Math.round(TK.raw.acc)+' متر':'در انتظار GPS ...'}${TK.weak?' — <b style="color:#c0392b">سیگنال ضعیف (نقطه ثبت نمی‌شود)</b>':''} | قفل بیداری صفحه: ${TK.wl?'فعال':'غیرفعال'}</span>`}
  $('tkInfo').innerHTML=h;
  const lt=wkTracks()[0],le=$('tkLast');if(s==='idle'&&lt){le.style.display='';$('tkLastTxt').textContent='آخرین برداشت: '+lt.name+' — '+fmtD(lt.len)}else le.style.display='none'}
@@ -4946,12 +4978,21 @@ $('tkObsSave').onclick=async()=>{
   TK.obs.push(ob);tkObsMarker(ob);await tkMetaPut();tkObsReset();tkUI();toast('مانع «'+ob.type+'» ثبت شد',3000)
  }catch(e){toast(e.message,5000)}};
 /* --- finish: result = line layer (length) + obstacle markers; stays on the map --- */
+/* keeps the first/last point and every point at least «step» meters after the previously kept one */
+function tkThin(P,step){
+ if(P.length<3||!(step>0))return P;
+ const o=[P[0]];let l=P[0];
+ for(let i=1;i<P.length-1;i++){if(hav(l[0],l[1],P[i][0],P[i][1])>=step){o.push(P[i]);l=P[i]}}
+ const e=P[P.length-1];
+ if(o.length>1&&hav(l[0],l[1],e[0],e[1])<step*.5)o[o.length-1]=e;else o.push(e);
+ return o}
 async function tkFinish(){
  if(TK.st==='idle')return;
  tkUnwatch();tkUnlock();
  if(TK.pts.length<2&&!TK.obs.length){
   if(!await dlg('نقطه‌ی کافی ثبت نشده است؛ برداشت مسیر لغو شود؟'))return;
   await tkPtDel(TK.id);await tkMetaDel(TK.id);tkReset();toast('برداشت مسیر لغو شد');return}
+ if(TK.pts.length>2)TK.pts=tkThin(TK.pts,S.tkStep);        /* final line follows the spacing chosen in settings */
  const fx=(TK.raw&&Date.now()-TK.raw.t<90000)?{lat:TK.raw.lat,lon:TK.raw.lng,acc:TK.raw.acc,t:TK.raw.t}:await userFix(false);
  const now=Date.now(),cum=[0];for(let i=1;i<TK.pts.length;i++)cum.push(cum[i-1]+hav(TK.pts[i-1][0],TK.pts[i-1][1],TK.pts[i][0],TK.pts[i][1]));
  const len=cum.length?cum[cum.length-1]:0,feats=[],stamp=pr=>{pr['تاریخ شمسی']=jalali();pr['زمان']=greg();return pr};
