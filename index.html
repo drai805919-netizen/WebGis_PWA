@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#087fbd">
 <script>try{var __t=JSON.parse(localStorage.getItem("webgis_settings")||"{}").theme,__h=new Date().getHours();document.documentElement.dataset.theme=(__t==="dark"||(__t==="auto"&&(__h<6||__h>=18)))?"dark":"light"}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.63">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.63">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.63">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.66">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.66">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.66">
 <link rel="stylesheet" href="lib/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'">
 <style>
 :root{--bg:#f4f6f3;--fg:#17261f;--pri:#1f6f5c;--pri2:#e8f1ee;--bd:#cfd9d3}
@@ -311,6 +311,15 @@ details.opd{margin:6px 0;font-size:12px;color:var(--mt,#555);line-height:1.9}
 .sjg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.sjg .chp{border-radius:10px;justify-content:flex-start}
 #sjPv{font-size:12px;color:var(--mt,#555);margin:6px 0 2px;line-height:1.8}
 
+
+/* ===== v1.05.64: چشمک‌زن روی نقشه + جلوگیری از رفرش با کشیدن به پایین ===== */
+@keyframes gnBlink{0%,100%{opacity:1}50%{opacity:.08}}
+.gn-blink{animation:gnBlink .9s ease-in-out infinite}
+.gn-blink2{animation-delay:.45s}
+html,body{overscroll-behavior-y:contain}
+.sheet{overscroll-behavior:contain}
+
+
 /* ---------- Animated startup screen ---------- */
 #startupSplash{position:fixed;inset:0;z-index:20000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:radial-gradient(circle at 50% 42%,#f8fffd 0,#eaf5f2 48%,#dcebe7 100%);opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
 #startupSplash.done{opacity:0;visibility:hidden;pointer-events:none}
@@ -320,11 +329,12 @@ details.opd{margin:6px 0;font-size:12px;color:var(--mt,#555);line-height:1.9}
 #startupLogoWrap:after{inset:-3%;border-width:2px;animation-delay:.35s}
 #startupLogo{width:84%;height:84%;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 5px 8px #17594a22);animation:logoTurn 2.4s cubic-bezier(.45,.05,.55,.95) infinite}
 #startupCaption{font-size:12px;color:#52756b;letter-spacing:.2px;opacity:0;animation:captionIn .7s ease .75s forwards}
+#startupVer{font-size:12px;font-weight:700;color:#52756b;letter-spacing:.2px;opacity:0;animation:captionIn .7s ease 1s forwards;margin-top:-4px}
 @keyframes brandReveal{to{opacity:1;transform:translateY(0)}}
 @keyframes logoTurn{0%{transform:rotate(0) scale(.94);filter:drop-shadow(0 2px 3px #17594a22)}50%{transform:rotate(180deg) scale(1);filter:drop-shadow(0 5px 12px #087fbd55)}100%{transform:rotate(360deg) scale(.94);filter:drop-shadow(0 2px 3px #17594a22)}}
 @keyframes ringBuild{0%{transform:scale(.72);opacity:.18;border-color:rgba(31,111,92,.18);box-shadow:0 0 0 0 rgba(31,111,92,0)}100%{transform:scale(1);opacity:.9;border-color:rgba(8,127,189,.72);box-shadow:0 0 18px rgba(8,127,189,.2)}}
 @keyframes captionIn{to{opacity:.85}}
-@media(prefers-reduced-motion:reduce){#startupBrand,#startupCaption{animation:none;opacity:1;transform:none}#startupLogo{animation:none}#startupLogoWrap:before,#startupLogoWrap:after{animation:none;opacity:.65;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#startupBrand,#startupCaption,#startupVer{animation:none;opacity:1;transform:none}#startupLogo{animation:none}#startupLogoWrap:before,#startupLogoWrap:after{animation:none;opacity:.65;transform:scale(1)}}
 
 
 /* ===== login gate / session / security page (v1.05.49) ===== */
@@ -503,6 +513,59 @@ html[data-theme=dark] #gnGate input[type=text],html[data-theme=dark] #gnGate inp
  .sheet.panel:not(.peek){max-height:calc(100% - 110px)}
 }
 
+/* ===== v1.05.65: آیکون زبانه‌ها + چیدمان واکنش‌گرای ویندوز (گزارش دو ستونه، اندازه متناسب با رزولوشن) ===== */
+.seg button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0}
+.seg button .ic{width:18px;height:18px;flex:none}
+.seg button span{min-width:0;overflow-wrap:anywhere;line-height:1.35}
+.shd .ttl{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.shd .ttl .ic{width:22px;height:22px;color:var(--pri);flex:none}
+.setsec{display:flex;align-items:center;gap:7px}.setsec .ic{width:18px;height:18px;flex:none}
+.rp-side,.rp-main{min-width:0}
+@media(min-width:1000px){
+ .sheet.panel.report-sheet:not(.peek){width:min(1280px,calc(100% - 48px))}
+ /* گزارش: ستون راست = تنظیمات، ستون چپ = نمودار / جدول */
+ #rpPaneChart:not([hidden]),#rpPaneTable:not([hidden]){display:grid;grid-template-columns:minmax(300px,390px) minmax(0,1fr);gap:0 24px;align-items:start}
+ .report-sheet .rp-side>.rp-lbl:first-child{margin-top:8px}
+ .report-sheet .rp-side .rp-checks{grid-template-columns:repeat(2,minmax(0,1fr));max-height:200px}
+ .report-sheet .rp-side .rp-types{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .report-sheet .rp-side .rp-grid2{grid-template-columns:minmax(0,1fr)}
+ .report-sheet .rp-main>.rep-title:first-child{margin-top:12px}
+ .report-sheet .rep-chart-wrap{height:clamp(300px,46vh,560px)}
+ .report-sheet .rep-table-wrap{max-height:clamp(260px,52vh,620px)}
+ .report-sheet #rpPaneOut{max-width:760px;margin:0 auto}
+}
+/* مانیتور بزرگ / رزولوشن بالا: کادرها و کنترل‌ها کمی بزرگ‌تر */
+@media(min-width:1700px){
+ .sheet.page:not(.peek){width:min(1120px,calc(100% - 96px))}
+ .sheet.panel:not(.peek){width:min(980px,calc(100% - 96px))}
+ .sheet.panel.report-sheet:not(.peek){width:min(1500px,calc(100% - 96px))}
+ #sTbl.sheet.page:not(.peek),#sGuide.sheet.page:not(.peek){width:min(1500px,calc(100% - 96px))}
+ #bar{width:min(820px,100%)}
+ .sheet{font-size:15px}.sheet .btn,.sheet .seg button{font-size:14px!important}
+ #moreGrid .tile span{font-size:12.5px!important}#moreGrid .tile .ic{width:28px!important;height:28px!important}
+}
+@media(min-width:2400px){
+ .sheet{font-size:16px}.shd .ttl{font-size:19px!important}
+ .sheet.page:not(.peek){width:min(1280px,calc(100% - 160px))}
+ .sheet.panel:not(.peek){width:min(1100px,calc(100% - 160px))}
+ .sheet.panel.report-sheet:not(.peek),#sTbl.sheet.page:not(.peek),#sGuide.sheet.page:not(.peek){width:min(1760px,calc(100% - 160px))}
+}
+/* پنجره‌ی کوتاه (مثلاً مرورگر ویندوز با ارتفاع کم): کادرها به ارتفاع صفحه می‌خورند */
+@media(min-width:720px) and (max-height:640px){
+ .sheet.panel:not(.peek){max-height:calc(100% - 96px);bottom:calc(env(safe-area-inset-bottom,0px) + 66px)}
+ .sheet.page:not(.peek){top:8px!important;max-height:calc(100% - 16px)!important}
+ .report-sheet .rep-chart-wrap{height:240px}
+}
+/* صفحه‌ی باریک (۳۸۰ پیکسل و کمتر): زبانه‌ها فقط آیکون + متن کوتاه، بدون سرریز */
+@media(max-width:400px){.seg button{padding:8px 3px;font-size:12px;gap:4px}.seg button .ic{width:16px;height:16px}}
+
+
+@media(min-width:1000px){
+ .report-sheet .rp-side .rp-types button{min-height:58px;gap:3px;padding:6px 4px;font-size:12.5px}
+ .report-sheet .rp-side .rp-types button svg{width:26px;height:26px}
+ .report-sheet .rp-side>.bgrid{position:sticky;bottom:0;z-index:2;background:var(--sf,#fff);padding:8px 0;margin:8px 0 0;box-shadow:0 -8px 10px -8px rgba(0,0,0,.18)}
+}
+@media(min-width:720px){#sSet label select{min-width:240px}}
 </style>
 <script>
 /* v22: promise-based confirm dialog (replaces native confirm: no site title, Persian buttons) */
@@ -522,8 +585,9 @@ return new Promise(function(r){res=r})}})();
 <div id="gnGate" role="dialog" aria-modal="true" aria-label="ورود به ژئونگار"><div id="gnCard"></div></div>
 <div id="startupSplash" role="status" aria-label="در حال آماده‌سازی ژئونگار">
  <div id="startupBrand">ژئونگار</div>
- <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=1.05.63" alt="نشان ژئونگار"></div>
+ <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=1.05.66" alt="نشان ژئونگار"></div>
  <div id="startupCaption">سامانه اطلاعات مکانی</div>
+ <div id="startupVer">نسخه ۱.۰۵.۶۶</div>
 </div>
 
 <div id="map"></div><div id="cross"></div><div id="mkCenterPin" aria-hidden="true"><span></span></div>
@@ -731,6 +795,7 @@ return new Promise(function(r){res=r})}})();
 <div class="rep-note">گزارش‌ها مستقیماً از عوارض لایه‌های بارگذاری‌شده ساخته می‌شوند. محاسبات در همین دستگاه انجام می‌شود.</div>
 
 <div id="rpPaneChart">
+<div class="rp-side">
 <div class="rp-lbl">۱) لایه‌های مورد تحلیل</div>
 <div id="rpLayers" class="rp-checks"></div>
 <div class="rp-lbl">۲) نوع نمودار — یکی را لمس کنید</div>
@@ -749,6 +814,8 @@ return new Promise(function(r){res=r})}})();
 <div id="rpYs" class="rp-checks"></div>
 <div id="rpYHint" class="rep-note"></div>
 <div class="bgrid c2"><button type="button" class="btn" id="rpDraw">ساخت / به‌روزرسانی نمودار</button><button type="button" class="btn g" id="rpClear">پاک‌کردن انتخاب نمودار</button></div>
+</div>
+<div class="rp-main">
 <div id="rpChartTitle" class="rep-title"></div>
 <div class="rep-chart-wrap"><canvas id="rpCanvas" height="250"></canvas></div>
 <div id="rpLegend" class="rp-legend"></div>
@@ -760,8 +827,10 @@ return new Promise(function(r){res=r})}})();
 </div>
 <div id="rpChartDetail" class="rep-detail" style="display:none"></div>
 </div>
+</div>
 
 <div id="rpPaneTable" hidden>
+<div class="rp-side">
 <div class="rp-lbl">۱) منبع جدول</div>
 <div class="rp-grid2"><label>لایه‌ی منبع<select id="rpTableLayer"></select></label><button type="button" class="btn g rp-bt" id="rpLoadCols">بارگذاری همه‌ی ستون‌ها</button></div>
 <div class="rp-grid2"><label>ستون موجود<select id="rpField"></select></label><button type="button" class="btn g rp-bt" id="rpAddField">➕ افزودن ستون</button></div>
@@ -775,10 +844,13 @@ return new Promise(function(r){res=r})}})();
 <div class="rp-grid2"><input id="rpDefName" type="text" placeholder="نام تعریف جدول" class="rp-in"><button type="button" class="btn rp-bt" id="rpSaveDef">💾 ذخیره تعریف جدول</button></div>
 <div class="rp-grid2"><select id="rpDefs" class="rp-in"><option value="">تعریف‌های ذخیره‌شده</option></select><div class="bgrid c2" style="margin:0"><button type="button" class="btn g" id="rpLoadDef">بارگذاری</button><button type="button" class="btn r" id="rpDelDef">حذف</button></div></div>
 <label class="rep-note rp-chk"><input type="checkbox" id="rpRowPopup" checked><span>با انتخاب هر ردیف جدول، جزئیات عارضه و پنجره اطلاعات روی نقشه نمایش داده شود.</span></label>
+</div>
+<div class="rp-main">
 <div class="rp-lbl">۴) جدول</div>
 <div class="rp-grid2"><input id="rpTableSearch" type="search" placeholder="جستجو در جدول..." class="rp-in"><button type="button" class="btn g rp-bt" id="rpResetFilter">حذف فیلتر نمودار</button></div>
 <div id="rpTableInfo" class="rep-note"></div><div class="rep-table-wrap" id="rpTableWrap"></div>
 <div id="rpDetail" class="rep-detail" style="display:none"></div>
+</div>
 </div>
 
 <div id="rpPaneOut" hidden>
@@ -814,6 +886,49 @@ return new Promise(function(r){res=r})}})();
 <div id="fxInfo" style="font-size:13px;margin-bottom:4px"></div><div id="fxRes"></div>
 <div class="row"><button class="btn" id="fxDo" style="display:none">رفع موارد انتخاب‌شده</button></div>
 <div style="font-size:11px;color:#666">فاصله‌ی مجاز اتصال انتهای آویزان و چسباندن نقاط در «تنظیمات» تعیین می‌شود.</div></div>
+
+<style>
+.nwl{display:block;font-size:13px;margin:6px 0}.nwl select,.nwl input{display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:9px;border:1px solid var(--bd);border-radius:8px;font:inherit;background:var(--sf,#fff);color:var(--fg,#222)}
+.nwr{display:flex;gap:8px}.nwr>.nwl{flex:1}
+.nwf{display:block;font-size:13px;margin:3px 0}
+#netInfo,#netRes{font-size:13px;line-height:1.9;margin:6px 0}
+#netRes .chip,#netChips .chip{margin:2px;cursor:pointer}
+#netInfo .nwb{padding:2px 10px;border-radius:12px;border:1px solid var(--bd);background:var(--pri2);color:var(--fg,#222);font:inherit;font-size:12px;cursor:pointer}
+#netRes details{margin-top:4px}#netRes summary{cursor:pointer;color:var(--pri)}
+.nwnum{background:#ffd600!important;border:2px solid #212121!important;color:#000!important;font-weight:800;border-radius:50%;padding:0 6px!important;box-shadow:none!important}.nwnum:before{display:none!important}
+</style>
+<div id="sNet" class="sheet"><h3>تحلیل شبکه</h3>
+<details id="netCfgBox" open><summary style="cursor:pointer;font-weight:700;font-size:13px">لایه‌ها و رفع خطا قبل از تحلیل</summary>
+<label class="nwl">لایه‌ی خطوط گاز<select id="netLn"></select></label>
+<label class="nwl">لایه‌ی شیرها<select id="netVl"></select></label>
+<label class="nwl">لایه‌ی علمک‌ها (اختیاری)<select id="netCn"></select></label>
+<label class="nwl">لایه‌ی منابع (ایستگاه تقلیل فشار / ورودی شبکه)<select id="netSr"></select></label>
+<div class="nwr"><label class="nwl">فاصله‌ی مجاز اتصال نقطه‌ها به خط (متر)<input type="number" id="netTol" min="0.1" max="50" step="0.1"></label><label class="nwl">فاصله‌ی مجاز انتهای آویزان (متر)<input type="number" id="netEnd" min="0.1" max="50" step="0.1"></label></div>
+<div style="font-size:13px;font-weight:700;margin-top:6px">رفع خطا قبل از تحلیل</div>
+<div style="font-size:11px;color:#666;margin-bottom:2px">فقط روی نسخه‌ی کار انجام می‌شود؛ لایه‌ی اصلی تغییر نمی‌کند و چیزی ذخیره نمی‌شود.</div>
+<label class="nwf"><input type="checkbox" id="netF1" checked> رأس تکراری و مختصات جابه‌جا</label>
+<label class="nwf"><input type="checkbox" id="netF2" checked> خط تکراری</label>
+<label class="nwf"><input type="checkbox" id="netF3" checked> انتهای آویزان ← وصل به خط و ایجاد گره</label>
+<label class="nwf"><input type="checkbox" id="netF4" checked> تقاطع بدون گره ← ایجاد گره</label>
+<div class="row"><button class="btn" id="netPrep">آماده‌سازی و بررسی شبکه</button></div>
+</details>
+<div id="netInfo"></div>
+<div id="netWork" style="display:none">
+<div class="seg" id="netTabs"><button data-t="close" class="on">بستن شیر</button><button data-t="repair">تعمیر خط</button></div>
+<div id="netPClose">
+<div class="row"><button class="btn" id="netPickV">لمس شیر روی نقشه</button></div>
+<div class="row"><select id="netVSel" style="direction:rtl"></select><button class="btn g" id="netAddV">افزودن</button></div>
+<div id="netChips"></div>
+<div class="row"><button class="btn g" id="netClr">باز کردن همه‌ی شیرها</button></div>
+</div>
+<div id="netPRepair" style="display:none">
+<div style="font-size:12px;color:#666">محل خرابی را روی خط لمس کنید؛ شیرهایی که باید بسته شوند تا فقط همان بخش جدا شود نشان داده می‌شود.</div>
+<div class="row"><button class="btn" id="netPickR">لمس نقطه‌ی خط روی نقشه</button></div>
+</div>
+<div id="netRes"></div>
+<div style="font-size:11px;color:#666;margin-top:6px">روش: سر و ته هر خط یک گره است؛ خط در محل هر شیر تقسیم می‌شود. شیر بسته از گراف حذف و از منابع BFS انجام می‌شود. جهت جریان، فشار و ظرفیت لحاظ نمی‌شود؛ فقط اتصال شبکه. شیرهای هم‌مکان یک گره حساب می‌شوند.</div>
+</div>
+</div>
 
 <div id="sSet" class="sheet"><h3>تنظیمات</h3>
 <div class="setsec">ظاهر</div>
@@ -895,6 +1010,7 @@ return new Promise(function(r){res=r})}})();
 <button id="bB">پشتیبان</button>
 <button id="bT">برداشت مسیر</button>
 <button id="bFx"></button>
+<button id="bNet"></button>
 <button id="bPx"></button>
 <button id="bSet"></button>
 <button id="bGd"></button>
@@ -1174,7 +1290,7 @@ function updCoord(){const e=$('coord');if(e){const c=map.getCenter();e.textConte
 map.on('move',updCoord);updCoord();
 
 /* ---------- Sheets ---------- */
-const sheets=['sLayers','sCount','sMark','sRule','sSave','sEdit','sSearch','sRoute','sBackup','sSnap','sBase','sId','sTrack','sWork','sOffline','sMore','sFix','sSet','sPrx','sGuide','sTbl','sSec','sReport'];
+const sheets=['sLayers','sCount','sMark','sRule','sSave','sEdit','sSearch','sRoute','sBackup','sSnap','sBase','sId','sTrack','sWork','sOffline','sMore','sFix','sSet','sPrx','sGuide','sTbl','sSec','sReport','sNet'];
 function openSheet(id,from){
  if($(id).classList.contains('peek')&&$(id).classList.contains('show')){sheetPeek(id,false);return}
  const was=$(id).classList.contains('show')||(id==='sMark'&&mkMode);
@@ -1195,6 +1311,7 @@ function openSheet(id,from){
  if(id==='sSet'&&!was)setLoad();
  if(id==='sGuide'&&!was)guideLoad();
  if(id==='sFix'&&!was)fxInit();
+ if(id==='sNet'&&!was)netInit();
  if(id==='sReport'&&!was)rpInit();
  if(id==='sPrx'&&!was){pxLayersUI();pxUI()}
  $('cross').style.display=(mkMode||ruler||ed.active||rt.active||(idm.active&&idm.phase==='draw'))?'none':''}
@@ -1283,6 +1400,21 @@ function pulse(g,o){
   PL.t0=performance.now();PL.end=o.ms||7000;
   if(PL.list.length)PL.raf=requestAnimationFrame(plTick)
  }catch(e){}}
+
+/* ---------- v1.05.64: چشمک‌زن دائمی روی نقشه (نقطه / خط) تا پاک شدن ---------- */
+const BL={rend:null,grp:null};
+function blInit(){
+ if(BL.grp)return;
+ map.createPane('blinkPane');const pn=map.getPane('blinkPane');pn.style.zIndex=635;pn.style.pointerEvents='none';
+ BL.rend=L.svg({pane:'blinkPane'});BL.grp=L.layerGroup().addTo(map)}
+function blClear(){if(BL.grp)BL.grp.clearLayers()}
+const blOK=ll=>ll&&isFinite(ll[0])&&isFinite(ll[1])&&Math.abs(ll[0])<=90&&Math.abs(ll[1])<=180;
+/* ll = [lat,lng] */
+function blPt(ll,col,r,grp){if(!blOK(ll))return null;blInit();
+ return L.circleMarker(ll,{renderer:BL.rend,interactive:false,radius:r||11,color:col,weight:3,fillColor:col,fillOpacity:.45,className:'gn-blink'}).addTo(grp||BL.grp)}
+function blGeo(geom,col,grp){if(!geom)return null;blInit();
+ return L.geoJSON(geom,{renderer:BL.rend,interactive:false,style:()=>({color:col,weight:6,opacity:.95,fill:false,lineCap:'round',lineJoin:'round',className:'gn-blink gn-blink2'})}).addTo(grp||BL.grp)}
+function blBounds(){try{const a=BL.grp?BL.grp.getLayers():[];if(!a.length)return null;const b=L.featureGroup(a).getBounds();return b.isValid()?b:null}catch(e){return null}}
 
 function geoPopEl(lat,lon,title,addr){
  const el=document.createElement('div');el.style.cssText='min-width:200px;font-size:13px;line-height:1.7';
@@ -3959,46 +4091,63 @@ function joinLineVertices(co,skip,tolM){
    if(ensureNode(c,b.ll)){nodes++;touched.add(L_);touchedF.add(f)}}});
  return{nodes,moved,touched,touchedF}}
 /* ---- group snap: points -> line layer ---- */
+{const sn=document.getElementById('sSnap');new MutationObserver(()=>{if(!sn.classList.contains('show')){blClear();snPrev.clearLayers()}}).observe(sn,{attributes:true,attributeFilter:['class']})}
 let snPlan=null;const snPrev=L.layerGroup(),snOwner=new WeakMap();
 function snapInit(){
  const pl=layers.filter(l=>l.geo.features.some(f=>f.geometry&&f.geometry.type==='Point')),
   ln=layers.filter(l=>l.geo.features.some(f=>f.geometry&&/Line|Polygon/.test(f.geometry.type)));
  $('snPt').innerHTML=pl.map(l=>`<option value="${l.id}">نقطه‌ها: ${esc(l.name)}</option>`).join('')||'<option value="">لایه نقطه‌ای وجود ندارد</option>';
  $('snLn').innerHTML=ln.map(l=>`<option value="${l.id}">خط/مرز: ${esc(l.name)}</option>`).join('')||'<option value="">لایه خطی وجود ندارد</option>';
- snPlan=null;snPrev.clearLayers();$('snApply').disabled=true;$('snInfo').textContent='دو لایه را انتخاب و «بررسی» را بزنید.';$('snTol').value=S.fxPt}
+ snPlan=null;snPrev.clearLayers();blClear();$('snApply').disabled=true;$('snInfo').textContent='دو لایه را انتخاب و «بررسی» را بزنید.';$('snTol').value=S.fxPt}
 $('eFix').onclick=()=>openSheet('sSnap','sEdit');
 $('snRun').onclick=async()=>{
  const P=layers.find(l=>String(l.id)===$('snPt').value),Ln=layers.find(l=>String(l.id)===$('snLn').value);
  if(!P||!Ln)return toast('یک لایه نقطه‌ای و یک لایه خطی انتخاب کنید');
  const tol=Math.max(.05,Math.min(50,+$('snTol').value||2)),parts=[];
  Ln.geo.features.forEach(f=>{const n0=parts.length;snapParts(f.geometry,parts);for(let i=n0;i<parts.length;i++)snOwner.set(parts[i],f)});
- const plan=[];let on=0,far=0,skipped=0,n=0,mx=0;const fs=P.geo.features;
- $('snRun').disabled=true;$('snApply').disabled=true;snPrev.clearLayers();snPrev.addTo(map);
+ const plan=[];let on=0,far=0,skipped=0,n=0,mx=0;const fs=P.geo.features,farL=[],lnSet=new Set();
+ $('snRun').disabled=true;$('snApply').disabled=true;snPrev.clearLayers();blClear();snPrev.addTo(map);
  for(const f of fs){
   if(!f.geometry||f.geometry.type!=='Point'){skipped++;continue}
   const x=f.geometry.coordinates[0],y=f.geometry.coordinates[1];let best=null;
   for(const c of parts){const b=nearPart(c,x,y,tol);if(b&&(!best||b.d<best.b.d))best={b,c}}
-  if(!best)far++;
+  if(!best){far++;if(farL.length<1500)farL.push([y,x])}
   else if(best.b.d<=0.05){on++;plan.push({f,c:best.c,move:false,d:best.b.d})}
-  else{plan.push({f,c:best.c,move:true,ll:best.b.ll,d:best.b.d});mx=Math.max(mx,best.b.d);
+  else{plan.push({f,c:best.c,move:true,ll:best.b.ll,d:best.b.d});mx=Math.max(mx,best.b.d);const ow=snOwner.get(best.c);if(ow)lnSet.add(ow);
    if(snPrev.getLayers().length<1500)snPrev.addLayer(L.polyline([[y,x],[best.b.ll[1],best.b.ll[0]]],{color:'#e67e22',weight:4,interactive:false}))}
   if(++n%150===0){$('snInfo').textContent=`در حال بررسی ${n}/${fs.length} ...`;await new Promise(r=>setTimeout(r))}}
- const mv=plan.filter(x=>x.move).length;
- snPlan={P,Ln,plan};$('snRun').disabled=false;$('snApply').disabled=!plan.length;
- $('snInfo').innerHTML=`${fs.length} نقطه بررسی شد (فاصله مجاز ${tol} متر)<br>✔ از قبل روی خط (≤۵ سانتی‌متر): <b>${on}</b><br><span style="color:#e67e22">●</span> نزدیک و قابل چسباندن: <b>${mv}</b>${mv?` (بیشترین جابه‌جایی ${mx.toFixed(2)} متر)`:''}<br>✖ دورتر از مجاز (دست نمی‌خورد): <b>${far}</b>${skipped?`<br>رد شده (غیر Point): ${skipped}`:''}<br><span style="color:#666;font-size:12px">خطوط نارنجی روی نقشه، جابه‌جایی پیشنهادی را نشان می‌دهند.</span>`;
- try{const b=snPrev.getLayers().length?L.featureGroup(snPrev.getLayers()).getBounds():null;if(b&&b.isValid())map.fitBounds(b,{paddingTopLeft:[30,70],paddingBottomRight:[30,Math.round(innerHeight*.5)]})}catch(e){}};
+  const mv=plan.filter(x=>x.move).length;
+  snPlan={P,Ln,plan};$('snRun').disabled=false;$('snApply').disabled=!plan.length;
+  /* چشمک‌زن: خط‌های مرتبط (بنفش)، نقاط قابل چسباندن (نارنجی)، نقاط دور (قرمز) */
+  [...lnSet].slice(0,150).forEach(f=>blGeo(f.geometry,'#8e44ad'));
+  plan.filter(x=>x.move).slice(0,1500).forEach(x=>blPt([x.f.geometry.coordinates[1],x.f.geometry.coordinates[0]],'#ff6d00',11));
+  farL.forEach(ll=>blPt(ll,'#e53935',9));
+  $('snInfo').innerHTML=`${fs.length} نقطه بررسی شد (فاصله مجاز ${tol} متر)<br>✔ از قبل روی خط (≤۵ سانتی‌متر): <b>${on}</b><br><span style="color:#ff6d00">●</span> نزدیک و قابل چسباندن (نارنجی چشمک‌زن): <b>${mv}</b>${mv?` (بیشترین جابه‌جایی ${mx.toFixed(2)} متر)`:''}<br><span style="color:#e53935">●</span> دورتر از مجاز (قرمز چشمک‌زن، دست نمی‌خورد): <b>${far}</b>${skipped?`<br>رد شده (غیر Point): ${skipped}`:''}<br><span style="color:#8e44ad">■</span> خطوط مرتبط (بنفش چشمک‌زن): <b>${lnSet.size}</b><br><span style="color:#666;font-size:12px">خط‌چین نارنجی جابه‌جایی پیشنهادی را نشان می‌دهد. «اعمال چسباندن» لایه‌ی اصلی را تغییر نمی‌دهد و نتیجه را در لایه‌ی جدید می‌سازد.</span>`;
+  try{const b=blBounds();if(b)map.fitBounds(b,{paddingTopLeft:[30,70],paddingBottomRight:[30,Math.round(innerHeight*.5)],maxZoom:19})}catch(e){}};
 $('snApply').onclick=async()=>{
- if(!snPlan)return;const{P,Ln,plan}=snPlan,node=$('snNode').checked,mv=plan.filter(x=>x.move).length;
- if(!await dlg(`${mv} نقطه روی لایه «${P.name}» به خط چسبانده می‌شود${node?' و در خط «'+Ln.name+'» رأس (Node) ایجاد می‌شود':''}. مختصات اصلی تغییر می‌کند (پیشنهاد: ابتدا پشتیبان بگیرید). ادامه؟`))return;
+ if(!snPlan)return;const{P,Ln,plan}=snPlan,node=$('snNode').checked,mv=plan.filter(x=>x.move).length,same=P===Ln;
+ if(!await dlg(`${mv} نقطه از لایه «${P.name}» به خط چسبانده می‌شود${node?' و در خط «'+Ln.name+'» رأس (Node) ایجاد می‌شود':''}.\nلایه‌های اصلی تغییر نمی‌کنند؛ نتیجه در لایه‌ی جدید ساخته و ذخیره می‌شود. ادامه؟`))return;
  const fx=await userFix(true);if(!fx)return;
- let moved=0,nodes=0;
+ /* از وضعیت اولیه نسخه می‌گیریم؛ تغییرات روی لایه‌ها اعمال می‌شود، از نتیجه لایه‌ی جدید ساخته می‌شود و اصل برگردانده می‌شود */
+ const pj=JSON.stringify(P.geo),lj=same?null:JSON.stringify(Ln.geo);
+ let moved=0,nodes=0;const movedLL=[];
  plan.forEach(x=>{
-  if(x.move){x.f.geometry.coordinates=[x.ll[0],x.ll[1]];x.f.properties=x.f.properties||{};x.f.properties['فاصله قبل از چسباندن (متر)']=Math.round(x.d*1000)/1000;applyStamp(x.f,fx,'ویرایش');moved++}
+  if(x.move){x.f.geometry.coordinates=[x.ll[0],x.ll[1]];x.f.properties=x.f.properties||{};x.f.properties['فاصله قبل از چسباندن (متر)']=Math.round(x.d*1000)/1000;applyStamp(x.f,fx,'ویرایش');moved++;movedLL.push([x.ll[1],x.ll[0]])}
   if(node){const g=x.f.geometry.coordinates;if(ensureNode(x.c,[+(+g[0]).toFixed(7),+(+g[1]).toFixed(7)])){nodes++;const ow=snOwner.get(x.c);if(ow)applyStamp(ow,fx,'ویرایش')}}});
- if(moved||nodes)rebuild(P);if(nodes)rebuild(Ln);
- snPlan=null;snPrev.clearLayers();$('snApply').disabled=true;
- $('snInfo').innerHTML=`<b>انجام شد:</b> ${moved} نقطه چسبانده شد، ${nodes} رأس (Node) در خط ایجاد شد.`;
- toast(`${moved} نقطه چسبید، ${nodes} Node ایجاد شد`,5000)};
+ snPlan=null;snPrev.clearLayers();blClear();$('snApply').disabled=true;
+ const outs=[];
+ if(moved||nodes){
+  const mk=(L0,suffix)=>{const N=mkLayer(L0.name+suffix,JSON.parse(JSON.stringify(L0.geo)),true,{id:++lid,color:L0.color,icon:L0.icon,on:true,fill:L0.fill,dash:L0.dash,sym:L0.sym,lab:L0.lab});saveL(N);return N};
+  if(moved||(same&&nodes))outs.push(mk(P,' (چسبانده‌شده)'));
+  if(nodes&&!same)outs.push(mk(Ln,' (با Node)'))}
+ /* برگرداندن لایه‌های اصلی به حالت قبل */
+ P.geo=JSON.parse(pj);rebuild(P);
+ if(!same){Ln.geo=JSON.parse(lj);rebuild(Ln)}
+ renderList();
+ if(!outs.length){$('snInfo').innerHTML='<b>تغییری لازم نبود:</b> هیچ نقطه‌ای جابه‌جا نشد و Node تازه‌ای ساخته نشد؛ لایه‌ی جدیدی ساخته نشد.';return toast('تغییری لازم نبود')}
+ movedLL.slice(0,1500).forEach(ll=>blPt(ll,'#00c853',10));
+ $('snInfo').innerHTML=`<b>انجام شد:</b> ${moved} نقطه چسبانده شد، ${nodes} رأس (Node) در خط ایجاد شد.<br>لایه‌ی جدید: ${outs.map(o=>'<b>«'+esc(o.name)+'»</b>').join(' و ')} (ذخیره شد).<br><span style="color:#666;font-size:12px">لایه‌های اصلی دست‌نخورده ماندند. محل نقاط چسبانده‌شده (سبز چشمک‌زن) روی نقشه نشان داده شده است.</span>`;
+ toast(`${moved} نقطه چسبید، ${nodes} Node ایجاد شد — ${outs.length>1?'دو لایه‌ی جدید':'لایه‌ی جدید «'+outs[0].name+'»'} ساخته شد`,6000)};
 function edReset(){ed.pts=[];ed.sn=[];ed.src=null;ed.inPlace=false;ed.sel=null;edLine.setLatLngs([]);edG.clearLayers()}
 function getEditL(){
  if(!editL||!layers.includes(editL)){editL=mkLayer('ویرایش‌ها',{type:'FeatureCollection',features:[]},true);editL.color='#8e44ad';editL.icon='diamond'}
@@ -4872,12 +5021,12 @@ function fxDrawIssues(list,peek){
  const MAX=600,use=list.filter(i=>i.type!=='range').slice(0,MAX),fs=new Set();
  use.forEach(i=>{fs.add(i.f);if(i.other)fs.add(i.other)});
  if(!use.length)return;
- const fl=L.geoJSON({type:'FeatureCollection',features:[...fs]},{style:()=>fxStyle(FX_COL.feat),pointToLayer:fxPt(FX_COL.feat),interactive:false}).addTo(fxHL);
+ blInit();const fl=L.geoJSON({type:'FeatureCollection',features:[...fs]},{renderer:BL.rend,style:()=>Object.assign(fxStyle(FX_COL.feat),{className:'gn-blink'}),pointToLayer:(f,ll)=>L.circleMarker(ll,{renderer:BL.rend,radius:9,color:FX_COL.feat,weight:4,fillColor:'#fff',fillOpacity:.6,className:'gn-blink'}),interactive:false}).addTo(fxHL);
  let b=fl.getBounds();
  use.forEach(i=>{
   (i.pts&&i.pts.length?i.pts:[i.ll]).slice(0,50).forEach(p=>{
    if(!p||!isFinite(p[0])||!isFinite(p[1])||Math.abs(p[0])>180||Math.abs(p[1])>90)return;
-   const ll=[p[1],p[0]];L.circleMarker(ll,{radius:11,color:FX_COL.spot,weight:3,fillColor:'#ffeb3b',fillOpacity:.55}).bindTooltip(FX_TYPES[i.type].t).addTo(fxHL);b.extend(ll)});
+   const ll=[p[1],p[0]];L.circleMarker(ll,{renderer:BL.rend,radius:11,color:FX_COL.spot,weight:3,fillColor:'#ffeb3b',fillOpacity:.55,className:'gn-blink gn-blink2'}).addTo(fxHL);b.extend(ll)});
   if(i.type==='dangle'&&i.to&&i.ll)L.polyline([[i.ll[1],i.ll[0]],[i.to[1],i.to[0]]],{color:FX_COL.spot,weight:3,dashArray:'4 5',interactive:false}).addTo(fxHL);
   if(i.type==='overlap'&&i.shape)L.geoJSON(i.shape,{style:{color:FX_COL.spot,weight:2,fillColor:FX_COL.spot,fillOpacity:.45},interactive:false}).addTo(fxHL)});
  if(list.length>MAX)toast(`فقط ${MAX} مورد اول روی نقشه نشان داده شد`,4000);
@@ -4997,6 +5146,305 @@ $('fxUndo').onclick=()=>{
  fxUndoD=null;$('fxUndo').disabled=true;fxCmp.clearLayers();fxBefore.clearLayers();fxAfter.clearLayers();toast('آخرین اصلاح بازگردانی شد')};
 $('fxSnapB').onclick=()=>openSheet('sSnap','sFix');
 
+/* ---------- v1.05.66: تحلیل شبکه گاز (بستن شیر / تعمیر خط) ---------- */
+/*NW-CORE*/
+/* ---- تحلیل شبکه: هسته‌ی محاسباتی (بدون وابستگی به DOM). مختصات [lng,lat] ---- */
+const nwKey=c=>c[0].toFixed(7)+','+c[1].toFixed(7);
+const nwHav=(a,b)=>{const R=6371008.8,r=Math.PI/180,dl=(b[1]-a[1])*r,dn=(b[0]-a[0])*r,s=Math.sin(dl/2)**2+Math.cos(a[1]*r)*Math.cos(b[1]*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(s)))};
+/* شاخص شبکه‌ای قطعات خط: parts=[{c:[[lng,lat],...]}] */
+function nwIndex(parts){
+ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ parts.forEach(p=>p.c.forEach(v=>{if(v[0]<x0)x0=v[0];if(v[0]>x1)x1=v[0];if(v[1]<y0)y0=v[1];if(v[1]>y1)y1=v[1]}));
+ const cell=Math.max((x1-x0)/250,(y1-y0)/250,1e-4),grid=new Map(),ci=(v,o)=>Math.floor((v-o)/cell);
+ parts.forEach((p,pi)=>{for(let i=1;i<p.c.length;i++){const a=p.c[i-1],b=p.c[i];
+  const i0=ci(Math.min(a[0],b[0]),x0),i1=ci(Math.max(a[0],b[0]),x0),j0=ci(Math.min(a[1],b[1]),y0),j1=ci(Math.max(a[1],b[1]),y0);
+  for(let x=i0;x<=i1;x++)for(let y=j0;y<=j1;y++){const k=x+','+y;let g=grid.get(k);if(!g){g=[];grid.set(k,g)}g.push([pi,i-1])}}});
+ return{x0,y0,cell,grid,parts}}
+/* نزدیک‌ترین قطعه‌ی خط به نقطه p تا فاصله‌ی tolM متر → {pi,i,d,t,ll} یا null */
+function nwNear(ix,p,tolM){
+ const dLat=tolM/fxKM*1.2+1e-7,dLng=dLat/fxK(p[1]);
+ const i0=Math.floor((p[0]-dLng-ix.x0)/ix.cell),i1=Math.floor((p[0]+dLng-ix.x0)/ix.cell),j0=Math.floor((p[1]-dLat-ix.y0)/ix.cell),j1=Math.floor((p[1]+dLat-ix.y0)/ix.cell);
+ let best=null;const seen=new Set();
+ for(let x=i0;x<=i1;x++)for(let y=j0;y<=j1;y++){const g=ix.grid.get(x+','+y);if(!g)continue;
+  for(const s of g){const id=s[0]*4194304+s[1];if(seen.has(id))continue;seen.add(id);
+   const pc=ix.parts[s[0]].c,r=fxNearSeg(p,pc[s[1]],pc[s[1]+1]);
+   if(r.d<=tolM&&(!best||r.d<best.d))best={pi:s[0],i:s[1],d:r.d,t:r.t,ll:r.ll}}}
+ return best}
+/* درج رأس در محل نقطه‌ها (شیر/منبع) روی نسخه‌ی کار؛ h.key = کلید رأس مشترک. hits=[{pi,i,t,ll}] */
+function nwInsert(parts,hits){
+ const by=new Map();hits.forEach(h=>{if(!by.has(h.pi))by.set(h.pi,[]);by.get(h.pi).push(h)});
+ by.forEach((arr,pi)=>{
+  const c=parts[pi].c;arr.sort((a,b)=>a.i-b.i||a.t-b.t);
+  const out=[];let k=0;
+  for(let i=0;i<c.length;i++){
+   out.push(c[i]);
+   if(i<c.length-1)while(k<arr.length&&arr[k].i===i){
+    const h=arr[k++],ll=[+h.ll[0].toFixed(7),+h.ll[1].toFixed(7)],a=c[i],b=c[i+1],last=out[out.length-1];
+    if(fxD(ll,a)<=0.03){h.key=nwKey(a);continue}
+    if(fxD(ll,last)<=0.03){h.key=nwKey(last);continue}
+    if(fxD(ll,b)<=0.03){h.key=nwKey(b);continue}
+    out.push(ll);h.key=nwKey(ll)}}
+  parts[pi].c=out})}
+/* ساخت گراف: گره = سر و ته خط، رأس مشترک بین خطوط، و رأس‌های اجباری (شیر/منبع). یال = خط بین دو گره */
+function nwBuild(parts,forced){
+ const cnt=new Map();
+ parts.forEach(p=>p.c.forEach(v=>{const k=nwKey(v);cnt.set(k,(cnt.get(k)||0)+1)}));
+ const nid=new Map(),nodes=[],edges=[],adj=[];
+ const node=v=>{const k=nwKey(v);let i=nid.get(k);if(i===undefined){i=nodes.length;nid.set(k,i);nodes.push({k,ll:[v[0],v[1]]});adj.push([])}return i};
+ parts.forEach((p,pi)=>{
+  const c=p.c;p.seg=new Int32Array(Math.max(0,c.length-1)).fill(-1);
+  if(c.length<2)return;
+  let last=-1,len=0;
+  for(let j=0;j<c.length;j++){
+   if(j>0)len+=nwHav(c[j-1],c[j]);
+   const k=nwKey(c[j]);
+   if(j===0||j===c.length-1||cnt.get(k)>1||forced.has(k)){
+    if(last>=0){const u=node(c[last]),v=node(c[j]),e=edges.length;
+     edges.push({u,v,pi,a:last,b:j,len});for(let s=last;s<j;s++)p.seg[s]=e;
+     adj[u].push({e,to:v});if(u!==v)adj[v].push({e,to:u})}
+    last=j;len=0}}});
+ return{nodes,edges,adj,nid}}
+/* BFS از منبع‌ها با حذف گره‌های شیرِ بسته. یال وقتی در سرویس است که یکی از دو سرش به منبع برسد */
+function nwRun(G,sources,closed){
+ const vis=new Uint8Array(G.nodes.length),q=[];
+ sources.forEach(s=>{if(!closed.has(s)&&!vis[s]){vis[s]=1;q.push(s)}});
+ for(let h=0;h<q.length;h++){for(const a of G.adj[q[h]]){const w=a.to;if(closed.has(w)||vis[w])continue;vis[w]=1;q.push(w)}}
+ const on=new Uint8Array(G.edges.length);
+ G.edges.forEach((e,i)=>{on[i]=(vis[e.u]||vis[e.v])?1:0});
+ return{vis,on}}
+/* بخش قابل جداسازی حول یال e0: گسترش تا رسیدن به شیرها. bound = شیرهایی که باید بسته شوند */
+function nwIsolate(G,e0,valveNodes){
+ const nodes=new Set(),edges=new Set([e0]),bound=new Set(),q=[];
+ const touch=n=>{if(valveNodes.has(n)){bound.add(n);return}if(!nodes.has(n)){nodes.add(n);q.push(n)}};
+ touch(G.edges[e0].u);touch(G.edges[e0].v);
+ for(let h=0;h<q.length;h++)for(const a of G.adj[q[h]]){edges.add(a.e);touch(a.to)}
+ return{nodes,edges,bound}}
+/*NW-CORE-END*/
+/*NW-UI*/
+const NET={hasC:false,rep:null,G:null,parts:null,ix:null,valves:[],conns:[],srcNodes:new Set(),valveNodes:new Set(),closed:new Map(),base:null,pick:null,tab:'close',bad:[],fixPts:[],baseOff:[],lastSel:{}};
+const nwFa=n=>Number(n).toLocaleString('fa-IR');
+const nwLen=m=>m<1000?nwFa(Math.round(m))+' متر':nwFa(+(m/1000).toFixed(2))+' کیلومتر';
+const nwTick=()=>new Promise(r=>setTimeout(r,20));
+function nwName(f,def){const p=(f&&f.properties)||{};for(const k of ['نام','name','Name','NAME','شماره','کد','code','Code','ID','id','OBJECTID']){const v=p[k];if(v!==undefined&&v!==null&&String(v).trim()!=='')return String(v).slice(0,40)}return def}
+const nwHas=(L_,re)=>L_.geo.features.some(f=>f.geometry&&re.test(f.geometry.type));
+const nwLL=ll=>[ll[1],ll[0]];                 /* [lng,lat] -> [lat,lng] */
+function netInit(){
+ const ln=layers.filter(l=>nwHas(l,/LineString/)),pt=layers.filter(l=>nwHas(l,/^Point$/));
+ const fill=(id,arr,guess,key,none)=>{const el=$(id);
+  let o=arr.map(l=>`<option value="${l.id}">${esc(l.name)} (${l.geo.features.length})</option>`).join('');
+  if(none)o='<option value="">— ندارد —</option>'+o;
+  el.innerHTML=o||'<option value="">لایه‌ی مناسب وجود ندارد</option>';
+  const sel=arr.find(l=>String(l.id)===NET.lastSel[key])||arr.find(guess);if(sel)el.value=String(sel.id)};
+ fill('netLn',ln,l=>/خط|لوله|شبکه|line|pipe/i.test(l.name),'ln');
+ fill('netVl',pt,l=>l.icon==='valve'||/شیر|valve/i.test(l.name),'vl');
+ fill('netCn',pt,l=>l.icon==='regulator'||/علمک|مشترک|branch|service|regulator/i.test(l.name),'cn',true);
+ fill('netSr',pt,l=>l.icon==='gasstation'||/ایستگاه|تقلیل|منبع|TBS|CGS|station|source/i.test(l.name),'sr');
+ $('netTol').value=S.fxPt;$('netEnd').value=S.fxEnd;
+ netReset()}
+function netReset(){
+ NET.G=null;NET.pick=null;NET.closed.clear();blClear();
+ $('netInfo').innerHTML='<span style="color:#666">لایه‌ها را انتخاب و «آماده‌سازی و بررسی شبکه» را بزنید.</span>';
+ $('netWork').style.display='none';$('netRes').innerHTML='';netChips()}
+/* ---------- آماده‌سازی: نسخه‌ی کار ← رفع خطا ← گراف ---------- */
+$('netPrep').onclick=async()=>{
+ const byId=id=>layers.find(l=>String(l.id)===$(id).value);
+ const LN=byId('netLn'),VL=byId('netVl'),CN=byId('netCn'),SR=byId('netSr');
+ if(!LN)return toast('لایه‌ی خطوط گاز را انتخاب کنید');
+ if(!VL)return toast('لایه‌ی شیرها را انتخاب کنید');
+ if(!SR)return toast('لایه‌ی منابع (ایستگاه تقلیل فشار / ورودی شبکه) را انتخاب کنید');
+ const pl=[VL,SR,CN].filter(Boolean);
+ if(new Set(pl).size<pl.length)return toast('لایه‌ی شیر، علمک و منبع باید از هم جدا باشند');
+ NET.lastSel={ln:String(LN.id),vl:String(VL.id),cn:CN?String(CN.id):'',sr:String(SR.id)};
+ const tol=Math.max(.1,Math.min(50,+$('netTol').value||2)),endTol=Math.max(.1,Math.min(50,+$('netEnd').value||1));
+ const info=m=>{$('netInfo').innerHTML=m};
+ $('netPrep').disabled=true;netReset();
+ try{
+  info('در حال ساخت نسخه‌ی کار (کپی خطوط؛ لایه‌ی اصلی تغییر نمی‌کند) ...');await nwTick();
+  const work={type:'FeatureCollection',features:[]};
+  LN.geo.features.forEach(f=>{const g=f.geometry;if(!g||!/LineString/.test(g.type))return;work.features.push({type:'Feature',properties:{},geometry:JSON.parse(JSON.stringify(g))})});
+  if(!work.features.length)throw new Error('لایه‌ی خطوط عارضه‌ی خطی ندارد');
+  const types=[];if($('netF1').checked)types.push('range','dupv');if($('netF2').checked)types.push('dupline');if($('netF3').checked)types.push('dangle');if($('netF4').checked)types.push('cross');
+  const found={};let fixed=0;const fixPts=[];
+  if(types.length){
+   info('در حال بررسی و رفع خطای خطوط روی نسخه‌ی کار ...');await nwTick();
+   const issues=fxScan(work,{endTol,types,targets:[],overlap:false});
+   issues.forEach(x=>{found[x.type]=(found[x.type]||0)+1;if(x.type!=='range'&&x.ll&&fixPts.length<3000)fixPts.push(nwLL(x.ll))});
+   /* انتهای آویزان: اعمال یکی‌یکی؛ دو سرِ رو‌به‌رو (فاصله‌ی کوچک بین دو خط) فقط یک‌بار به هم وصل می‌شوند */
+   fixed=fxApply(work,issues.filter(x=>x.type!=='dangle'),types.filter(k=>k!=='dangle'),{}).fixed;
+   issues.filter(x=>x.type==='dangle').forEach(x=>{
+    const c=x.part.c,e=x.ei===0?0:c.length-1,end=c[e];let d=1e9;
+    for(let i=1;i<x.target.c.length;i++)d=Math.min(d,fxNearSeg(end,x.target.c[i-1],x.target.c[i]).d);
+    if(d<=0.02)return;
+    const to=[+x.to[0].toFixed(7),+x.to[1].toFixed(7)];end[0]=to[0];end[1]=to[1];fxNode(x.target.c,to);fixed++})}
+  const parts=[];
+  work.features.forEach(f=>fxLines(f.geometry,[]).forEach(c=>{
+   const d=c.filter((v,i)=>!i||nwKey(v)!==nwKey(c[i-1]));
+   if(d.length>=2&&d.every(v=>isFinite(v[0])&&isFinite(v[1])))parts.push({c:d.map(v=>[v[0],v[1]])})}));
+  if(!parts.length)throw new Error('پس از بررسی، خط معتبری باقی نماند');
+  info('در حال اتصال شیرها و منابع به خط و ساخت گراف ...');await nwTick();
+  const ix0=nwIndex(parts);
+  const snap=(L_,pre,ix)=>{const ok=[],bad=[];let skip=0;
+   L_.geo.features.forEach((f,fi)=>{const g=f.geometry;
+    if(!g||g.type!=='Point'||!isFinite(g.coordinates[0])||!isFinite(g.coordinates[1])){skip++;return}
+    const p=[g.coordinates[0],g.coordinates[1]],n=nwNear(ix,p,tol),it={f,name:nwName(f,pre+' '+(fi+1)),ll:p};
+    if(n){it.n=n;ok.push(it)}else bad.push(it)});
+   return{ok,bad,skip}};
+  const V=snap(VL,'شیر',ix0),Sx=snap(SR,'منبع',ix0);
+  const hs=[];[...V.ok,...Sx.ok].forEach(x=>{x.h={pi:x.n.pi,i:x.n.i,t:x.n.t,ll:x.n.ll};hs.push(x.h)});
+  nwInsert(parts,hs);
+  const G=nwBuild(parts,new Set(hs.map(h=>h.key))),ix=nwIndex(parts);
+  const valves=V.ok.map(x=>({name:x.name,ll:x.ll,f:x.f,node:G.nid.get(x.h.key)})).filter(x=>x.node!==undefined);
+  const srcNodes=new Set();Sx.ok.forEach(x=>{const n=G.nid.get(x.h.key);if(n!==undefined)srcNodes.add(n)});
+  const conns=[];let Cbad=[],Cskip=0,Ctot=0;
+  if(CN){Ctot=CN.geo.features.length;const C=snap(CN,'علمک',ix);Cskip=C.skip;Cbad=C.bad;
+   C.ok.forEach(x=>{const e=parts[x.n.pi].seg[x.n.i];if(e>=0)conns.push({name:x.name,ll:x.ll,f:x.f,edge:e});else Cbad.push(x)})}
+  NET.G=G;NET.parts=parts;NET.ix=ix;NET.valves=valves;NET.conns=conns;NET.srcNodes=srcNodes;NET.valveNodes=new Set(valves.map(v=>v.node));
+  NET.hasC=!!CN;NET.base=nwRun(G,srcNodes,new Set());NET.fixPts=fixPts;
+  NET.bad=[...V.bad,...Sx.bad,...Cbad];
+  NET.baseOff=[];let offLen=0;G.edges.forEach((e,i)=>{if(!NET.base.on[i]){NET.baseOff.push(i);offLen+=e.len}});
+  const offC=conns.filter(c=>!NET.base.on[c.edge]).length;
+  const totLen=G.edges.reduce((s,e)=>s+e.len,0);
+  /* فهرست شیرها برای انتخاب */
+  const order=valves.map((v,i)=>i).sort((a,b)=>valves[a].name.localeCompare(valves[b].name,'fa',{numeric:true})).slice(0,800);
+  $('netVSel').innerHTML=order.map(i=>`<option value="${i}">${esc(valves[i].name)}</option>`).join('')||'<option value="">شیری نیست</option>';
+  const lab=k=>FX_TYPES[k]?FX_TYPES[k].t:k;
+  const fxTxt=types.length?(Object.keys(found).length?Object.keys(found).map(k=>`${esc(lab(k))}: <b>${nwFa(found[k])}</b>`).join('<br>')+`<br>اصلاح‌شده روی نسخه‌ی کار: <b>${nwFa(fixed)}</b>`+(fixPts.length?` <button class="nwb" data-nw="fix">نمایش</button>`:''):'خطایی در خطوط پیدا نشد ✔'):'رفع خطا انتخاب نشده بود';
+  const warn=[];
+  if(!valves.length)warn.push('هیچ شیری به خط وصل نشد؛ فاصله‌ی مجاز را بیشتر کنید یا لایه را بررسی کنید.');
+  if(!srcNodes.size)warn.push('هیچ منبعی به خط وصل نشد؛ بدون منبع تحلیل معنی ندارد.');
+  const nb=NET.bad.length;
+  info(`<div style="color:#2e7d32;font-weight:700">✔ شبکه آماده شد (نسخه‌ی کار؛ ذخیره نمی‌شود)</div>`+
+   `<div>خطوط: ${nwFa(work.features.length)} عارضه ← ${nwFa(G.edges.length)} تکه‌ی گرافی بین ${nwFa(G.nodes.length)} گره — طول کل ${nwLen(totLen)}</div>`+
+   `<div style="margin:4px 0"><b>رفع خطا قبل از تحلیل:</b><br>${fxTxt}</div>`+
+   `<div>شیرهای وصل‌شده به خط: <b>${nwFa(valves.length)}</b> از ${nwFa(VL.geo.features.length)} — منابع: <b>${nwFa(srcNodes.size)}</b> از ${nwFa(SR.geo.features.length)}${CN?` — علمک‌ها: <b>${nwFa(conns.length)}</b> از ${nwFa(Ctot)}`:''}</div>`+
+   (nb?`<div style="color:#c62828">● نقطه‌های دورتر از ${nwFa(tol)} متر از خط (در تحلیل نیستند): <b>${nwFa(nb)}</b> <button class="nwb" data-nw="bad">نمایش</button></div>`:'')+
+   (NET.baseOff.length?`<div style="color:#1e4fd8">● بخش‌هایی که از ابتدا به هیچ منبعی وصل نیستند: <b>${nwFa(NET.baseOff.length)}</b> تکه (${nwLen(offLen)}${CN?'، '+nwFa(offC)+' علمک':''}) — این بخش‌ها در نتیجه‌ی بستن شیر حساب نمی‌شوند. <button class="nwb" data-nw="off">نمایش</button></div>`:'')+
+   warn.map(w=>`<div style="color:#c62828">⚠ ${w}</div>`).join(''));
+  $('netWork').style.display=(valves.length&&srcNodes.size)?'':'none';
+  netTab(NET.tab)
+ }catch(e){info(`<div style="color:#c62828">خطا: ${esc(e.message||String(e))}</div>`)}
+ finally{$('netPrep').disabled=false}};
+$('netInfo').onclick=e=>{const b=e.target.closest('[data-nw]');if(b)netShow(b.dataset.nw)};
+function netMLS(idx){return{type:'MultiLineString',coordinates:idx.map(i=>{const e=NET.G.edges[i];return NET.parts[e.pi].c.slice(e.a,e.b+1)})}}
+function netFit(){try{const b=blBounds();if(b)map.fitBounds(b,{paddingTopLeft:[30,70],paddingBottomRight:[30,Math.round(innerHeight*.5)],maxZoom:19})}catch(e){}}
+function netShow(kind){
+ blClear();
+ if(kind==='fix')NET.fixPts.forEach(ll=>blPt(ll,'#ff6d00',11));
+ if(kind==='bad')NET.bad.slice(0,1500).forEach(x=>blPt(nwLL(x.ll),'#e53935',10));
+ if(kind==='off'&&NET.baseOff.length)blGeo(netMLS(NET.baseOff),'#2962ff');
+ netFit()}
+/* ---------- زبانه‌ها ---------- */
+$('netTabs').onclick=e=>{const b=e.target.closest('button');if(b)netTab(b.dataset.t)};
+function netTab(t){
+ NET.tab=t;NET.pick=null;sheetPeek('sNet',false);
+ $('netTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
+ $('netPClose').style.display=t==='close'?'':'none';$('netPRepair').style.display=t==='repair'?'':'none';
+ blClear();$('netRes').innerHTML='';
+ if(t==='close'&&NET.G)netAnalyze()}
+function netPick(m){
+ if(!NET.G)return toast('ابتدا «آماده‌سازی و بررسی شبکه» را بزنید');
+ NET.pick=m;sheetPeek('sNet',true);
+ toast(m==='v'?'روی شیر مورد نظر روی نقشه ضربه بزنید':'روی نقطه‌ی خط (محل تعمیر) روی نقشه ضربه بزنید',6000)}
+$('netPickV').onclick=()=>netPick('v');$('netPickR').onclick=()=>netPick('r');
+$('netAddV').onclick=()=>{
+ const v=NET.valves[+$('netVSel').value];if(!v)return;
+ NET.closed.set(v.node,v);netAnalyze()};
+$('netClr').onclick=()=>{NET.closed.clear();blClear();netAnalyze()};
+function netChips(){
+ const box=$('netChips');if(!box)return;
+ box.innerHTML=[...NET.closed.entries()].map(([n,v])=>`<span class="chip">🔒 ${esc(v.name)} <b data-x="${n}" style="cursor:pointer;padding:0 4px">✕</b></span>`).join('')}
+/* ---------- نتیجه‌ی بستن شیر ---------- */
+function netDiff(cur,cl){
+ const G=NET.G,r={offE:[],len:0,offV:[],offC:[]};
+ G.edges.forEach((e,i)=>{if(NET.base.on[i]&&!cur.on[i]){r.offE.push(i);r.len+=e.len}});
+ NET.valves.forEach(v=>{if(!cl.has(v.node)&&NET.base.vis[v.node]&&!cur.vis[v.node])r.offV.push(v)});
+ NET.conns.forEach(c=>{if(NET.base.on[c.edge]&&!cur.on[c.edge])r.offC.push(c)});
+ return r}
+const nwList=(arr,lim)=>arr.slice(0,lim||300).map(x=>`<button class="chip" data-z="${x.ll[1]},${x.ll[0]}">${esc(x.name)}</button>`).join('')+(arr.length>(lim||300)?` <span style="color:#666">و ${nwFa(arr.length-(lim||300))} مورد دیگر…</span>`:'');
+function netDraw(r,cl,skipEdges){
+ blClear();const G=NET.G;
+ const eo=skipEdges?r.offE.filter(i=>!skipEdges.has(i)):r.offE;
+ if(eo.length)blGeo(netMLS(eo),'#e53935');
+ r.offV.slice(0,1500).forEach(v=>blPt(nwLL(G.nodes[v.node].ll),'#ff6d00',10));
+ r.offC.slice(0,2500).forEach(c=>blPt(nwLL(c.ll),'#8e44ad',8))}
+function netAnalyze(){
+ const G=NET.G;if(!G)return;
+ blClear();netChips();
+ const cl=new Set(NET.closed.keys());
+ if(!cl.size){$('netRes').innerHTML='<span style="color:#666">شیری بسته نشده است. «لمس شیر روی نقشه» را بزنید یا شیر را از فهرست اضافه کنید.</span>';return}
+ const cur=nwRun(G,NET.srcNodes,cl),r=netDiff(cur,cl);
+ netDraw(r,cl);
+ NET.closed.forEach(v=>blPt(nwLL(G.nodes[v.node].ll),'#ffd600',15));
+ const hasC=NET.hasC;
+ let h=`<div><b>شیرهای بسته:</b> ${nwFa(cl.size)} <span style="color:#666;font-size:12px">(🟡 زرد چشمک‌زن)</span></div>`;
+ if(!r.offE.length&&!r.offV.length&&!r.offC.length)h+='<div style="color:#2e7d32;font-weight:700;margin-top:4px">✔ هیچ خط، شیر یا علمکی از سرویس خارج نمی‌شود.</div><div style="font-size:12px;color:#666">یا برای بخش‌های بعد از شیر مسیر جایگزین (حلقه) وجود دارد، یا بعد از شیر بخشی وجود ندارد.</div>';
+ else h+=`<div style="margin-top:4px"><span style="color:#e53935">━</span> خط خارج از سرویس: <b>${nwLen(r.len)}</b> <span style="color:#666">(${nwFa(r.offE.length)} تکه)</span></div>`+
+  `<div><span style="color:#ff6d00">●</span> شیر خارج از سرویس: <b>${nwFa(r.offV.length)}</b></div>`+
+  (hasC?`<div><span style="color:#8e44ad">●</span> علمک خارج از سرویس: <b>${nwFa(r.offC.length)}</b></div>`:'')+
+  (r.offV.length?`<details><summary>فهرست شیرها</summary><div>${nwList(r.offV)}</div></details>`:'')+
+  (r.offC.length?`<details><summary>فهرست علمک‌ها</summary><div>${nwList(r.offC)}</div></details>`:'');
+ $('netRes').innerHTML=h;netFit()}
+/* ---------- تعمیر خط: کدام شیرها باید بسته شوند ---------- */
+function netRepair(near,p){
+ const G=NET.G,e0=NET.parts[near.pi].seg[near.i];
+ if(e0<0||e0===undefined)return toast('این نقطه روی خط شبکه نیست');
+ const iso=nwIsolate(G,e0,NET.valveNodes),cur=nwRun(G,NET.srcNodes,iso.bound),r=netDiff(cur,iso.bound);
+ let rl=0;iso.edges.forEach(i=>{rl+=G.edges[i].len});
+ const rc=NET.conns.filter(c=>iso.edges.has(c.edge));
+ const srcIn=[...NET.srcNodes].some(s=>iso.nodes.has(s));
+ const xE=r.offE.filter(i=>!iso.edges.has(i));let xl=0;xE.forEach(i=>{xl+=G.edges[i].len});
+ const xC=r.offC.filter(c=>!iso.edges.has(c.edge));
+ blClear();
+ if(xE.length)blGeo(netMLS(xE),'#e53935');
+ blGeo(netMLS([...iso.edges]),'#ff6d00');
+ r.offV.slice(0,1500).forEach(v=>blPt(nwLL(G.nodes[v.node].ll),'#ff6d00',8));
+ xC.slice(0,2500).forEach(c=>blPt(nwLL(c.ll),'#8e44ad',8));
+ rc.slice(0,2500).forEach(c=>blPt(nwLL(c.ll),'#8e44ad',8));
+ blPt(nwLL(p),'#2962ff',9);
+ const bl=[...iso.bound].map(n=>{const vs=NET.valves.filter(v=>v.node===n);return{n,ll:G.nodes[n].ll,name:vs[0]?vs[0].name+(vs.length>1?` (+${nwFa(vs.length-1)})`:''):'شیر'}}).sort((a,b)=>fxD(a.ll,p)-fxD(b.ll,p));
+ bl.slice(0,300).forEach((b,i)=>{const m=blPt(nwLL(b.ll),'#ffd600',15);if(m)m.bindTooltip(String(i+1),{permanent:true,direction:'center',className:'nwnum',opacity:1})});
+ NET.rep={bound:bl.map(b=>b.n)};
+ let h='';
+ if(!bl.length)h+='<div style="color:#c62828;font-weight:700">⚠ در این بخش از شبکه هیچ شیری وجود ندارد؛ با شیرهای این شبکه نمی‌توان محل را جدا کرد.</div>';
+ else h+=`<div><b>برای تعمیر این نقطه باید ${nwFa(bl.length)} شیر بسته شود</b> <span style="color:#666;font-size:12px">(🟡 شماره‌دار چشمک‌زن؛ به ترتیب نزدیکی)</span></div><div>${bl.map((b,i)=>`<button class="chip" data-z="${b.ll[1]},${b.ll[0]}">${nwFa(i+1)}. ${esc(b.name)}</button>`).join('')}</div>`;
+ if(srcIn)h+='<div style="color:#c62828;margin-top:4px">⚠ یک منبع (ایستگاه / ورودی) داخل همین بخش است؛ با بستن شیرهای بالا آن منبع هم از شبکه جدا نمی‌شود و جداسازی کامل نیست.</div>';
+ h+=`<div style="margin-top:6px"><span style="color:#ff6d00">━</span> بخش جداشده (محل تعمیر): <b>${nwLen(rl)}</b> <span style="color:#666">(${nwFa(iso.edges.size)} تکه)</span>`+(NET.hasC?` — <span style="color:#8e44ad">●</span> علمک داخل بخش: <b>${nwFa(rc.length)}</b>`:'')+'</div>';
+ if(xE.length||r.offV.length||xC.length)h+=`<div><span style="color:#e53935">━</span> پایین‌دستِ بدون مسیر جایگزین (اضافه بر بخش جداشده): <b>${nwLen(xl)}</b>${r.offV.length?` — شیر: <b>${nwFa(r.offV.length)}</b>`:''}${NET.hasC?` — علمک: <b>${nwFa(xC.length)}</b>`:''}</div>`;
+ else if(bl.length)h+='<div style="color:#2e7d32">✔ جز همین بخش، جای دیگری قطع نمی‌شود.</div>';
+ if(bl.length)h+='<div class="row"><button class="btn g" data-apply="1">اعمال این شیرها در «بستن شیر»</button></div>';
+ $('netRes').innerHTML=h;netFit()}
+/* ---------- لمس نقشه / کلیک‌های نتیجه ---------- */
+map.on('click',e=>{
+ if(!NET.pick||!NET.G)return;
+ const mode=NET.pick,p=[e.latlng.lng,e.latlng.lat];
+ const tolM=Math.max(1,40075016.686*Math.cos(e.latlng.lat*Math.PI/180)/(256*Math.pow(2,map.getZoom()))*28);
+ map.closePopup();
+ if(mode==='v'){
+  let best=null;NET.valves.forEach(v=>{const d=fxD(p,v.ll);if(d<=tolM&&(!best||d<best.d))best={v,d}});
+  if(!best)return toast('نزدیک نقطه‌ی لمس‌شده شیری نیست؛ دوباره لمس کنید');
+  NET.pick=null;sheetPeek('sNet',false);
+  if(NET.closed.has(best.v.node))NET.closed.delete(best.v.node);else NET.closed.set(best.v.node,best.v);
+  netAnalyze()}
+ else{
+  const n=nwNear(NET.ix,p,tolM);
+  if(!n)return toast('نزدیک نقطه‌ی لمس‌شده خطی نیست؛ دوباره لمس کنید');
+  NET.pick=null;sheetPeek('sNet',false);netRepair(n,p)}});
+$('netRes').onclick=e=>{
+ const z=e.target.closest('[data-z]');
+ if(z){const [la,ln]=z.dataset.z.split(',').map(Number);map.fitBounds(L.latLngBounds([[la,ln],[la,ln]]),{paddingTopLeft:[30,70],paddingBottomRight:[30,Math.round(innerHeight*.5)],maxZoom:19});return}
+ const x=e.target.closest('[data-x]');
+ if(x){NET.closed.delete(+x.dataset.x);netAnalyze();return}
+ if(e.target.closest('[data-apply]')&&NET.rep){
+  NET.closed.clear();NET.rep.bound.forEach(n=>{const v=NET.valves.find(v=>v.node===n);if(v)NET.closed.set(n,v)});
+  netTab('close')}};
+$('netChips').onclick=e=>{const x=e.target.closest('[data-x]');if(x){NET.closed.delete(+x.dataset.x);netAnalyze()}};
+{const sn=$('sNet');new MutationObserver(()=>{
+  if(!sn.classList.contains('show')){NET.pick=null;blClear()}
+  else if(NET.pick&&!sn.classList.contains('peek'))NET.pick=null}).observe(sn,{attributes:true,attributeFilter:['class']})}
+$('bNet').onclick=()=>openSheet('sNet');
+/*NW-UI-END*/
+
+
 /* ---------- Menu icons + "More" panel ---------- */
 const UI_IC={
  bL:'<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16 9 5 9-5"/>',
@@ -5008,6 +5456,7 @@ const UI_IC={
  bG:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
  bR:'<path d="m3 17 14-14 4 4L7 21l-4-4Z"/><path d="m8 12 2 2M11 9l2 2M14 6l2 2"/>',
  bE:'<path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>',
+ bNet:'<circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="19" r="2"/><path d="M7 6h10M6.2 7.8l4.6 9.4M17.8 7.8l-4.6 9.4"/><path d="M10.5 11.5l3 0" stroke-width="3"/>',
  bFx:'<path d="M14.7 6.3a4 4 0 0 0 5 5L21 12.6 12.6 21a2.1 2.1 0 0 1-3-3L18 9.6"/><path d="M14.7 6.3 11 10"/><path d="M5 5l3 3M3 9l3-3M9 3 6 6"/>',
  bS:'<path d="M5 3h11l3 3v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>',
  bB:'<ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v6c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8v-6"/><path d="M4 11.5v6c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8v-6"/>',
@@ -5015,20 +5464,52 @@ const UI_IC={
  bReport:'<path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-7"/>',
  bGd:'<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2V5Z"/><path d="M4 20a2 2 0 0 1 2-2h13v3H6a2 2 0 0 1-2-1Z"/><path d="M9 8h6M9 11.5h4"/>',
   bSet:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>'};
-const UI_LB={bL:'لایه‌ها',bMk:'نشانگر',bI:'شناسایی',bT:'برداشت مسیر',bMore:'سایر',bF:'باز کردن فایل',bG:'مختصات',bR:'خط‌کش',bE:'ویرایش',bFx:'اصلاح عوارض',bS:'ذخیره',bB:'پشتیبان',bPx:'هشدار نزدیکی',bSet:'تنظیمات',bGd:'راهنمای سامانه',bReport:'گزارش'};
+const UI_LB={bL:'لایه‌ها',bMk:'نشانگر',bI:'شناسایی',bT:'برداشت مسیر',bMore:'سایر',bF:'باز کردن فایل',bG:'مختصات',bR:'خط‌کش',bE:'ویرایش',bFx:'اصلاح عوارض',bNet:'تحلیل شبکه',bS:'ذخیره',bB:'پشتیبان',bPx:'هشدار نزدیکی',bSet:'تنظیمات',bGd:'راهنمای سامانه',bReport:'گزارش'};
 function uiBuild(){
  const grid=$('moreGrid'),bar=$('bar');
  Object.keys(UI_LB).forEach(id=>{
   const b=$(id);if(!b)return;
   b.innerHTML=`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${UI_IC[id]}</svg><span>${UI_LB[id]}</span>`});
- ['bR','bE','bFx','bS','bB','bPx','bReport','bSet','bGd'].forEach(id=>{const b=$(id);if(b){b.classList.add('tile');grid.appendChild(b)}});
+ ['bR','bE','bFx','bNet','bS','bB','bPx','bReport','bSet','bGd'].forEach(id=>{const b=$(id);if(b){b.classList.add('tile');grid.appendChild(b)}});
  ['bL','bMk','bI','bT'].forEach(id=>bar.appendChild($(id)));
  bar.appendChild($('bMore'))}
-const APP_VER='1.05.63'; try{localStorage.removeItem('webgis_geo')}catch(e){} /* major.minor.counter — the last number grows by 1 with every change */
+const APP_VER='1.05.66'; try{localStorage.removeItem('webgis_geo')}catch(e){} /* major.minor.counter — the last number grows by 1 with every change */
 $('verLbl').textContent='ژئونگار — نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 $('bMore').onclick=()=>openSheet('sMore');
 $('bFx').onclick=()=>openSheet('sFix');$('bReport').onclick=()=>openSheet('sReport');$('bPx').onclick=()=>openSheet('sPrx');$('bSet').onclick=()=>openSheet('sSet');$('bGd').onclick=()=>openSheet('sGuide');
 uiBuild();
+
+/* ---------- v1.05.65: آیکون برای همه‌ی زبانه‌ها، عنوان کادرها و بخش‌های تنظیمات ---------- */
+const UI_IC2={
+ count:'<path d="M4 8l8-5 8 5v8l-8 5-8-5Z"/><circle cx="10" cy="11" r=".9" fill="currentColor"/><circle cx="14" cy="13" r=".9" fill="currentColor"/><circle cx="12" cy="9" r=".9" fill="currentColor"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+ route:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>',
+ magnet:'<path d="M6 3v8a6 6 0 0 0 12 0V3h-4v8a2 2 0 0 1-4 0V3Z"/><path d="M6 7h4M14 7h4"/>',
+ base:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/>',
+ work:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 12h7M8.5 16h5"/>',
+ offline:'<path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/>',
+ table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>',
+ shield:'<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>',
+ target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+ calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>',
+ ptr:'<circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="12" r="9" stroke-dasharray="2 3"/>',
+ ln:'<circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M6.5 16.5 17.5 7.5"/>',
+ pg:'<path d="M12 3 21 9.5 17.5 20h-11L3 9.5 12 3Z"/>',
+ attr:'<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
+ join:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ nav:'<path d="m3 11 18-8-8 18-2-8-8-2Z"/>',
+ export:'<path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>',
+ palette:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" fill-opacity=".3"/>'};
+const icoSvg=(k,c)=>{const p=UI_IC2[k]||UI_IC[k];return p?`<svg class="ic${c?' '+c:''}" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`:''};
+const SH_IC={sLayers:'bL',sCount:'count',sId:'bI',sMark:'bMk',sRule:'bR',sSave:'bS',sSearch:'search',sOffline:'offline',sBase:'base',sSnap:'magnet',sEdit:'bE',sRoute:'route',sMore:'bMore',sGuide:'bGd',sSec:'shield',sReport:'bReport',sTbl:'table',sPrx:'bPx',sFix:'bFx',sNet:'bNet',sSet:'bSet',sTrack:'bT',sWork:'work',sBackup:'bB'};
+const TAB_IC={idTab:{id:'target',sel:'calc'},idTool:{point:'ptr',line:'ln',poly:'pg'},slTool:{attr:'attr',loc:'bMk',join:'join'},mkType:{pt:'bMk',ln:'ln',pg:'pg'},srTabs:{sr:'search',go:'nav'},rpTabs:{chart:'bReport',table:'table',out:'export'}};
+const SET_IC={'ظاهر':'palette','عمومی':'bSet','مسیریابی و ترافیک':'route','برداشت مسیر':'bT','اصلاح عوارض':'bFx','هشدار نزدیکی':'bPx'};
+function tabIcons(){
+ Object.keys(TAB_IC).forEach(id=>{const g=$(id);if(!g)return;
+  g.querySelectorAll('button').forEach(b=>{if(b.querySelector('.ic'))return;const k=TAB_IC[id][b.dataset.p||b.dataset.t];if(!k)return;
+   const txt=b.textContent.replace(/^[^\p{L}\p{N}]+/u,'').trim();b.innerHTML=icoSvg(k)+'<span>'+txt+'</span>'})});
+ document.querySelectorAll('.setsec').forEach(e=>{if(e.querySelector('.ic'))return;const k=SET_IC[e.textContent.trim()];if(k)e.insertAdjacentHTML('afterbegin',icoSvg(k))})}
+tabIcons();
 
 
 /* ---------- Reports: charts, dynamic table, calculated fields, XLSX and A4 print ---------- */
@@ -5686,7 +6167,7 @@ addEventListener('popstate',()=>{
  if(hs.ign>0){hs.ign--;return}
  const n=hs.stk.pop();
  if(n==='pv')pvHide();else if(n==='pk')pickEnd(false);else if(n==='idpk')idPkEnd(false);else if(n==='mkpk')mkPickCancelDo();else if(n==='nav')navBack()});
-const NAVP={},NAV_PD={sBase:'sLayers',sOffline:'sLayers',sFix:'sMore',sSet:'sMore',sBackup:'sMore',sSave:'sMore',sEdit:'sMore',sRule:'sMore',sPrx:'sMore',sGuide:'sMore',sSnap:'sEdit',sTbl:'sLayers',sSec:'sMore'};
+const NAVP={},NAV_PD={sBase:'sLayers',sOffline:'sLayers',sFix:'sMore',sSet:'sMore',sBackup:'sMore',sSave:'sMore',sEdit:'sMore',sRule:'sMore',sPrx:'sMore',sGuide:'sMore',sSnap:'sEdit',sTbl:'sLayers',sSec:'sMore',sNet:'sMore'};
 const PAGES=['sSec','sTbl','sGuide','sSet','sLayers','sBackup','sSave','sBase','sOffline','sFix','sSnap','sSearch','sWork'];
 const SH_TITLE={sRule:'خط‌کش',sEdit:'ویرایش عوارض',sMore:'سایر'};
 const ARROW='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>';
@@ -5707,7 +6188,7 @@ sheets.forEach(id=>{
  el.classList.add(PAGES.includes(id)?'page':'panel');
  const hd=document.createElement('div');hd.className='shd';
  hd.innerHTML='<button type="button" class="back" aria-label="برگشت">'+ARROW+'</button><span class="ttl"></span>';
- hd.querySelector('.ttl').textContent=SH_TITLE[id]||t;
+ hd.querySelector('.ttl').textContent=SH_TITLE[id]||t;hd.querySelector('.ttl').insertAdjacentHTML('afterbegin',icoSvg(SH_IC[id]));
  hd.querySelector('.back').onclick=()=>navBack();
  if(h3)h3.remove();
  el.insertBefore(hd,el.firstChild)});
@@ -5717,7 +6198,7 @@ sheets.forEach(id=>{
 function sheetPeek(id,on){const el=$(id);el.classList.toggle('peek',on);el.style.transform='';el.style.transition=''}
 sheets.forEach(id=>{
  const el=$(id),hd=el.querySelector(':scope>.shd'),gh=document.createElement('div');
- gh.className='gh';gh.innerHTML='<i></i>';gh.setAttribute('role','button');gh.setAttribute('aria-label','کشیدن برای مخفی یا نمایش کادر');
+ gh.className='gh';gh.innerHTML='<i></i>';gh.setAttribute('role','button');gh.setAttribute('aria-label','لمس یا کشیدن برای مخفی یا نمایش کادر');
  hd.insertBefore(gh,hd.firstChild);
  let y0=null,dy=0,moved=false;
  gh.addEventListener('pointerdown',e=>{y0=e.clientY;dy=0;moved=false;try{gh.setPointerCapture(e.pointerId)}catch(_){}el.style.transition='none'});
@@ -5727,8 +6208,8 @@ sheets.forEach(id=>{
  const end=()=>{
   if(y0===null)return;y0=null;
   if(el.classList.contains('peek')){if(!moved||dy<-30)sheetPeek(id,false);return}
-  if(dy>70)sheetPeek(id,true);
-  else{el.style.transition='transform .18s';el.style.transform=''}};
+   if(!moved||dy>70){el.style.transition='';sheetPeek(id,true)} /* ضربه یا کشیدن به پایین ← نوار پایین صفحه */
+   else{el.style.transition='transform .18s';el.style.transform=''}};
  gh.addEventListener('pointerup',end);gh.addEventListener('pointercancel',end)});
 {const mo2=new MutationObserver(ms=>ms.forEach(m=>{const el=m.target;if(!el.classList.contains('show')&&el.classList.contains('peek')){el.classList.remove('peek');el.style.transform='';el.style.transition=''}}));
  sheets.forEach(s=>mo2.observe($(s),{attributes:true,attributeFilter:['class']}))}
