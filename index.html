@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#087fbd">
 <script>try{var __t=JSON.parse(localStorage.getItem("webgis_settings")||"{}").theme,__h=new Date().getHours();document.documentElement.dataset.theme=(__t==="dark"||(__t==="auto"&&(__h<6||__h>=18)))?"dark":"light"}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.62">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.62">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.62">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.63">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.63">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.63">
 <link rel="stylesheet" href="lib/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'">
 <style>
 :root{--bg:#f4f6f3;--fg:#17261f;--pri:#1f6f5c;--pri2:#e8f1ee;--bd:#cfd9d3}
@@ -456,6 +456,53 @@ html[data-theme=dark] #gnGate input[type=text],html[data-theme=dark] #gnGate inp
 @media(min-width:700px){.report-sheet{left:50%;right:auto;transform:translateX(-50%);width:min(760px,94vw);max-height:80vh;bottom:70px;border-radius:16px}}
 @media print{.rep-table-wrap{max-height:none;overflow:visible}.rep-table th{position:static}}
 
+.coldel-grid{max-height:min(46vh,420px)!important}
+.colpanel{border:1px solid var(--bd);border-radius:12px;padding:8px 10px!important;margin:8px 0;background:var(--pri2)}
+.colpanel .rp-in,#atDelP .rp-in{margin:6px 0}
+#atDelP:not([hidden]){border:1px solid var(--bd);border-radius:12px;padding:8px 10px;margin:8px 0;background:var(--pri2)}
+/* ===== v1.05.63: چیدمان ویندوز / دسکتاپ — کادرهای شناور، بدون تو‌در‌تو شدن و با دکمه‌ها و شبکه‌های متناسب ===== */
+@media(min-width:720px){
+ /* نوار پایین: جمع‌وجور و وسط‌چین (به‌جای کشیده شدن در تمام عرض مانیتور) */
+ #bar{left:0;right:0;margin:0 auto;width:min(720px,100%);border-radius:16px 16px 0 0}
+ /* کادرهای پایین‌آمدنی (پنل‌ها): کارت شناور وسط‌چین؛ پدینگ ثابت (پدینگ درصدی قبلی نسبت به عرض صفحه حساب می‌شد و محتوا را فشرده می‌کرد) */
+ .sheet.panel:not(.peek){left:0!important;right:0!important;margin-left:auto!important;margin-right:auto!important;width:min(760px,calc(100% - 32px));
+  padding:6px 22px 16px!important;border-radius:16px;box-shadow:0 10px 36px rgba(0,0,0,.30);max-height:calc(100% - 140px);bottom:calc(env(safe-area-inset-bottom,0px) + 78px)}
+ .sheet.panel.report-sheet:not(.peek){width:min(1060px,calc(100% - 32px));max-height:calc(100% - 140px);left:0!important;right:0!important;bottom:calc(env(safe-area-inset-bottom,0px) + 78px);transform:none}
+ .sheet.panel.peek{width:min(760px,calc(100% - 32px));margin-left:auto!important;margin-right:auto!important}
+ /* صفحه‌های بزرگ (لایه‌ها، تنظیمات، جدول، پشتیبان‌گیری ...): کارت وسط‌چین با سایه، نه تمام‌صفحه */
+ .sheet.page:not(.peek){top:24px!important;bottom:auto!important;max-height:calc(100% - 48px)!important;left:0!important;right:0!important;margin:0 auto!important;width:min(920px,calc(100% - 40px));height:auto!important;
+  border-radius:16px!important;box-shadow:0 14px 50px rgba(0,0,0,.42)!important;padding:0 0 22px!important}
+ #sTbl.sheet.page:not(.peek),#sGuide.sheet.page:not(.peek){width:min(1280px,calc(100% - 40px));bottom:24px!important;max-height:none!important}
+ .sheet.page .shd{border-radius:16px 16px 0 0;padding-left:22px!important;padding-right:22px!important}
+ .sheet.page>:not(.shd){margin-left:22px!important;margin-right:22px!important;max-width:none!important}
+ #sGuide>iframe{margin:0!important;max-width:none!important}
+ #sTbl .atw{max-height:calc(100vh - 230px);max-height:calc(100dvh - 230px)}
+ /* شبکه‌ی «سایر» و کادرهای گزارش در عرض بیشتر */
+ #moreGrid{grid-template-columns:repeat(6,1fr)!important}
+ #moreGrid .tile{min-height:78px}
+ .report-sheet .rp-checks{grid-template-columns:repeat(3,minmax(0,1fr));max-height:240px}
+ .report-sheet .rp-types{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .report-sheet .rep-chart-wrap{height:340px}
+ .report-sheet .rep-table-wrap{max-height:380px}
+ .report-sheet .seg{flex-wrap:nowrap}
+ .report-sheet .rp-grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #sReport .rep-columns{max-height:200px}
+ /* دکمه‌های ردیفی در کادرهای عریض: هم‌اندازه و بدون کشیدگی بیش از حد */
+ .sheet .row.bmix>.btn,.sheet .row.bmix>.icb{flex:0 1 auto;min-width:130px}
+ .bgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.bgrid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sheet .btn:hover,.sheet .icb:hover,.sheet .seg button:hover{filter:brightness(.96);cursor:pointer}
+}
+@media(min-width:1200px){
+ .sheet.page:not(.peek){width:min(980px,calc(100% - 64px))}
+ .sheet.panel:not(.peek){width:min(820px,calc(100% - 64px))}
+ .sheet.panel.report-sheet:not(.peek){width:min(1120px,calc(100% - 64px))}
+}
+@media(min-width:720px) and (max-height:620px){
+ .sheet.page:not(.peek){top:8px!important;max-height:calc(100% - 16px)!important}
+ #sTbl.sheet.page:not(.peek),#sGuide.sheet.page:not(.peek){bottom:8px!important}
+ .sheet.panel:not(.peek){max-height:calc(100% - 110px)}
+}
+
 </style>
 <script>
 /* v22: promise-based confirm dialog (replaces native confirm: no site title, Persian buttons) */
@@ -475,7 +522,7 @@ return new Promise(function(r){res=r})}})();
 <div id="gnGate" role="dialog" aria-modal="true" aria-label="ورود به ژئونگار"><div id="gnCard"></div></div>
 <div id="startupSplash" role="status" aria-label="در حال آماده‌سازی ژئونگار">
  <div id="startupBrand">ژئونگار</div>
- <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=1.05.62" alt="نشان ژئونگار"></div>
+ <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=1.05.63" alt="نشان ژئونگار"></div>
  <div id="startupCaption">سامانه اطلاعات مکانی</div>
 </div>
 
@@ -607,20 +654,13 @@ return new Promise(function(r){res=r})}})();
 <div style="position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);left:0;right:0;display:flex;gap:10px;justify-content:center"><label class="btn g">از عکس<input type="file" id="scanF" accept="image/*" hidden></label><button class="btn r" id="scanX">بستن</button></div></div>
 
 <div id="sSearch" class="sheet"><h3>جستجو و مختصات</h3>
-<div class="seg" id="srTabs"><button data-p="sr" class="on">جستجو در لایه‌ها</button><button data-p="ad">نشانی و مکان</button><button data-p="go">مختصات و ناوبری</button></div>
+<div class="seg" id="srTabs"><button data-p="sr" class="on">جستجو در لایه‌ها</button><button data-p="go">مختصات و ناوبری</button></div>
 <div id="srPane">
 <div class="row"><select id="sLay" style="direction:rtl"></select></div>
 <div class="row"><select id="sCol" style="direction:rtl"></select><select id="sMode" style="direction:rtl"><option value="c">شامل (Contains)</option><option value="e">دقیقاً برابر</option><option value="s">شروع با</option></select></div>
 <div class="row"><input type="text" id="sQ" placeholder="متن یا شماره..." style="direction:rtl"><button class="btn" id="sDo">جستجو</button><button class="btn g" id="sScanBtn">اسکن</button><button class="btn r" id="sClr">پاک کردن</button></div>
 <div id="sScanned" style="display:none"></div>
 <div id="sInfo" style="font-size:12px;color:#666;margin-bottom:4px"></div><div id="sRes"></div></div>
-<div id="adPane" style="display:none">
-<div class="row"><input type="search" id="adQ" placeholder="مثلاً: خیابان نامجو رشت — یا مختصات: 37.28, 49.58" enterkeyhint="search" style="flex:1;min-width:0;padding:10px;border:1px solid var(--bd);border-radius:10px;font:inherit;background:var(--sf);color:var(--fg)"><button class="btn" id="adGo">جستجو</button></div>
-<div id="adSt" style="font-size:12px;color:var(--mt);margin:4px 0"></div>
-<div id="adRes"></div>
-<div class="row"><button class="btn g" id="adClr" style="font-size:12px">پاک کردن علامت‌های نقشه</button></div>
-<div style="font-size:11px;color:var(--mt);margin-top:6px">جستجو در نشانی‌ها و مکان‌های ایران (با تمرکز بر گیلان در حالت پیش‌فرض) با داده‌ی © OpenStreetMap contributors؛ نیازمند اینترنت است. برای رعایت قوانین سرویس، جستجو فقط با زدن دکمه (نه هنگام تایپ) انجام می‌شود. تمرکز جستجو در «تنظیمات» قابل تغییر است.</div>
-</div>
 <div id="goPane" style="display:none">
 <div class="row"><select id="fmt"><option value="ll">طول/عرض (درجه)</option><option value="utm">UTM زون 39N (گیلان)</option></select></div>
 <div class="row" id="inLL"><input type="number" id="iLat" step="any" placeholder="عرض مثلاً 37.28"><input type="number" id="iLon" step="any" placeholder="طول مثلاً 49.58"></div>
@@ -751,6 +791,8 @@ return new Promise(function(r){res=r})}})();
 <div id="sTbl" class="sheet"><h3>جدول مشخصات</h3>
 <div class="row" style="align-items:center;margin-top:8px"><select id="atQc" style="max-width:42%"></select><input type="search" id="atQ" placeholder="متن جستجو ..." style="flex:1;min-width:120px"><span id="atInfo" style="font-size:12px;color:var(--mt,#555)"></span></div>
 <div class="row" id="atAct" hidden style="margin-top:6px"><button type="button" class="btn" id="atAdd">➕ افزودن به لایه‌ها</button><button type="button" class="btn g" id="atRej">رد کردن</button></div>
+<div class="row" id="atDelRow" style="margin-top:6px"><button type="button" class="btn g" id="atDelCol">🗑 حذف ستون</button></div>
+<div class="sympanel" id="atDelP" hidden></div>
 <div class="atw" id="atW"></div>
 <div class="row" id="atPg" style="justify-content:center;align-items:center;margin-top:8px"><button type="button" class="btn g" id="atPrev">قبلی</button><span id="atPn" style="font-size:13px"></span><button type="button" class="btn g" id="atNext">بعدی</button></div></div>
 
@@ -779,10 +821,7 @@ return new Promise(function(r){res=r})}})();
 <div class="setsec">عمومی</div>
 <label>نام یا کد ثبت‌کننده (روی هر عارضه ثبت می‌شود)<input type="text" data-k="user"></label>
 <label>ضربه روی نقشه (نمایش و کپی مختصات)<select data-k="cp"><option value="ll">کپی: عرض, طول (استاندارد)</option><option value="xy">کپی: طول, عرض</option><option value="url">کپی: لینک Google Maps</option><option value="none">بدون عملیات (ضربه کاری انجام ندهد)</option></select></label>
-<label>تمرکز جستجوی نشانی<select data-k="geoBias"><option value="gilan">گیلان (اول داخل گیلان، اگر نبود کل ایران)</option><option value="view">اطراف نمای فعلی نقشه</option><option value="iran">کل ایران</option></select></label>
-<label><input type="checkbox" data-k="geoTap"> نمایش نشانی با لمس نقشه و با وارد کردن مختصات (نیازمند اینترنت)</label>
 
-<label>نشانی سرویس نشانی‌یابی (اختیاری؛ سازگار با Nominatim و فقط https)<input type="text" data-k="geoUrl" dir="ltr" placeholder="https://nominatim.openstreetmap.org"></label>
 <div class="setsec">مسیریابی و ترافیک</div>
 <label>سرویس مسیریابی آنلاین (حالت خودرو)<select data-k="rtProv"><option value="osrm">OSRM — رایگان، بدون ترافیک</option><option value="neshan">نشان — با ترافیک زنده (نیازمند کلید)</option></select></label>
 <label>کلید API نشان (Api-Key)<input type="text" id="rtKey" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="service.xxxxxxxx"></label>
@@ -863,7 +902,7 @@ return new Promise(function(r){res=r})}})();
 <button id="bW">ثبت کار</button>
 <button id="bReport" style="display:none"></button>
 </div>
-<input type="file" id="file" accept=".geojson,.json,.kml,.kmz,.gpx,.gpkg,.shp,.dbf,.prj,.cpg,.zip,application/zip,.csv,.tsv,.txt,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/geopackage+sqlite3,application/octet-stream" multiple hidden>
+<input type="file" id="file" accept=".geojson,.json,.kml,.kmz,.gpx,.gpkg,.shp,.dbf,.prj,.cpg,.zip,.jpg,.jpeg,.png,.webp,.heic,.heif,image/jpeg,image/png,image/webp,application/zip,.csv,.tsv,.txt,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/geopackage+sqlite3,application/octet-stream" multiple hidden>
 
 <script src="lib/leaflet.min.js"></script>
 <script>window.L||document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"><\/script>')</script>
@@ -1167,7 +1206,7 @@ $('bS').onclick=()=>openSheet('sSave');
 $('bE').onclick=()=>openSheet('sEdit');
 $('bB').onclick=()=>openSheet('sBackup');
 $('tSearch').onclick=()=>{srTab('sr');openSheet('sSearch')};
-function srTab(p){$('srPane').style.display=p==='sr'?'':'none';$('adPane').style.display=p==='ad'?'':'none';$('goPane').style.display=p==='go'?'':'none';document.querySelectorAll('#srTabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p))}
+function srTab(p){$('srPane').style.display=p==='sr'?'':'none';$('goPane').style.display=p==='go'?'':'none';document.querySelectorAll('#srTabs button').forEach(b=>b.classList.toggle('on',b.dataset.p===p))}
 $('srTabs').onclick=e=>{const b=e.target.closest('button');if(b)srTab(b.dataset.p)};
 $('sScanBtn').onclick=()=>startScan();
 
@@ -1192,84 +1231,8 @@ $('bM').onclick=ev=>{if(ev&&ev.preventDefault)ev.preventDefault();
 
 
 /* ---------- Go to / navigation ---------- */
-/* ---------- Address search + reverse geocoding (OpenStreetMap Nominatim; needs internet, throttled to 1 request/s, cached) ---------- */
-const GEO_BASE='https://nominatim.openstreetmap.org',GILAN={w:48.45,e:50.65,s:36.55,n:38.60};
-const geoBase=()=>{const u=String((typeof S!=='undefined'&&S.geoUrl)||'').trim().replace(/\/+$/,'');return /^https:\/\/[^\s]+$/.test(u)?u:GEO_BASE};
-const geoNorm=q=>String(q||'').replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[\u200c\u200f\u200e]/g,' ').replace(/\s+/g,' ').trim();
-/* "37.28, 49.58" (lat,lon in any order for Iran) -> {lat,lon} | null */
-function geoCoords(q){
- const m=/^\s*(-?\d{1,3}(?:[.,٫]\d+)?)\s*[,،;\s]\s*(-?\d{1,3}(?:[.,٫]\d+)?)\s*$/.exec(geoNorm(q).replace(/٫/g,'.'));
- if(!m)return null;
- let a=parseFloat(m[1].replace(',','.')),b=parseFloat(m[2].replace(',','.'));
- if(!isFinite(a)||!isFinite(b))return null;
- if(a>=44&&a<=64&&b>=24&&b<=40){const t=a;a=b;b=t}
- return Math.abs(a)<=90&&Math.abs(b)<=180?{lat:a,lon:b}:null}
-const GEO_T={highway:{motorway:'آزادراه',trunk:'بزرگراه',primary:'خیابان اصلی',secondary:'خیابان',tertiary:'خیابان',residential:'خیابان / کوچه',service:'راه فرعی',living_street:'کوچه',pedestrian:'گذر پیاده',footway:'مسیر پیاده',path:'مسیر',track:'جاده خاکی',unclassified:'جاده',road:'جاده',bus_stop:'ایستگاه اتوبوس'},
- place:{city:'شهر',town:'شهر',village:'روستا',hamlet:'آبادی',suburb:'محله',neighbourhood:'محله',quarter:'محله',square:'میدان',island:'جزیره',county:'شهرستان',state:'استان',region:'منطقه',locality:'محل',isolated_dwelling:'خانه'},
- boundary:{administrative:'محدوده اداری'},waterway:{river:'رودخانه',stream:'آبراه',canal:'کانال',drain:'زهکش'},natural:{water:'آب',wood:'جنگل',beach:'ساحل',peak:'قله',bay:'خلیج'},
- railway:{station:'ایستگاه راه‌آهن',rail:'راه‌آهن'},amenity:{hospital:'بیمارستان',school:'مدرسه',university:'دانشگاه',bank:'بانک',pharmacy:'داروخانه',fuel:'پمپ بنزین',restaurant:'رستوران',mosque:'مسجد',police:'پلیس',fire_station:'آتش‌نشانی',parking:'پارکینگ'},
- building:{},landuse:{},shop:{},tourism:{}};
-const GEO_CAT={building:'ساختمان',landuse:'کاربری زمین',shop:'فروشگاه',tourism:'گردشگری',amenity:'مکان',leisure:'تفریحی',man_made:'سازه',office:'اداره',aeroway:'فرودگاه',place:'مکان',highway:'راه'};
-const geoType=r=>{const c=r.category||r.class,t=r.type;return(GEO_T[c]&&GEO_T[c][t])||GEO_CAT[c]||t||''};
-function geoShort(a){a=a||{};return[a.road||a.pedestrian||a.footway,a.neighbourhood||a.suburb||a.quarter,a.village||a.town||a.city||a.county,a.state].filter((x,i,l)=>x&&l.indexOf(x)===i).join('، ')}
-function geoItem(r){
- const a=r.address||{},nm=(r.name&&String(r.name).trim())||a.road||a.pedestrian||a.neighbourhood||a.suburb||a.village||a.town||a.city||String(r.display_name||'').split(',')[0]||'—';
- const bb=Array.isArray(r.boundingbox)?r.boundingbox.map(Number):null;
- return{name:nm,type:geoType(r),addr:geoShort(a)||r.display_name||'',lat:+r.lat,lon:+r.lon,bbox:bb&&bb.every(isFinite)?[[bb[0],bb[2]],[bb[1],bb[3]]]:null,geom:r.geojson&&r.geojson.type&&r.geojson.type!=='Point'?r.geojson:null}}
-/* --- tiny LRU cache in localStorage (search 40 entries, reverse 120) --- */
-function geoCache(kind,key,val){
- let o;try{o=JSON.parse(localStorage.getItem('webgis_geo'))||{}}catch(e){o={}}
- const bag=o[kind]=o[kind]||{};
- if(val===undefined){const e=bag[key];return e?e.v:undefined}
- bag[key]={t:Date.now(),v:val};
- const ks=Object.keys(bag),mx=kind==='s'?40:120;
- if(ks.length>mx)ks.sort((x,y)=>bag[x].t-bag[y].t).slice(0,ks.length-mx).forEach(k=>delete bag[k]);
- try{localStorage.setItem('webgis_geo',JSON.stringify(o))}catch(e){try{localStorage.removeItem('webgis_geo')}catch(_){}}}
-let geoLast=0,geoChain=Promise.resolve();
-function geoFetch(url){
- return geoChain=geoChain.catch(()=>{}).then(async()=>{
-  const w=geoLast+1100-Date.now();if(w>0)await new Promise(r=>setTimeout(r,w));geoLast=Date.now();
-  let r;try{r=await fetch(url,{headers:{Accept:'application/json'}})}catch(e){throw new Error('اتصال به سرویس نشانی برقرار نشد (اینترنت را بررسی کنید)')}
-  if(!r.ok)throw new Error(r.status===429?'سرویس نشانی موقتاً شلوغ است؛ چند دقیقه بعد دوباره امتحان کنید':'خطای سرویس نشانی ('+r.status+')');
-  return r.json()})}
-const geoVb=b=>b.w.toFixed(4)+','+b.n.toFixed(4)+','+b.e.toFixed(4)+','+b.s.toFixed(4);
-/* returns {items, note, cached} */
-async function geoSearch(q){
- const qn=geoNorm(q);if(qn.length<2)throw new Error('عبارت جستجو کوتاه است');
- const bias=(typeof S!=='undefined'&&S.geoBias)||'gilan';
- let view=null;
- if(bias==='view'){const b=map.getBounds();view={w:b.getWest(),e:b.getEast(),s:b.getSouth(),n:b.getNorth()}}
- const key=qn+'|'+bias+(view?'|'+[view.w,view.e,view.s,view.n].map(v=>v.toFixed(1)).join(','):'');
- const hit=geoCache('s',key);
- if(hit)return{items:hit.items,note:hit.note,cached:true};
- if(typeof navigator!=='undefined'&&navigator.onLine===false)throw new Error('اینترنت قطع است و این جستجو قبلاً ذخیره نشده است');
- const base=geoBase(),common='format=jsonv2&limit=10&addressdetails=1&accept-language=fa&countrycodes=ir&dedupe=1&polygon_geojson=1&polygon_threshold=0.0003&q='+encodeURIComponent(qn);
- let res=[],note='';
- if(bias==='gilan'){
-  res=await geoFetch(base+'/search?'+common+'&viewbox='+geoVb(GILAN)+'&bounded=1');
-  if(!res.length){res=await geoFetch(base+'/search?'+common+'&viewbox='+geoVb(GILAN)+'&bounded=0');if(res.length)note='در گیلان پیدا نشد؛ نتایج از سراسر ایران است'}}
- else if(bias==='view')res=await geoFetch(base+'/search?'+common+'&viewbox='+geoVb(view)+'&bounded=0');
- else res=await geoFetch(base+'/search?'+common);
- const items=res.map(geoItem).filter(x=>isFinite(x.lat)&&isFinite(x.lon));
- const small=items.map(x=>x.geom&&JSON.stringify(x.geom).length>6000?{...x,geom:null}:x);
- geoCache('s',key,{items:small,note});
- return{items,note,cached:false}}
-/* returns {title, addr, display} | null (offline / no result) */
-async function geoReverse(lat,lon){
- const key=lat.toFixed(4)+','+lon.toFixed(4),hit=geoCache('r',key);
- if(hit)return hit;
- if(typeof navigator!=='undefined'&&navigator.onLine===false)return null;
- const r=await geoFetch(geoBase()+'/reverse?format=jsonv2&lat='+lat.toFixed(6)+'&lon='+lon.toFixed(6)+'&zoom=18&addressdetails=1&accept-language=fa');
- if(!r||r.error)return null;
- const a=r.address||{},title=(r.name&&String(r.name).trim())||[a.road||a.pedestrian,a.house_number].filter(Boolean).join(' ')||a.neighbourhood||a.suburb||a.village||a.town||a.city||'',
-  out={title,addr:geoShort(a),display:r.display_name||''};
- geoCache('r',key,out);return out}
-
 let tgt=null,tgtM=null,tgtL=null;
 
-/* ---- address UI: search tab, result popup, address for tapped / typed coordinates ---- */
-const geoHL=L.layerGroup().addTo(map);let geoMk=null,adTok=0,tapTok=0;
-function geoClear(){geoHL.clearLayers();if(geoMk){map.removeLayer(geoMk);geoMk=null}}
 /* ---------- نبض گرافیکی عارضه (هاله‌ی رنگی که بزرگ و کوچک می‌شود) ---------- */
 const PL={grp:null,rend:null,raf:0,list:[],t0:0,end:0};
 function plInit(){
@@ -1333,51 +1296,6 @@ function geoPopEl(lat,lon,title,addr){
  mk('کپی مختصات',async()=>toast(await copyText(cpText(lat,lon))?'📋 کپی شد':'کپی ممکن نشد'));
  mk('هدف ناوبری',()=>{tgt=[lat,lon];if(tgtL){map.removeLayer(tgtL);tgtL=null}updNav();toast('هدف ناوبری تعیین شد (جستجو ← مختصات و ناوبری)',3500)});
  el.append(h,a,c,row);return el}
-/* fills title/address of a popup element from reverse geocoding (only when the setting is on and online) */
-async function geoAddrInto(el,lat,lon,after,force){
- if(!force&&!S.geoTap)return;
- const a=el.querySelector('.gp-a'),h=el.querySelector('.gp-t');if(!a)return;
- const prev=a.textContent;a.textContent='در حال دریافت نشانی ...';a.style.opacity='.6';
- try{
-  const r=await geoReverse(lat,lon);
-  a.style.opacity='';
-  if(!r){a.textContent=navigator.onLine===false?'نشانی در حالت آفلاین در دسترس نیست':'برای این نقطه نشانی پیدا نشد'}
-  else{if(r.title&&(!h.textContent||h.dataset.def))h.textContent=r.title;a.textContent=r.addr||r.display||prev}
-  if(after)after(r)
- }catch(e){a.style.opacity='';a.textContent=prev||e.message}}
-function geoShow(it,typed){
- geoClear();
- if(it.geom)try{L.geoJSON(it.geom,{style:{color:'#e91e63',weight:6,opacity:.85,fillColor:'#e91e63',fillOpacity:.15},interactive:false}).addTo(geoHL)}catch(e){}
- const pe=geoPopEl(it.lat,it.lon,it.name,it.addr);if(typed)pe.querySelector('.gp-t').dataset.def='1';
- geoMk=L.marker([it.lat,it.lon]).addTo(map).bindPopup(pe,{maxWidth:300});
- try{if(it.bbox)map.fitBounds(it.bbox,{padding:[40,40],maxZoom:18});else map.setView([it.lat,it.lon],17)}catch(e){map.setView([it.lat,it.lon],17)}
- pulse(it.geom||[it.lat,it.lon],{color:'#e91e63'});
- setTimeout(()=>{if(geoMk)geoMk.openPopup()},350);
- if(typeof sheetPeek==='function')sheetPeek('sSearch',true);
- if(typed)geoAddrInto(pe,it.lat,it.lon,null,true)}
-function adRender(r){
- const st=$('adSt'),res=$('adRes');res.innerHTML='';st.style.color='var(--mt)';
- if(!r.items.length){st.textContent='نتیجه‌ای پیدا نشد؛ نام را کوتاه‌تر یا با نام شهر بنویسید (مثلاً «نامجو رشت»).';return}
- st.textContent=r.items.length+' نتیجه'+(r.cached?' (از حافظه‌ی گوشی)':'')+(r.note?' — '+r.note:'');
- r.items.forEach(it=>{
-  const b=document.createElement('button');b.className='idrow';
-  let d='';if(myPos){try{const m=turf.distance(turf.point([myPos[1],myPos[0]]),turf.point([it.lon,it.lat]),{units:'meters'});d=' • فاصله از شما: '+fmtD(m)}catch(e){}}
-  const t1=document.createElement('b');t1.textContent=it.name;
-  const t2=document.createElement('small');t2.textContent=it.type?'  ('+it.type+')':'';
-  const t3=document.createElement('small');t3.textContent=(it.addr||'')+d;
-  b.append(t1,t2,document.createElement('br'),t3);
-  b.onclick=()=>geoShow(it,false);res.appendChild(b)})}
-async function adGo(){
- const q=$('adQ').value.trim();if(!q)return;
- const c=geoCoords(q);
- if(c){$('adSt').textContent='';$('adRes').innerHTML='';geoShow({name:'نقطه‌ی واردشده',type:'',addr:'',lat:c.lat,lon:c.lon,bbox:null,geom:null},true);return}
- const my=++adTok,st=$('adSt');$('adRes').innerHTML='';st.style.color='var(--mt)';st.textContent='در حال جستجو ...';$('adGo').disabled=true;
- try{const r=await geoSearch(q);if(my===adTok)adRender(r)}
- catch(e){if(my===adTok){st.textContent='❌ '+e.message;st.style.color='#c0392b'}}
- finally{if(my===adTok)$('adGo').disabled=false}}
-$('adGo').onclick=adGo;$('adQ').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();adGo()}};
-$('adClr').onclick=()=>{geoClear();$('adRes').innerHTML='';$('adSt').textContent=''};
-
 /* ---------- blinking beacon: stays until «حذف نشانگر» / a new position / 3 minutes ---------- */
 const BC={g:L.layerGroup().addTo(map),t:0};
 function bcnClear(){clearTimeout(BC.t);BC.g.clearLayers()}
@@ -1398,7 +1316,6 @@ $('goBtn').onclick=()=>{
  tgt=[lat,lon];if(tgtM)map.removeLayer(tgtM);if(tgtL)map.removeLayer(tgtL);
  const pe=geoPopEl(lat,lon,'نقطه‌ی هدف','');pe.querySelector('.gp-t').dataset.def='1';$('goAddr').textContent='';
   tgtM=L.marker(tgt).addTo(map).bindPopup(pe,{maxWidth:300}).openPopup();
-  geoAddrInto(pe,lat,lon,r=>{$('goAddr').textContent=r?'نشانی: '+[r.title,r.addr].filter((x,i,l)=>x&&l.indexOf(x)===i).join(' — '):''});
  map.setView(tgt,Math.max(map.getZoom(),17));updNav();pulse(tgt,{color:'#ff5722'});
  bcnShow(tgt,{color:'#ff5722'});sheetPeek('sSearch',true);toast('نقطه با چراغ چشمک‌زن نمایش داده شد؛ برای بازگشت به فرم، نوار پایین را لمس کنید یا بالا بکشید',4500)};
 $('clrBtn').onclick=()=>{bcnClear();[tgtM,tgtL].forEach(l=>l&&map.removeLayer(l));tgt=tgtM=tgtL=null;$('navInfo').textContent='';$('goAddr').textContent=''};
@@ -1892,7 +1809,9 @@ $('file').onchange=async e=>{
  const all=[...e.target.files],loose={},rest=[];
  all.forEach(f=>{const m=/^(.*)\.(shp|dbf|prj|cpg|shx)$/i.exec(f.name);if(m){const k=m[1].toLowerCase();(loose[k]=loose[k]||{})[m[2].toLowerCase()]=f}else rest.push(f)});
  for(const k in loose)await shpLoadLoose(loose[k],k);
- for(const f of rest)await loadFile(f);
+ const imgF=rest.filter(f=>IMG_RE.test(f.name)),others=rest.filter(f=>!IMG_RE.test(f.name));
+ if(imgF.length)try{await imgFilesLoad(imgF)}catch(err){toast(err.message,8000)}
+ for(const f of others)await loadFile(f);
  e.target.value=''};
 /* ---------- Tables: CSV / Excel (.xlsx) with coordinates (lon/lat or UTM zone 39N) -> point layer ---------- */
 function csvParse(text){
@@ -2050,6 +1969,7 @@ async function loadFile(f){
    res.layers.forEach(l=>{checkCoords(l.geo);addLayer(l.name,l.geo)});
    if(res.warn.length)toast(res.warn.join(' | '),9000);
    return}
+  if(IMG_RE.test(f.name)){await imgFilesLoad([f]);return}
   if(ext==='zip'){toast('در حال خواندن شیپ‌فایل ...',3000);await new Promise(r=>setTimeout(r,60));await shpZipLoad(f);return}
   if(ext==='shp'){await shpLoadLoose({shp:f},f.name);return}
   if(ext==='kmz'){
@@ -2066,6 +1986,150 @@ async function loadFile(f){
   else throw new Error('فرمت پشتیبانی نمی‌شود: '+ext);
   geo=normGeo(geo);checkCoords(geo);addLayer(f.name,geo);
  }catch(err){toast(f.name+': '+err.message,6000)}}
+/* ---------- v1.05.63: عکس‌های دارای مختصات جغرافیایی (EXIF GPS) -> لایه‌ی نقطه‌ای ----------
+   یک عکس => یک لایه‌ی نقطه‌ای؛ چند عکس یا فایل zip عکس‌ها => همه در یک لایه.
+   عکس (کوچک‌شده) در مخزن عکس برنامه (IndexedDB) ذخیره می‌شود و با لمس نقطه و سپس لمس تصویر، تمام‌صفحه نمایش داده می‌شود (دکمه‌ی ✕ برای بستن). */
+const IMG_RE=/\.(jpe?g|png|webp|heic|heif)$/i,IMG_MIME={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'};
+const IMG_MAXPX=1280,IMG_Q=.75,IMG_ZIP_MAX=600;
+/* محل بلوک EXIF (هدر TIFF) در JPEG / PNG / WebP */
+function exifFind(buf){
+ const n=buf.byteLength;if(n<12)return null;const v=new DataView(buf);
+ if(v.getUint16(0)===0xFFD8){
+  let p=2;
+  while(p+4<=n){
+   if(v.getUint8(p)!==0xFF){break}
+   const m=v.getUint8(p+1);
+   if(m===0xFF){p++;continue}
+   if(m===0xDA||m===0xD9)break;
+   if(m===0x01||(m>=0xD0&&m<=0xD7)){p+=2;continue}
+   const len=v.getUint16(p+2);if(len<2)break;
+   if(m===0xE1&&p+10<=n&&v.getUint32(p+4)===0x45786966&&v.getUint16(p+8)===0)return{off:p+10,len:len-8};
+   p+=2+len}
+  return null}
+ if(v.getUint32(0)===0x89504E47){
+  let p=8;while(p+12<=n){const len=v.getUint32(p),t=v.getUint32(p+4);if(t===0x65584966)return{off:p+8,len};if(t===0x49454E44)break;p+=12+len}
+  return null}
+ if(v.getUint32(0)===0x52494646&&n>=16&&v.getUint32(8)===0x57454250){
+  let p=12;while(p+8<=n){const t=v.getUint32(p),len=v.getUint32(p+4,true);
+   if(t===0x45584946){let o=p+8;if(len>=6&&v.getUint32(o)===0x45786966)o+=6;return{off:o,len:len-(o-p-8)}}
+   p+=8+len+(len&1)}
+  return null}
+ return null}
+/* خواندن مختصات و مشخصات عکس از EXIF — خروجی null یا {lat,lon,alt,dir,date,make,model} (lat/lon ممکن است null باشد) */
+function exifRead(buf){
+ try{
+  const loc=exifFind(buf);if(!loc||loc.len<8)return null;
+  const v=new DataView(buf,loc.off,Math.max(0,Math.min(loc.len,buf.byteLength-loc.off))),n=v.byteLength;
+  if(n<8)return null;
+  const bo=v.getUint16(0),le=bo===0x4949;if(!le&&bo!==0x4D4D)return null;
+  if(v.getUint16(2,le)!==42)return null;
+  const u16=o=>o>=0&&o+2<=n?v.getUint16(o,le):0,u32=o=>o>=0&&o+4<=n?v.getUint32(o,le):0;
+  const SZ=[0,1,1,2,4,8,1,1,2,4,8,4,8];
+  const val=(t,c,o)=>{
+   if(t===2){let s='';for(let i=0;i<c;i++){const ch=v.getUint8(o+i);if(!ch)break;s+=String.fromCharCode(ch)}return s.trim()}
+   const a=[];
+   for(let i=0;i<c;i++){
+    if(t===1||t===7)a.push(v.getUint8(o+i));
+    else if(t===3)a.push(v.getUint16(o+i*2,le));
+    else if(t===4)a.push(v.getUint32(o+i*4,le));
+    else if(t===5){const d=v.getUint32(o+i*8+4,le);a.push(d?v.getUint32(o+i*8,le)/d:0)}
+    else if(t===9)a.push(v.getInt32(o+i*4,le));
+    else if(t===10){const d=v.getInt32(o+i*8+4,le);a.push(d?v.getInt32(o+i*8,le)/d:0)}
+    else return null}
+   return c===1?a[0]:a};
+  const ifd=off=>{
+   const out={};if(off<8||off+2>n)return out;
+   const cnt=Math.min(u16(off),256);
+   for(let i=0;i<cnt;i++){
+    const e=off+2+i*12;if(e+12>n)break;
+    const tag=u16(e),t=u16(e+2),c=u32(e+4),sz=(SZ[t]||0)*c;
+    if(!sz||c>4096)continue;
+    const vo=sz<=4?e+8:u32(e+8);if(vo+sz>n)continue;
+    out[tag]=val(t,c,vo)}
+   return out};
+  const i0=ifd(u32(4)),ex=i0[0x8769]?ifd(i0[0x8769]):{},gp=i0[0x8825]?ifd(i0[0x8825]):null;
+  const dms=a=>Array.isArray(a)&&a.length>=3?a[0]+a[1]/60+a[2]/3600:(typeof a==='number'?a:null);
+  let lat=null,lon=null,alt=null,dir=null;
+  if(gp){
+   const la=dms(gp[2]),lo=dms(gp[4]);
+   if(la!=null&&lo!=null&&isFinite(la)&&isFinite(lo)){lat=(String(gp[1]).toUpperCase()==='S'?-1:1)*la;lon=(String(gp[3]).toUpperCase()==='W'?-1:1)*lo}
+   if(typeof gp[6]==='number'&&isFinite(gp[6]))alt=gp[6]*(gp[5]===1?-1:1);
+   if(typeof gp[17]==='number'&&isFinite(gp[17]))dir=gp[17]}
+  return{lat,lon,alt,dir,date:String(ex[0x9003]||ex[0x9004]||i0[0x0132]||''),make:String(i0[0x010F]||''),model:String(i0[0x0110]||'')}
+ }catch(e){return null}}
+/* «2024:05:12 14:03:22» -> {g:'2024-05-12 14:03:22', j:'تاریخ شمسی'} (ساعت همان ساعت ثبت‌شده‌ی دوربین است) */
+function exifDate(s){
+ const m=/^(\d{4}):(\d{2}):(\d{2})[ T](\d{2}):(\d{2}):(\d{2})/.exec(String(s||''));if(!m)return null;
+ const g=`${m[1]}-${m[2]}-${m[3]} ${m[4]}:${m[5]}:${m[6]}`;let j='';
+ try{const d=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6])),o={};
+  new Intl.DateTimeFormat('fa-IR-u-ca-persian',{timeZone:'UTC',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).forEach(p=>o[p.type]=p.value);
+  j=`${o.year}-${o.month}-${o.day} ${o.hour}:${o.minute}`}catch(e){}
+ return{g,j}}
+/* کوچک‌کردن عکس برای ذخیره در برنامه؛ ابعاد اصلی را هم برمی‌گرداند */
+function imgShrink(blob,max=IMG_MAXPX,q=IMG_Q){return new Promise((res,rej)=>{
+ const u=URL.createObjectURL(blob),im=new Image();
+ im.onload=()=>{try{
+   const w0=im.naturalWidth||im.width,h0=im.naturalHeight||im.height,r=Math.min(1,max/Math.max(w0,h0)),c=document.createElement('canvas');
+   c.width=Math.max(1,Math.round(w0*r));c.height=Math.max(1,Math.round(h0*r));
+   c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+   const d=c.toDataURL('image/jpeg',q);URL.revokeObjectURL(u);c.width=c.height=0;res({data:d,w:w0,h:h0})
+  }catch(e){URL.revokeObjectURL(u);rej(e)}};
+ im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('تصویر خوانده نشد (فرمت پشتیبانی نمی‌شود)'))};im.src=u})}
+/* یک عکس -> {feature} یا {skip:'nogps'|'fmt'|'bad', why} */
+async function imgToFeature(buf,name,size,folder){
+ const ext=(name.split('.').pop()||'').toLowerCase(),mime=IMG_MIME[ext];
+ if(!mime)return{skip:'fmt',why:'فرمت '+ext.toUpperCase()+' پشتیبانی نمی‌شود (عکس را به‌صورت JPEG ذخیره کنید)'};
+ const ex=exifRead(buf);
+ if(!ex||ex.lat==null||ex.lon==null)return{skip:'nogps',why:'مختصات GPS در عکس ثبت نشده است'};
+ if(!(Math.abs(ex.lat)<=90&&Math.abs(ex.lon)<=180)||(ex.lat===0&&ex.lon===0))return{skip:'bad',why:'مختصات داخل عکس نامعتبر است'};
+ let sh;try{sh=await imgShrink(new Blob([buf],{type:mime}))}catch(e){return{skip:'bad',why:e.message}}
+ const ref=await PH.put(sh.data),p={},base=name.replace(/\.[^.]+$/,''),dt=exifDate(ex.date);
+ p['نام']=base;p['نام فایل']=name;
+ if(folder)p['پوشه']=folder;
+ p['عکس']=ref;
+ p['طول جغرافیایی']=+ex.lon.toFixed(7);p['عرض جغرافیایی']=+ex.lat.toFixed(7);
+ if(ex.alt!=null)p['ارتفاع (متر)']=+ex.alt.toFixed(1);
+ if(ex.dir!=null)p['جهت دوربین (درجه)']=+ex.dir.toFixed(1);
+ if(dt){p['زمان عکس‌برداری']=dt.g;if(dt.j)p['تاریخ شمسی']=dt.j}
+ const dev=(ex.make+' '+ex.model).trim();if(dev)p['دستگاه']=dev;
+ p['ابعاد اصلی (پیکسل)']=sh.w+'×'+sh.h;
+ p['حجم فایل (کیلوبایت)']=Math.round(size/1024);
+ return{feature:{type:'Feature',properties:p,geometry:{type:'Point',coordinates:[+ex.lon.toFixed(7),+ex.lat.toFixed(7)]}}}}
+/* خلاصه‌ی نتیجه و ساخت لایه */
+async function imgFinish(name,feats,skips,total){
+ if(!feats.length){
+  const why=Object.keys(skips).map(k=>skips[k].n+' عکس: '+skips[k].why).join(' | ');
+  throw new Error('هیچ عکسِ دارای مختصات پیدا نشد'+(why?' — '+why:'')+'. نکته: عکس را از «فایل‌ها» انتخاب کنید؛ انتخاب از گالری ممکن است مختصات را حذف کند')}
+ const geo={type:'FeatureCollection',features:feats};
+ const L_=addLayer(name,geo);
+ if(L_){L_.icon='pin';rebuild(L_)}
+ const sk=Object.keys(skips).map(k=>skips[k].n+' عکس ردشد ('+skips[k].why+')').join('؛ ');
+ toast(feats.length+' عکس به‌صورت لایه‌ی نقطه‌ای ثبت شد'+(total>feats.length?' از '+total:'')+(sk?' — '+sk:''),sk?9000:5000)}
+const imgAddSkip=(skips,r)=>{const s=skips[r.skip]=skips[r.skip]||{n:0,why:r.why};s.n++};
+/* چند فایل عکس انتخاب‌شده (یا یک عکس) */
+async function imgFilesLoad(files){
+ const feats=[],skips={};let i=0;
+ for(const f of files){
+  i++;if(files.length>1)toast('در حال خواندن عکس '+i+' از '+files.length+' ...',60000);
+  try{
+   if(f.size>40*1024*1024){imgAddSkip(skips,{skip:'bad',why:'حجم عکس بیش از ۴۰ مگابایت'});continue}
+   const r=await imgToFeature(await f.arrayBuffer(),f.name,f.size,'');
+   if(r.feature)feats.push(r.feature);else imgAddSkip(skips,r)
+  }catch(e){imgAddSkip(skips,{skip:'bad',why:e.message})}
+  await new Promise(r=>setTimeout(r,0))}
+ await imgFinish(files.length===1?files[0].name:'عکس‌های مکان‌دار ('+files.length+')',feats,skips,files.length)}
+/* فایل zip حاوی عکس‌ها: همه در یک لایه */
+async function imgZipLoad(z,f,names){
+ if(names.length>IMG_ZIP_MAX)throw new Error('تعداد عکس‌های داخل zip ('+names.length+') بیش از '+IMG_ZIP_MAX+' است؛ آن را به چند بخش تقسیم کنید');
+ const feats=[],skips={};let i=0;
+ for(const nm of names){
+  i++;if(i%3===1||i===names.length)toast('در حال خواندن عکس '+i+' از '+names.length+' ...',60000);
+  try{
+   const buf=await z.files[nm].async('arraybuffer'),parts=nm.split('/'),base=parts.pop(),r=await imgToFeature(buf,base,buf.byteLength,parts.join('/'));
+   if(r.feature)feats.push(r.feature);else imgAddSkip(skips,r)
+  }catch(e){imgAddSkip(skips,{skip:'bad',why:e.message})}
+  await new Promise(r=>setTimeout(r,0))}
+ await imgFinish(f.name.replace(/\.zip$/i,''),feats,skips,names.length)}
 const isImg=v=>typeof v==='string'&&(v.startsWith('photo:')||/^data:image\/(jpeg|png|webp|gif);base64,/.test(v)||/^https?:\/\/\S+\.(jpe?g|png|webp|gif)(\?\S*)?$/i.test(v));
 function popupHtml(p){
  const k=Object.keys(p||{}).filter(x=>!isImg(p[x]));
@@ -2793,7 +2857,10 @@ function shpGroup(names){
 async function shpZipLoad(f){
  const z=await JSZip.loadAsync(await f.arrayBuffer());
  const groups=shpGroup(Object.keys(z.files).filter(n=>!z.files[n].dir));
- if(!groups.length)throw new Error('داخل zip فایل .shp پیدا نشد');
+ if(!groups.length){
+  const imgs=Object.keys(z.files).filter(n=>!z.files[n].dir&&IMG_RE.test(n)&&!/(^|\/)(__MACOSX\/|\.)/.test(n)).sort();
+  if(imgs.length)return imgZipLoad(z,f,imgs);
+  throw new Error('داخل zip فایل .shp یا عکس پیدا نشد')}
  let ok=0,lastErr=null;
  for(const g of groups){
   try{
@@ -2890,7 +2957,7 @@ function mkLayer(name,geo,user,sv){
 function addLayer(name,geo){
  normGC(geo);const L_=mkLayer(name,geo,false);saveL(L_);
  try{map.fitBounds(L_.lyr.getBounds(),{padding:[30,30]})}catch(e){}
- renderList();PH.migGeo(geo).then(n=>{if(n)saveL(L_)}).catch(()=>{});const vc=vcount(geo);toast(`«${name}» بارگذاری شد: ${geo.features.length} عارضه، ${vc.toLocaleString('en')} رأس`+(vc>400000?' — لایه سنگین است؛ در صورت کندی داده‌ی ساده‌شده بارگذاری کنید':''),vc>400000?7000:3000)}
+ renderList();PH.migGeo(geo).then(n=>{if(n)saveL(L_)}).catch(()=>{});const vc=vcount(geo);toast(`«${name}» بارگذاری شد: ${geo.features.length} عارضه، ${vc.toLocaleString('en')} رأس`+(vc>400000?' — لایه سنگین است؛ در صورت کندی داده‌ی ساده‌شده بارگذاری کنید':''),vc>400000?7000:3000);return L_}
 function stats(geo){let p=0,l=0,a=0;turf.flattenEach(geo,f=>{const t=f.geometry.type;if(t==='Point')p++;else if(t==='LineString')l++;else a++});return{p,l,a}}
 /* v22: zoom to a layer (bbox from data, keeps the extent visible above the open panel) */
 function zoomLayer(L_){
@@ -2915,10 +2982,11 @@ function renderList(){
   d.innerHTML=`<b>${esc(L_.name)}${L_.res?' <span class="pill">نتیجه تحلیل</span>':''}</b><div style="font-size:12px">نقطه ${s.p} | خط ${s.l} | چندضلعی ${s.a}</div>
   <div class="row"><label><input type="checkbox" ${L_.on?'checked':''}> نمایش</label><input type="color" value="${L_.color}">
    ${s.a?`<label style="font-size:12px"><input type="checkbox" class="fillcb" ${L_.fill!==false?'checked':''}> رنگ داخل</label><label style="font-size:12px"><input type="checkbox" class="dashcb" ${L_.dash?'checked':''}> خط‌چین</label>`:''}
-  ${s.p?`<button type="button" class="icb icsel"></button>`:''}<button type="button" class="icb symb">🎨 رنگ‌بندی</button><button type="button" class="icb labb">🏷 لیبل</button><button type="button" class="icb tblb">📋 جدول مشخصات</button></div>
+  ${s.p?`<button type="button" class="icb icsel"></button>`:''}<button type="button" class="icb symb">🎨 رنگ‌بندی</button><button type="button" class="icb labb">🏷 لیبل</button><button type="button" class="icb tblb">📋 جدول مشخصات</button><button type="button" class="icb colb">🗑 حذف ستون</button></div>
   <div class="icgrid" hidden></div>
   <div class="symt" id="symt-${L_.id}" style="font-size:12px;color:var(--mt)"></div><div class="sympanel" hidden></div>
   <div class="symt" id="labt-${L_.id}" style="font-size:12px;color:var(--mt)"></div><div class="labpanel" hidden></div>
+  <div class="sympanel colpanel" hidden></div>
   <div class="row"><button class="btn g">زوم</button><button class="btn r">حذف</button></div>`;
   const cb=d.querySelector('input[type=checkbox]'),cl=d.querySelector('input[type=color]'),icb=d.querySelector('.icsel'),icg=d.querySelector('.icgrid'),[bz,bd]=d.querySelectorAll('button.btn');
   const fillIc=()=>{if(!icb)return;icb.innerHTML=icSvg(L_.icon,L_.color,26)+'<span>'+ICONS[L_.icon][0]+'</span> ▾';icg.innerHTML=Object.keys(ICONS).map(k=>`<button type="button" data-k="${k}" class="${k===L_.icon?'on':''}">${icSvg(k,L_.color,32)}<span>${ICONS[k][0]}</span></button>`).join('')};fillIc();
@@ -2931,6 +2999,7 @@ function renderList(){
   lb.onclick=()=>{lp.hidden=!lp.hidden;if(!lp.hidden)labPanel(L_,lp)}}
   bz.onclick=()=>zoomLayer(L_);
   d.querySelector('.tblb').onclick=()=>atOpen(L_);
+  {const cb2=d.querySelector('.colb'),cp=d.querySelector('.colpanel');cb2.onclick=()=>{cp.hidden=!cp.hidden;if(!cp.hidden)colDelPanel(L_,cp,()=>{})}}
   bd.onclick=async()=>{if(await dlg('لایه «'+L_.name+'» حذف شود؟')){removeLayerObj(L_);renderList()}};
   el.appendChild(d)})}
 renderList();
@@ -4154,7 +4223,6 @@ map.on('click',async e=>{
   if(clickMk)map.removeLayer(clickMk);
   clickMk=L.circleMarker(e.latlng,{radius:7,color:'#fff',weight:2,fillColor:'#c0392b',fillOpacity:.95,interactive:false}).addTo(map);
   clearTimeout(clickMk._t);const m=clickMk;setTimeout(()=>{if(m===clickMk){map.removeLayer(m);clickMk=null}},6000)}
- if(S.geoTap){const my=++tapTok,ll=e.latlng;setTimeout(()=>{if(my!==tapTok)return;const pe=geoPopEl(ll.lat,ll.lng,'','');L.popup({maxWidth:300}).setLatLng(ll).setContent(pe).openOn(map);geoAddrInto(pe,ll.lat,ll.lng)},650)}
  });
 
 /* ---------- Routing ---------- */
@@ -4612,7 +4680,7 @@ function fxNode(c,p){
  c.splice(best.i,0,[p[0],p[1]]);return true}
 
 /* ---------- Settings (user-defined options; other menus only operate) ---------- */
-const SET_DEF={theme:'light',user:'',cp:'ll',geoBias:'gilan',geoTap:true,geoUrl:'',rtProv:'osrm',obs:['درخت','ساختمان / دیوار','جاده / معبر','رودخانه / کانال','تأسیسات موجود','حصار / گیت','شیب / ناهمواری','سایر'],
+const SET_DEF={theme:'light',user:'',cp:'ll',rtProv:'osrm',obs:['درخت','ساختمان / دیوار','جاده / معبر','رودخانه / کانال','تأسیسات موجود','حصار / گیت','شیب / ناهمواری','سایر'],
  tkAcc:30,tkStep:10,tkWake:true,fxEnd:1,fxPt:2,
  prxDist:30,prxMode:'enter',prxSound:'two',prxVol:.8,prxVib:true,prxHold:60,prxWake:true};
 const S=(()=>{let o={};try{o=JSON.parse(localStorage.getItem('webgis_settings'))||{}}catch(e){}return Object.assign({},SET_DEF,o,{obs:Array.isArray(o.obs)&&o.obs.length?o.obs:SET_DEF.obs})})();
@@ -4956,7 +5024,7 @@ function uiBuild(){
  ['bR','bE','bFx','bS','bB','bPx','bReport','bSet','bGd'].forEach(id=>{const b=$(id);if(b){b.classList.add('tile');grid.appendChild(b)}});
  ['bL','bMk','bI','bT'].forEach(id=>bar.appendChild($(id)));
  bar.appendChild($('bMore'))}
-const APP_VER='1.05.62'; /* major.minor.counter — the last number grows by 1 with every change */
+const APP_VER='1.05.63'; try{localStorage.removeItem('webgis_geo')}catch(e){} /* major.minor.counter — the last number grows by 1 with every change */
 $('verLbl').textContent='ژئونگار — نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 $('bMore').onclick=()=>openSheet('sMore');
 $('bFx').onclick=()=>openSheet('sFix');$('bReport').onclick=()=>openSheet('sReport');$('bPx').onclick=()=>openSheet('sPrx');$('bSet').onclick=()=>openSheet('sSet');$('bGd').onclick=()=>openSheet('sGuide');
@@ -6273,6 +6341,55 @@ $('slRun').onclick=()=>{
 {const _si=setId;setId=function(on){_si.apply(this,arguments);if(on&&idm.tab==='sel'){map.getContainer().style.cursor='';slFill(true)}}}
 slq.tool=slDef().tool||'attr';
 
+/* ---------- v1.05.63: حذف ستون‌های غیرضروری از لایه‌ها (از کارت لایه و از صفحه‌ی جدول مشخصات) ---------- */
+function colUsage(L_,k){let n=0;for(const f of L_.geo.features){const v=f&&f.properties&&f.properties[k];if(v!==undefined&&v!==null&&v!=='')n++}return n}
+function colDelPanel(L_,box,done){
+ box.innerHTML='';
+ const all=atCols(L_),prot=all.filter(c=>UKEYS.includes(c)),cols=all.filter(c=>!UKEYS.includes(c));
+ const total=L_.geo.features.length;
+ const note=document.createElement('div');note.className='rep-note';
+ if(!cols.length){note.textContent='این لایه ستونی برای حذف ندارد.';box.appendChild(note);return}
+ note.textContent='ستون‌هایی را که لازم ندارید تیک بزنید و «حذف ستون‌های انتخاب‌شده» را لمس کنید. فقط مشخصات لایه‌ی داخل برنامه تغییر می‌کند؛ فایل اصلی دست‌نخورده می‌ماند.'+(prot.length?' ستون‌های ثبت موقعیت کاربر ('+prot.length+' ستون) برای حفظ سوابق، قابل حذف نیستند.':'');
+ box.appendChild(note);
+ const q=document.createElement('input');q.type='search';q.placeholder='جستجوی نام ستون ...';q.className='rp-in';box.appendChild(q);
+ const bar=document.createElement('div');bar.className='bgrid c2';
+ const bAll=document.createElement('button'),bNone=document.createElement('button');
+ bAll.type=bNone.type='button';bAll.className=bNone.className='btn g';bAll.textContent='انتخاب همه‌ی ستون‌ها';bNone.textContent='لغو انتخاب';
+ bar.appendChild(bAll);bar.appendChild(bNone);box.appendChild(bar);
+ const grid=document.createElement('div');grid.className='rp-checks coldel-grid';box.appendChild(grid);
+ const items=cols.map(c=>{
+  const lb=document.createElement('label');lb.className='rp-chk';
+  const cb=document.createElement('input');cb.type='checkbox';cb.value=c;
+  const sp=document.createElement('span'),isP=L_.geo.features.some(f=>f&&f.properties&&isImg(f.properties[c]));
+  const used=colUsage(L_,c);
+  sp.innerHTML=(isP?'🖼 ':'')+esc(c)+'<br><small style="color:var(--mt)">'+used+' از '+total+' مقدار پر</small>';
+  lb.appendChild(cb);lb.appendChild(sp);grid.appendChild(lb);return{lb,cb,c}});
+ const cnt=document.createElement('div');cnt.className='rep-note';box.appendChild(cnt);
+ const upd=()=>{const n=items.filter(x=>x.cb.checked).length;cnt.textContent=n?n+' ستون برای حذف انتخاب شده است.':'';go.disabled=!n};
+ q.oninput=()=>{const t=q.value.trim().toLowerCase();items.forEach(x=>x.lb.style.display=!t||x.c.toLowerCase().includes(t)?'':'none')};
+ bAll.onclick=()=>{items.forEach(x=>{if(x.lb.style.display!=='none')x.cb.checked=true});upd()};
+ bNone.onclick=()=>{items.forEach(x=>x.cb.checked=false);upd()};
+ grid.onchange=upd;
+ const act=document.createElement('div');act.className='bgrid c2';
+ const go=document.createElement('button'),cancel=document.createElement('button');
+ go.type=cancel.type='button';go.className='btn r';cancel.className='btn g';go.textContent='🗑 حذف ستون‌های انتخاب‌شده';cancel.textContent='انصراف';go.disabled=true;
+ act.appendChild(go);act.appendChild(cancel);box.appendChild(act);
+ cancel.onclick=()=>{box.hidden=true};
+ go.onclick=async()=>{
+  const sel=items.filter(x=>x.cb.checked).map(x=>x.c);if(!sel.length)return toast('ستونی انتخاب نشده است');
+  if(sel.length===cols.length&&!await dlg('همه‌ی ستون‌های لایه «'+L_.name+'» انتخاب شده‌اند؛ پس از حذف، عوارض بدون هیچ مشخصاتی می‌مانند. ادامه می‌دهید؟'))return;
+  if(!await dlg('ستون‌های زیر از لایه «'+L_.name+'» برای همه‌ی '+total+' عارضه حذف شود؟\n'+sel.slice(0,12).join('، ')+(sel.length>12?' و '+(sel.length-12)+' ستون دیگر':'')+'\n\nاین کار قابل بازگشت نیست (فایل اصلی تغییر نمی‌کند).'))return;
+  const set=new Set(sel);
+  L_.geo.features.forEach(f=>{const p=f&&f.properties;if(p)for(const k of set)if(Object.prototype.hasOwnProperty.call(p,k))delete p[k]});
+  /* تنظیماتی که به ستون حذف‌شده وابسته بودند را غیرفعال کن */
+  const notes=[];
+  if(L_.sym&&set.has(L_.sym.field)){L_.sym=null;notes.push('رنگ‌بندی')}
+  if(L_.lab){const l=L_.lab,hit=l.src==='expr'?sel.some(k=>String(l.expr||'').includes(k)):set.has(l.field);if(hit){l.on=false;if(l.src!=='expr')l.field='';notes.push('لیبل')}}
+  try{rebuild(L_)}catch(e){saveL(L_);renderList()}
+  if(AT.L===L_&&typeof atRefreshCols==='function')atRefreshCols();
+  toast(sel.length+' ستون از «'+L_.name+'» حذف شد'+(notes.length?' — '+notes.join(' و ')+' وابسته به آن غیرفعال شد':'')+'. برای آزادسازی فضای عکس‌های بی‌مصرف از «پشتیبان‌گیری» گزینه‌ی پاکسازی عکس‌ها را بزنید',7000);
+  if(done)done()}
+ upd()}
 /* ---------- Attribute table: a separate page listing every column of a layer ---------- */
 const AT={L:null,cols:[],idx:[],sort:null,q:'',qc:-1,pg:0,PS:100};
 function atCols(L_){const names=[],seen=new Set();for(const f of L_.geo.features){const p=f&&f.properties;if(!p)continue;for(const k in p)if(!seen.has(k)){seen.add(k);names.push(k)}}return names}
@@ -6304,7 +6421,7 @@ function atRender(){
  part.forEach(i=>{
   const p=(F[i]&&F[i].properties)||{};
   h+=`<tr><td class="n">${i+1}</td><td class="n"><button type="button" class="zb" data-z="${i}" aria-label="زوم">🔍</button></td>`;
-  AT.cols.forEach(c=>{const s=atCell(p[c]);h+=`<td title="${esc(s)}">${esc(s)}</td>`});
+  AT.cols.forEach((c,j)=>{const s=atCell(p[c]);h+=isImg(p[c])?`<td><button type="button" class="zb" data-im="${i}" data-ic="${j}" aria-label="نمایش عکس" style="color:var(--pri);font-size:13px">🖼 نمایش</button></td>`:`<td title="${esc(s)}">${esc(s)}</td>`});
   h+='</tr>'});
  h+='</tbody></table>';
  if(!AT.cols.length)h='<div style="padding:14px;font-size:13px">این لایه ستونی (ویژگی) ندارد.</div>';
@@ -6317,11 +6434,16 @@ function atRender(){
 function atOpen(L_,from){
  AT.L=L_;AT.cols=atCols(L_);AT.q='';AT.qc=-1;AT.pg=0;AT.sort=null;$('atQ').value='';
  $('atAct').hidden=!L_.onCommit;
+ $('atDelP').hidden=true;$('atDelRow').hidden=!layers.includes(L_);
  $('atQc').innerHTML='<option value="-1">همه‌ی ستون‌ها</option>'+AT.cols.map((c,j)=>`<option value="${j}">${esc(c)}</option>`).join('');
  const tt=$('sTbl').querySelector('.shd .ttl');if(tt)tt.textContent=(L_.preview?'پیش‌نمایش خروجی (هنوز در لایه‌ها نیست) — ':'جدول مشخصات — ')+L_.name;
  atView();atRender();
  if(!$('sTbl').classList.contains('show'))openSheet('sTbl',from||'sLayers');else sheetPeek('sTbl',false);
  $('atW').scrollTop=0}
+function atRefreshCols(){
+ AT.cols=atCols(AT.L);AT.sort=null;AT.qc=-1;
+ $('atQc').innerHTML='<option value="-1">همه‌ی ستون‌ها</option>'+AT.cols.map((c,j)=>`<option value="${j}">${esc(c)}</option>`).join('');
+ atView();atRender()}
 function atZoom(i){
  const f=AT.L&&AT.L.geo.features[i];
  if(!f||!f.geometry)return toast('این عارضه هندسه ندارد');
@@ -6333,7 +6455,10 @@ function atZoom(i){
  map.invalidateSize();
  try{map.fitBounds(b,{padding:[40,40],maxZoom:19})}catch(e){}
  pulse(f,{color:'#ffb300'})}
+$('atDelCol').onclick=()=>{const p=$('atDelP');p.hidden=!p.hidden;if(!p.hidden&&AT.L)colDelPanel(AT.L,p,()=>{p.hidden=true})};
 $('atW').onclick=e=>{
+ const im=e.target.closest('[data-im]');
+ if(im){const f=AT.L.geo.features[+im.dataset.im],v=f&&f.properties&&f.properties[AT.cols[+im.dataset.ic]];if(v)pvOpen([v],0,String((f.properties&&f.properties['نام'])||AT.L.name));return}
  const z=e.target.closest('[data-z]');if(z)return atZoom(+z.dataset.z);
  const th=e.target.closest('th[data-c]');if(!th)return;
  const c=+th.dataset.c;
