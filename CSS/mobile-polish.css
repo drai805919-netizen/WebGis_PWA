@@ -1,0 +1,78 @@
+/* ===== یکدست‌سازی دکمه‌ها در همه‌ی کادرهای بازشونده (موبایل و ویندوز) ===== */
+.sheet .btn,.sheet .icb,.sheet .seg button{box-sizing:border-box;min-height:44px;padding:9px 12px!important;font-size:13px!important;line-height:1.45;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;text-align:center;gap:6px;font-weight:600;cursor:pointer;margin:0}
+.sheet .icb img,.sheet .icb svg{flex:none}
+.sheet .seg{flex-wrap:wrap;gap:6px;margin:6px 0}
+.sheet .seg button{flex:1 1 96px;min-width:0}
+.sheet .row.brow{gap:8px;margin:8px 0}
+.sheet .row.brow:not(.bmix){display:grid;grid-template-columns:repeat(var(--c,2),minmax(0,1fr));align-items:stretch}
+.sheet .row.brow:not(.bmix)>.btn,.sheet .row.brow:not(.bmix)>.icb{width:100%;height:100%}
+.row.brow.n1{--c:1}.row.brow.n2{--c:2}.row.brow.n3{--c:3}.row.brow.n4{--c:2}.row.brow.n5{--c:6}.row.brow.n6,.row.brow.n7{--c:3}
+.sheet .row.bmix{align-items:stretch}
+.sheet .row.bmix>.btn,.sheet .row.bmix>.icb{flex:1 1 100px;min-width:0}
+.sheet .row.bmix>input[type=text],.sheet .row.bmix>input[type=number],.sheet .row.bmix>input[type=search],.sheet .row.bmix>select{flex:2 1 150px;min-height:44px;box-sizing:border-box}
+.sheet .row.bmix>input[type=color]{flex:none;width:44px;height:44px;padding:2px}
+.sheet .row.bmix>label:not(.btn){flex:none;display:inline-flex;align-items:center;gap:5px;min-height:44px}
+.sheet .lay .row.brow{margin:6px 0}
+.sheet>.btn,.sheet>.gnbtn{display:flex;width:100%;margin:8px 0}
+@media(max-width:340px){.row.brow.n3,.row.brow.n6,.row.brow.n7{--c:2}.row.brow.n5{--c:2}}
+@media(min-width:640px){.row.brow.n4{--c:4}.row.brow.n5{--c:5}.row.brow.n6{--c:3}.row.brow.n7{--c:4}}
+/* کادرهای ورود داده: ارتفاع، حاشیه و گوشه‌ی یکسان و تراز */
+.sheet input[type=text],.sheet input[type=number],.sheet input[type=search],.sheet input[type=password],.sheet input[type=email],.sheet input[type=url],.sheet input[type=tel],.sheet input[type=date],.sheet input[type=time],.sheet select{box-sizing:border-box;min-height:44px;padding:9px 12px;border:1px solid var(--bd);border-radius:10px;font:inherit;font-size:14px;background:var(--sf,#fff);color:var(--fg)}
+.sheet select{max-width:100%;padding-inline-end:8px}
+.sheet textarea{box-sizing:border-box;width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;font:inherit;font-size:14px;background:var(--sf,#fff);color:var(--fg)}
+.sheet .row>label:not(.btn):not(.chp){display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.sheet .row>label>input[type=number]{width:78px!important;min-width:0;text-align:center;margin:0}
+.sheet .row>input[type=text],.sheet .row>input[type=search],.sheet .row>input[type=number],.sheet .row>select{flex:1 1 150px;min-width:0;width:auto}
+.sheet input[type=checkbox],.sheet input[type=radio]{width:20px;height:20px;flex:none}
+.sheet input[type=range]{min-height:32px}
+/* صفحه‌ی بزرگ (ویندوز / تبلت): محتوای کادرها وسط‌چین و با عرض مناسب */
+@media(min-width:860px){
+ .sheet:not(.page),.sheet.mini:not(.page),.sheet.panel:not(.page){padding-left:max(20px,calc(50% - 380px))!important;padding-right:max(20px,calc(50% - 380px))!important}
+ .sheet.page>:not(.shd){margin-left:auto!important;margin-right:auto!important;max-width:780px}
+ .sheet.page .shd{padding-left:max(18px,calc(50% - 390px))!important;padding-right:max(18px,calc(50% - 390px))!important}
+ #sTbl.sheet.page>:not(.shd){max-width:none;margin-left:22px!important;margin-right:22px!important}
+}
+
+.report-sheet{max-height:calc(100% - 150px);bottom:118px}
+.rep-note{font-size:11px;color:var(--mt,#59665f);line-height:1.8;margin:5px 0}
+.rep-title{font-weight:700;font-size:13px;margin:8px 0}
+.rep-chart-wrap{position:relative;width:100%;height:260px;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:6px;direction:ltr}
+#rpCanvas{width:100%;height:100%;display:block;touch-action:pan-y}
+.rep-columns{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0}
+.rep-col-chip{display:inline-flex;align-items:center;gap:5px;background:var(--pri2);color:var(--pri);border-radius:16px;padding:5px 9px;font-size:11px}
+.rep-col-chip button{border:0;background:transparent;color:#a5281b;font-weight:bold}
+.rep-table-wrap{overflow:auto;max-height:340px;border:1px solid var(--bd);border-radius:8px;background:#fff}
+.rep-table{border-collapse:collapse;width:100%;font-size:11px;white-space:nowrap;direction:rtl}
+.rep-table th,.rep-table td{border-bottom:1px solid #e3e8e4;padding:7px 9px;text-align:right}
+.rep-table th{position:sticky;top:0;background:#eaf1ed;z-index:1}
+.rep-table tr[data-ri]{cursor:pointer}.rep-table tr[data-ri]:active{background:#e2f1ff}
+.rep-detail{border:1px solid var(--bd);border-radius:10px;padding:10px;margin-top:8px;background:var(--pri2);font-size:12px;line-height:1.8;max-height:220px;overflow:auto}
+.report-sheet input,.report-sheet select{font:inherit}
+#sReport [hidden]{display:none!important}
+.rp-lbl{font-weight:800;font-size:14px;margin:14px 0 6px;color:var(--fg)}.rp-lbl small{font-weight:400;font-size:11px;color:var(--mt,#59665f)}
+.rp-checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:210px;overflow:auto;padding:2px}
+.rp-chk{display:flex;align-items:center;gap:9px;min-height:46px;padding:8px 11px;border:1.5px solid var(--bd);border-radius:11px;background:var(--bg);font-size:14px;line-height:1.5;cursor:pointer}
+.rp-chk input{width:22px;height:22px;flex:none;margin:0}.rp-chk span{flex:1;min-width:0;overflow-wrap:anywhere}
+.rp-chk:has(input:checked){border-color:var(--pri);background:var(--pri2)}
+.rp-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rp-types button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:76px;padding:8px 4px;border:2px solid var(--bd);border-radius:13px;background:var(--bg);font:inherit;font-size:13px;color:var(--fg)}
+.rp-types button svg{width:34px;height:34px;stroke:currentColor;stroke-width:1.8;fill:currentColor;fill-opacity:.2;stroke-linejoin:round;stroke-linecap:round}
+.rp-types button svg .fl{fill:currentColor;fill-opacity:.55}.rp-types button svg .sl{fill:none;stroke:#e67e22}
+.rp-types button.on{border-color:var(--pri);background:var(--pri2);color:var(--pri);font-weight:800}
+.rp-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0;align-items:end}
+.rp-grid2 label{display:flex;flex-direction:column;gap:4px;font-size:13px;margin:0}
+.rp-grid2 select,.rp-in,.report-sheet select{width:100%;min-height:46px;padding:9px 10px;border:1.5px solid var(--bd);border-radius:10px;background:var(--bg);font:inherit;font-size:14px;box-sizing:border-box;color:var(--fg)}
+.rp-in{display:block;margin:6px 0}.rp-bt,.rp-full{min-height:46px;width:100%}.rp-full{margin:6px 0}
+#sReport .rep-columns{gap:8px;padding:8px;border:1.5px solid var(--bd);border-radius:12px;background:var(--bg);max-height:230px;overflow:auto;min-height:56px}
+#sReport .rep-col-chip{font-size:14px;padding:9px 13px;border-radius:20px;gap:9px;line-height:1.5}
+#sReport .rep-col-chip button{font-size:20px;line-height:1;min-width:26px;min-height:26px}
+.rp-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:8px 0;padding:9px 11px;border:1px solid var(--bd);border-radius:11px;background:var(--bg);font-size:13px;direction:rtl}
+.rp-legend:empty{display:none}
+.rp-legend .lg{display:inline-flex;align-items:center;gap:6px;line-height:1.6}.rp-legend .lg i{width:14px;height:14px;border-radius:4px;flex:none;display:inline-block}
+.rp-legend .lg[data-gi]{cursor:pointer}.rp-legend .lg small{color:var(--mt,#59665f)}
+.rep-table tfoot td{position:sticky;bottom:0;background:#eaf1ed;font-weight:800;border-top:2px solid #9db3a6}
+.rep-table td.n,.rep-table th.n{text-align:right;direction:ltr}
+#rpCtWrap th,#rpCtWrap td{text-align:center}#rpCtWrap th:first-child,#rpCtWrap td:first-child{text-align:right}
+.rep-table{font-size:12.5px}
+@media(min-width:700px){.report-sheet{left:50%;right:auto;transform:translateX(-50%);width:min(760px,94vw);max-height:80vh;bottom:70px;border-radius:16px}}
+@media print{.rep-table-wrap{max-height:none;overflow:visible}.rep-table th{position:static}}

@@ -1,0 +1,62 @@
+/* ===== v24: symbology panel ===== */
+.sympanel{margin-top:6px;padding:6px 0}.sympanel[hidden]{display:none}
+.sr{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--ln)}
+.sr input[type=color]{flex:none;width:38px;height:28px;padding:0;border:1px solid var(--bd);border-radius:6px;background:transparent}
+.sr .sv{flex:1;word-break:break-word;font-size:13px}.sr .sc{flex:none;min-width:34px;text-align:left;color:var(--mt);font-size:12px}
+
+
+/* ===== v28: lighter bottom bar ===== */
+#bar{background:#4a5263!important;border-top:1px solid #6a7283!important}
+#bar button{color:#d3d8e2!important}#bar button.on{color:#a9ccff!important}
+html[data-theme=dark] #bar{background:#2e333d!important;border-top-color:#444b58!important}
+/* ===== v27 ===== */
+.leaflet-popup-content td{white-space:pre-line}
+/* ===== v25: labels, calculator, palette ===== */
+.chip{padding:3px 9px;border:1px solid var(--bd);border-radius:14px;background:var(--pri2);font:inherit;font-size:12px;color:var(--fg)}
+.chip.ex{background:transparent;border-style:dashed}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid var(--bd);padding:0;font-size:13px;line-height:1;cursor:pointer;background:var(--sf);color:var(--fg)}
+.sw.on{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri)}
+.swc{width:34px;height:26px;padding:0;border:1px solid var(--bd);border-radius:6px;background:transparent}
+.labpanel{margin-top:6px;padding:6px 0}.labpanel[hidden]{display:none}
+.labpanel textarea{padding:6px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--fg)}
+
+/* ===== v31: whiter menu text; dark theme bottom icons like the "More" menu ===== */
+#bar button{color:#fff!important}
+#bar button span{color:#fff!important}
+#bar button.on,#bar button.on span{color:#cfe2ff!important}
+#bar button.on{background:rgba(255,255,255,.14)!important;border-radius:10px!important}
+html[data-theme=dark] #bar button{color:var(--pri)!important}
+html[data-theme=dark] #bar button span{color:#fff!important}
+html[data-theme=dark] #bar button.on{color:#9cc2ff!important;background:rgba(91,155,255,.2)!important}
+html[data-theme=dark] #bar button.on span{color:#fff!important}
+html[data-theme=dark] #top{color:#fff}
+html[data-theme=dark] #tSearch,html[data-theme=dark] .ib{color:#fff!important}
+html[data-theme=dark] .pill,html[data-theme=dark] button.pill{color:#fff}
+/* ===== v38: identify → selection & spatial join tab ===== */
+.chg{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+.chp{display:inline-flex!important;align-items:center;gap:4px;font-size:12px;padding:5px 9px;border:1px solid var(--bd);border-radius:16px;background:var(--pri2)}
+.chp input{margin:0}
+#saRows .sar{margin:4px 0}
+#saRows select,#saRows input.v{font:inherit;font-size:13px;padding:7px;border:1px solid var(--bd);border-radius:8px;background:var(--sf,#fff);color:var(--fg);min-width:0}
+#saRows .row{gap:4px;flex-wrap:nowrap}#saRows .row select{flex:1}
+/* v41: join form like QGIS */
+.sjh{font-weight:700;font-size:13px;margin:10px 0 2px}.sjc{font-weight:400;font-size:12px;color:var(--mt,#555)}
+#atAct[hidden]{display:none}
+.pgv{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #8e44ad;box-sizing:border-box;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.mkc{border:1px solid var(--bd);border-radius:10px;padding:8px;margin:6px 0;background:var(--pri2)}
+.mkc .g2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:3px 0}
+.mkc input,.mkc select{width:100%;box-sizing:border-box;font:inherit;font-size:13px;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--sf,#fff);color:var(--fg);min-width:0}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.bgrid.c2{grid-template-columns:repeat(2,1fr)}
+.bgrid>.btn{width:100%;margin:0;padding:11px 6px;font-size:13px;line-height:1.5;text-align:center;box-sizing:border-box}
+.bgrid>.full{grid-column:1/-1}
+.idr{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;margin:8px 0}
+.idr input{width:100%;box-sizing:border-box}
+#idPaneSel label:not(.chp):not(.scp){display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;margin:8px 0}
+#idPaneSel label select,#idPaneSel label input[type=number],#idPaneSel label textarea{width:100%;box-sizing:border-box;font-weight:400}
+.scp{display:flex;gap:8px;align-items:flex-start;font-size:13px;padding:8px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--pri2);margin:8px 0}
+.scp small{display:block;color:var(--mt,#555);font-size:12px;margin-top:2px;font-weight:400}
+details.opd{margin:6px 0;font-size:12px;color:var(--mt,#555);line-height:1.9}
+.sjg .chp{font-size:12px;padding:7px 8px}
+.sjg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.sjg .chp{border-radius:10px;justify-content:flex-start}
+#sjPv{font-size:12px;color:var(--mt,#555);margin:6px 0 2px;line-height:1.8}
