@@ -5592,12 +5592,36 @@ function netDraw(r,cl,skipEdges){
  if(eo.length)blGeo(netMLS(eo),'#e53935');
  r.offV.slice(0,1500).forEach(v=>blPt(nwLL(G.nodes[v.node].ll),'#ff6d00',10));
  r.offC.slice(0,2500).forEach(c=>blPt(nwLL(c.ll),'#8e44ad',8))}
+/* طرف پایین‌دست یک شیر بسته: خطوط کوچک‌تر (رتبه‌ی معادل فولادی/پلی‌اتیلن) پایین‌دست‌اند؛ اگر سایزها برابر/نامشخص باشند هر دو طرف انتخاب می‌شود */
+function netDownSides(G,node){
+ const adj=G.adj[node]||[],rk=adj.map(a=>niFlowRank(niLineSpecForEdge(G.edges[a.e]))),known=rk.filter(x=>x!=null);
+ const mx=known.length?Math.max(...known):null,mn=known.length?Math.min(...known):null;
+ if(known.length<1||mx-mn<=0.01)return{only:null,r0:mx,note:known.length?'سایز خط دو طرف شیر برابر است؛ هر دو طرف انتخاب شد':'سایز خط‌های اطراف شیر نامشخص است؛ هر دو طرف انتخاب شد'};
+ const only=new Set();let unk=false;adj.forEach((a,i)=>{if(rk[i]==null){only.add(a.e);unk=true}else if(rk[i]<mx-0.01)only.add(a.e)});
+ return{only,r0:Math.max(...adj.map((a,i)=>only.has(a.e)&&rk[i]!=null?rk[i]:-1)),note:unk?'خطی با سایز نامشخص کنار شیر هست؛ جزو پایین‌دست حساب شد':''}}
 function netAnalyze(){
  const G=NET.G;if(!G)return;
  blClear();netChips();
  NET.srcNodes.forEach(n=>blPt(nwLL(G.nodes[n].ll),'#00a65a',13));
  const cl=new Set(NET.closed.keys());
- if(!NET.srcNodes.size){NET.closed.forEach(v=>blPt(nwLL(G.nodes[v.node].ll),'#ffd600',15));$('netRes').innerHTML=(cl.size?`<b>شیرهای انتخاب‌شده برای بستن:</b> ${nwFa(cl.size)}<br>`:'')+'<div style="color:#b26a00;margin-top:4px"><b>مبدأ گاز مشخص نشده است.</b> برای محاسبه‌ی طول خطوط، شیرها و نقاط خارج از سرویس، ابتدا لایه‌ی ایستگاه را انتخاب کنید یا ورودی شبکه را روی نقشه تعیین کنید. در وضعیت فعلی فقط انتخاب شیرها ثبت شده و نتیجه‌ی قطع سرویس قابل محاسبه نیست.</div>';return}
+ if(!NET.srcNodes.size){
+  if(!cl.size){$('netRes').innerHTML='<span style="color:#666">شیری بسته نشده است. «لمس شیر روی نقشه» را بزنید یا شیر را از فهرست اضافه کنید.</span><div style="color:#b26a00;margin-top:4px">منبع گاز مشخص نشده است؛ با انتخاب منبع، محاسبه‌ی دقیق‌تر (مسیر جایگزین) انجام می‌شود.</div>';return}
+  /* بدون منبع: قاعده‌ی «بعد از شیر» با تعیین طرف پایین‌دست از روی سایز خط */
+  const entries=[],notes=[];
+  NET.closed.forEach(v=>{const s=netDownSides(G,v.node),vr=niValveRank(v);entries.push({n:v.node,name:v.name,side:'down',only:s.only,r0:vr!=null?vr:s.r0});if(s.note)notes.push(v.name+': '+s.note)});
+  const vrk=n=>{const vs=NET.valves.filter(v=>v.node===n);for(const v of vs){const k=niValveRank(v);if(k!=null)return k}return null};
+  const dr=netDownRule(G,new Set(),entries,NET.valveNodes,vrk,new Set(cl));
+  const offE=[...dr.edges];let len=0;offE.forEach(i=>{len+=G.edges[i].len});
+  const stopV=dr.stops.map(s=>({node:s.n,reason:s.reason,v:NET.valves.find(v=>v.node===s.n)||null}));
+  const r={offE,len,offV:[],offC:NET.conns.filter(c=>dr.edges.has(c.edge)),stopV};
+  netDraw(r,cl);stopV.forEach(s=>blPt(nwLL(G.nodes[s.node].ll),'#212121',9));
+  NET.closed.forEach(v=>blPt(nwLL(G.nodes[v.node].ll),'#ffd600',15));
+  let h=`<div><b>شیرهای بسته:</b> ${nwFa(cl.size)} <span style="color:#666;font-size:12px">(🟡 زرد چشمک‌زن)</span></div><div style="color:#b26a00;margin-top:4px;font-size:12px">منبع گاز مشخص نشده است؛ طرف پایین‌دست هر شیر از روی سایز خط (طرف کوچک‌تر) و قاعده‌ی شیر هم‌سایز تعیین شد. این نتیجه فرضی است و مسیر جایگزین (حلقه) را در نظر نمی‌گیرد؛ برای نتیجه‌ی دقیق، منبع ورودی را تعیین کنید.</div>`;
+  if(!offE.length)h+='<div style="color:#2e7d32;font-weight:700;margin-top:4px">✔ بعد از شیرهای بسته‌شده خطی برای قطع شدن پیدا نشد.</div>';
+  else h+=`<div style="margin-top:4px"><span style="color:#e53935">━</span> خطوط بعد از شیر (قطع گاز): <b>${nwLen(len)}</b> <span style="color:#666">(${nwFa(offE.length)} تکه)</span></div>`+(NET.hasC?`<div><span style="color:#8e44ad">●</span> نقطه‌ی قطع‌شده: <b>${nwFa(r.offC.length)}</b></div>`:'')+(stopV.length?`<div style="font-size:12px;color:#444">پایان مسیر در ${nwFa(stopV.length)} شیر (⚫): ${stopV.map(s=>`<button class="chip" data-z="${G_ll({node:s.node})}">${esc(s.reason)}</button>`).join('')}</div>`:'<div style="font-size:12px;color:#444">مسیرها تا انتهای شبکه ادامه یافتند.</div>');
+  notes.forEach(n=>{h+=`<div style="color:#b26a00;font-size:12px">⚠ ${esc(n)}</div>`});
+  NET.cutLast=netCutBuild(r,cl);h+=netCutHtml(r);
+  $('netRes').innerHTML=h;netFit();return}
  if(!cl.size){$('netRes').innerHTML='<span style="color:#666">شیری بسته نشده است. «لمس شیر روی نقشه» را بزنید یا شیر را از فهرست اضافه کنید.</span>';return}
  const cur=nwRun(G,NET.srcNodes,cl),r=netDiff(cur,cl);
  netDraw(r,cl);
@@ -5624,7 +5648,8 @@ function netCutBuild(r,cl){
   const c=p.c.slice(e.a,e.b+1);g.pieces.push(c);g.len+=e.len;if(!g.first)g.first=c[0]});
  const lineFeats=[...groups.values()].sort((a,b)=>b.len-a.len).map(g=>({type:'Feature',properties:{...g.props,'نوع':'خط قطع گاز','طول قطع‌شده (متر)':Math.round(g.len*10)/10,'تعداد تکه':g.pieces.length},geometry:g.pieces.length===1?{type:'LineString',coordinates:g.pieces[0]}:{type:'MultiLineString',coordinates:g.pieces},_name:g.name,_len:g.len,_first:g.first}));
  const valveFeats=[...NET.closed.values()].map(v=>({type:'Feature',properties:{...((v.f&&v.f.properties)||{}),'نام':v.name,'وضعیت':'بسته'},geometry:{type:'Point',coordinates:G.nodes[v.node].ll.slice()}}));
- const offValveFeats=r.offV.map(v=>({type:'Feature',properties:{...((v.f&&v.f.properties)||{}),'نام':v.name,'وضعیت':'خارج از سرویس (پایین‌دست)'},geometry:{type:'Point',coordinates:G.nodes[v.node].ll.slice()}}));
+ const offValveFeats=r.offV.map(v=>({type:'Feature',properties:{...((v.f&&v.f.properties)||{}),'نام':v.name,'وضعیت':'خارج از سرویس (پایین‌دست)'},geometry:{type:'Point',coordinates:G.nodes[v.node].ll.slice()}}))
+ (r.stopV||[]).forEach(s=>offValveFeats.push({type:'Feature',properties:{...((s.v&&s.v.f&&s.v.f.properties)||{}),'نام':s.v?s.v.name:'شیر','وضعیت':'پایان مسیر ('+s.reason+')'},geometry:{type:'Point',coordinates:G.nodes[s.node].ll.slice()}}));
  return{lineFeats,valveFeats,offValveFeats,key:[...cl].sort((a,b)=>a-b).join(',')}}
 function netCutLayers(){
  const c=NET.cutLast;if(!c||(!c.lineFeats.length&&!c.valveFeats.length))return toast('خط یا شیر بسته‌ای برای ساخت لایه نیست');
@@ -5658,7 +5683,7 @@ function netCutCombo(kind){
   if(!a||!b||!layers.includes(a)||!layers.includes(b))return toast('ابتدا «ساخت لایه‌های قطع گاز» را بزنید');
   svSel.clear();svSel.add(a.id);svSel.add(b.id);svSeen.add(a.id);svSeen.add(b.id);$('sSave').classList.remove('show');openSheet('sSave');return}
  const mk=(arr,n)=>arr.map(f=>({type:'Feature',properties:{...f.properties,'نوع عارضه':n},geometry:f.geometry}));
- const L1=mk(c.lineFeats,'خط قطع گاز'),L2=mk(c.valveFeats,'شیر بسته‌شده'),L3=mk(c.offValveFeats,'شیر خارج از سرویس');
+ const L1=mk(c.lineFeats,'خط قطع گاز'),L2=mk(c.valveFeats,'شیر بسته‌شده'),L3=c.offValveFeats.map(f=>({type:'Feature',properties:{...f.properties,'نوع عارضه':String(f.properties['وضعیت']||'').startsWith('پایان')?'شیر پایان مسیر':'شیر خارج از سرویس'},geometry:f.geometry}));
  const fc={type:'FeatureCollection',name:'GeoNegar_cut_valves_lines',features:[...L1,...L2,...L3]};
  try{netDl(new Blob([JSON.stringify(fc)],{type:'application/geo+json'}),'GeoNegar_cut_valves_lines_'+new Date().toISOString().slice(0,10)+'.geojson');
   toast(`خروجی ترکیبی: ${nwFa(L1.length)} خط + ${nwFa(L2.length+L3.length)} شیر در یک فایل`,5000)}catch(e){toast('ساخت خروجی ممکن نشد: '+(e&&e.message||e))}}
@@ -5669,7 +5694,8 @@ function netRepCombo(){
  const r=NET.repLast,G=NET.G;if(!r||!G)return toast('ابتدا یک نقطه روی خط برای تعمیر انتخاب کنید');
  const vp=n=>{const v=NET.valves.find(x=>x.node===n);return{...((v&&v.f&&v.f.properties)||{})}};
  const sideT={up:'بالادست',down:'پایین‌دست',unknown:'نامشخص'};
- const feats=[...netEdgeFeats(r.isoE,{'نوع عارضه':'بخش جداشده (محل تعمیر)'}),...netEdgeFeats(r.xE,{'نوع عارضه':'پایین‌دست بدون مسیر جایگزین'})];
+ const feats=[...netEdgeFeats(r.isoE,{'نوع عارضه':'بخش جداشده (محل تعمیر)'}),...netEdgeFeats(r.xE,{'نوع عارضه':'پایین‌دست بدون مسیر جایگزین'}),...netEdgeFeats(r.dE||[],{'نوع عارضه':'بعد از شیر (قاعده شیر هم‌سایز)'})];
+ (r.stopV||[]).forEach(s=>feats.push({type:'Feature',properties:{...vp(s.n),'نوع عارضه':'شیر پایان مسیر','علت پایان':s.reason},geometry:{type:'Point',coordinates:G.nodes[s.n].ll.slice()}}));
  r.bl.forEach(b=>feats.push({type:'Feature',properties:{...vp(b.n),'نام':b.name,'نوع عارضه':'شیر برای بستن','ترتیب بستن':b.order,'سمت':sideT[b.side]||'نامشخص'},geometry:{type:'Point',coordinates:G.nodes[b.n].ll.slice()}}));
  r.offV.forEach(v=>feats.push({type:'Feature',properties:{...((v.f&&v.f.properties)||{}),'نام':v.name,'نوع عارضه':'شیر خارج از سرویس'},geometry:{type:'Point',coordinates:G.nodes[v.node].ll.slice()}}));
  if(!feats.length)return toast('موردی برای خروجی نیست');
@@ -5950,6 +5976,20 @@ niFields();
 niRefreshSaved();
 /* ---------- پایان تحلیل محدوده تأثیر شیرها ---------- */
 /* ---------- تعمیر خط: کدام شیرها باید بسته شوند ---------- */
+/* قاعده‌ی «بعد از شیر» (بدون منبع): از هر شیر مرزیِ پایین‌دست/نامشخص، خطوط تا شیر بعدی انتخاب می‌شوند؛
+   اگر شیر بعدی هم‌سایز باشد مسیر ادامه می‌یابد، وگرنه (سایز متفاوت یا نامشخص) همان‌جا پایان مسیر است. */
+function netDownRule(G,isoEdges,bl,valveNodes,rankOfNode,stopNodes){
+ const out=new Set(),stops=new Map(),notes=[],same=(a,b)=>a!=null&&b!=null&&Math.abs(a-b)<=0.01;
+ bl.forEach(b=>{if(b.side==='up')return;
+  const r0=b.r0!=null?b.r0:rankOfNode(b.n),seen=new Set([b.n]),q=[];
+  if(r0==null)notes.push({n:b.n,name:b.name,why:'سایز شیر مرزی نامشخص است؛ مسیر تا اولین شیر بعدی انتخاب شد'});
+  const visit=n=>{if(seen.has(n))return;seen.add(n);
+   if(stopNodes&&stopNodes.has(n)){stops.set(n,{n,rank:null,from:b.n,reason:'شیر بسته‌ی دیگر'});return}
+   if(valveNodes.has(n)){const rk=rankOfNode(n);if(!(r0!=null&&same(rk,r0))){stops.set(n,{n,rank:rk,from:b.n,reason:rk==null?'سایز نامشخص':'سایز متفاوت'});return}}
+   q.push(n)};
+  G.adj[b.n].forEach(a=>{if(isoEdges.has(a.e)||(b.only&&!b.only.has(a.e)))return;out.add(a.e);visit(a.to)});
+  for(let h=0;h<q.length;h++)G.adj[q[h]].forEach(a=>{if(isoEdges.has(a.e)||out.has(a.e))return;out.add(a.e);visit(a.to)})});
+ return{edges:out,stops:[...stops.values()],notes}}
 function netRepair(near,p){
  const G=NET.G,e0=NET.parts[near.pi].seg[near.i];
  if(e0<0||e0===undefined)return toast('این نقطه روی خط شبکه نیست');
@@ -5970,16 +6010,23 @@ function netRepair(near,p){
  const damageRank=niFlowRank(damagedSpec),sideOrder={up:0,down:1,unknown:2};const bl=[...iso.bound].map(n=>{const vs=NET.valves.filter(v=>v.node===n),v=vs[0],spec=v?niValveSpec(v):null,rank=v?niValveRank(v):null;let side='unknown';if(rank!=null&&damageRank!=null){if(rank>damageRank+0.01)side='up';else if(rank<damageRank-0.01)side='down';else if(sourceDist&&Number.isFinite(sourceDist[n])&&Number.isFinite(damageDist)&&Math.abs(sourceDist[n]-damageDist)>0.05)side=sourceDist[n]<damageDist?'up':'down'}return{n,ll:G.nodes[n].ll,name:v?v.name+(vs.length>1?` (+${nwFa(vs.length-1)})`:''):'شیر',side,spec,rank}}).sort((a,b)=>sideOrder[a.side]-sideOrder[b.side]||(a.side==='up'?(b.rank||0)-(a.rank||0):a.side==='down'?(a.rank||0)-(b.rank||0):0)||fxD(a.ll,p)-fxD(b.ll,p));
  bl.slice(0,300).forEach((b,i)=>{const m=blPt(nwLL(b.ll),'#ffd600',15);if(m)m.bindTooltip(String(i+1),{permanent:true,direction:'center',className:'nwnum',opacity:1})});
  NET.rep={bound:bl.map(b=>b.n)};
+ let dr=null,drLen=0;
+ if(!hasSource&&bl.length){const vr=n=>{const vs=NET.valves.filter(v=>v.node===n);for(const v of vs){const k=niValveRank(v);if(k!=null)return k}return null};
+  dr=netDownRule(G,iso.edges,bl,NET.valveNodes,vr);dr.edges.forEach(i=>{drLen+=G.edges[i].len});
+  if(dr.edges.size)blGeo(netMLS([...dr.edges]),'#e53935');
+  dr.stops.forEach(s=>blPt(nwLL(G.nodes[s.n].ll),'#212121',9))}
  let h='';
  if(!bl.length)h+='<div style="color:#c62828;font-weight:700">⚠ در این بخش از شبکه هیچ شیری وجود ندارد؛ با شیرهای این شبکه نمی‌توان محل را جدا کرد.</div>';
  else h+=`<div><b>برای تعمیر این نقطه باید ${nwFa(bl.length)} شیر بسته شود</b> <span style="color:#666;font-size:12px">(🟡 شماره‌دار؛ ابتدا بالادستِ سایز بزرگ‌تر، سپس پایین‌دستِ سایز کوچک‌تر)</span></div><div>${bl.map((b,i)=>`<button class="chip" data-z="${b.ll[1]},${b.ll[0]}">${nwFa(i+1)}. ${b.side==='up'?'⬆ بالادست':b.side==='down'?'⬇ پایین‌دست':'↔ جهت نامشخص'} — ${esc(b.name)}${b.spec?` (${nwFa(b.spec.value)} ${b.spec.unit.startsWith('inch')?'اینچ':'میلی‌متر'})`:''}</button>`).join('')}</div><small style="color:var(--mt)">جهت بر اساس رتبه معادل فولادی/پلی‌اتیلن و سایز خط/شیر تعیین شده؛ موارد هم‌رتبه یا فاقد مشخصات تا تعیین ورودی/بررسی میدانی نامشخص می‌مانند.</small>`;
  if(srcIn)h+='<div style="color:#c62828;margin-top:4px">⚠ یک منبع (ایستگاه / ورودی) داخل همین بخش است؛ با بستن شیرهای بالا آن منبع هم از شبکه جدا نمی‌شود و جداسازی کامل نیست.</div>';
  h+=`<div style="margin-top:6px"><span style="color:#ff6d00">━</span> بخش جداشده (محل تعمیر): <b>${nwLen(rl)}</b> <span style="color:#666">(${nwFa(iso.edges.size)} تکه)</span>`+(NET.hasC?` — <span style="color:#8e44ad">●</span> نقطه داخل بخش: <b>${nwFa(rc.length)}</b>`:'')+'</div>';
- if(!hasSource)h+='<div style="color:#b26a00;margin-top:4px">منبع واقعی متصل نشده است؛ ترتیب جهت‌دار شیرهای مرزی در صورت وجود سایز از بزرگ‌ترین رتبه معادل فولادی/پلی‌اتیلن به کوچک‌ترها به‌صورت فرضی تعیین می‌شود. اثر قطع سرویس و مسیر جایگزین تا تعیین ورودی واقعی قابل محاسبه نیست.</div>';
+ if(!hasSource)h+='<div style="color:#b26a00;margin-top:4px">منبع واقعی متصل نشده است؛ ترتیب جهت‌دار شیرهای مرزی بر اساس سایز به‌صورت فرضی تعیین می‌شود. برای خطوط بعد از شیر از «قاعده‌ی شیر هم‌سایز» استفاده شد؛ مسیر جایگزین (حلقه) فقط با تعیین ورودی واقعی محاسبه می‌شود.</div>';
+ if(dr){if(dr.edges.size)h+=`<div style="margin-top:4px"><span style="color:#e53935">━</span> خطوط بعد از شیر (قاعده‌ی شیر هم‌سایز): <b>${nwLen(drLen)}</b> <span style="color:#666">(${nwFa(dr.edges.size)} تکه)</span></div>`+(dr.stops.length?`<div style="font-size:12px;color:#444">پایان مسیر در ${nwFa(dr.stops.length)} شیر (⚫): ${dr.stops.map(s=>`<button class="chip" data-z="${G.nodes[s.n].ll[1]},${G.nodes[s.n].ll[0]}">${esc(s.reason)}</button>`).join('')}</div>`:'<div style="font-size:12px;color:#444">مسیرها تا انتهای شبکه ادامه یافتند (شیر دیگری در مسیر نبود).</div>')+`<small style="color:var(--mt)">قاعده: از هر شیر مرزی، خطوط تا شیر بعدی انتخاب می‌شوند؛ شیر هم‌سایز مسیر را ادامه می‌دهد و شیر با سایز متفاوت یا نامشخص پایان مسیر است.</small>`;
+  dr.notes.forEach(n=>{h+=`<div style="color:#b26a00;font-size:12px">⚠ ${esc(n.name)}: ${esc(n.why)}</div>`})}
  if(hasSource&&(xE.length||r.offV.length||xC.length))h+=`<div><span style="color:#e53935">━</span> پایین‌دستِ بدون مسیر جایگزین (اضافه بر بخش جداشده): <b>${nwLen(xl)}</b>${r.offV.length?` — شیر: <b>${nwFa(r.offV.length)}</b>`:''}${NET.hasC?` — نقطه: <b>${nwFa(xC.length)}</b>`:''}</div>`;
  else if(hasSource&&bl.length)h+='<div style="color:#2e7d32">✔ جز همین بخش، جای دیگری قطع نمی‌شود.</div>';
  if(bl.length)h+='<div class="row"><button class="btn g" data-apply="1">اعمال این شیرها در «بستن شیر»</button></div>';
- NET.repLast={isoE:[...iso.edges],xE:xE.slice(),bl:bl.map((b,k)=>({n:b.n,ll:b.ll,name:b.name,side:b.side,order:k+1})),offV:r.offV.slice()};
+ NET.repLast={isoE:[...iso.edges],xE:xE.slice(),bl:bl.map((b,k)=>({n:b.n,ll:b.ll,name:b.name,side:b.side,order:k+1})),offV:r.offV.slice(),dE:dr?[...dr.edges]:[],stopV:dr?dr.stops.map(s=>({n:s.n,reason:s.reason})):[]};
  if(bl.length||iso.edges.size)h+='<div class="row"><button class="btn" data-repcombo="1">⬇ خروجی ترکیبی شیر + خط (یک فایل GeoJSON)</button></div>';
  $('netRes').innerHTML=h;netFit()}
 /* ---------- لمس نقشه / کلیک‌های نتیجه ---------- */
