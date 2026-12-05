@@ -5647,8 +5647,32 @@ function netCutHtml(r){
  h+=`<details open><summary>شیرهای بسته‌شده (${nwFa(c.valveFeats.length)})</summary><div>${[...NET.closed.values()].map(v=>`<button class="chip" data-z="${G_ll(v)}">🔒 ${esc(v.name)}</button>`).join('')}</div></details>`;
  const cur=NET.cutLayers&&NET.cutKey===c.key;
  h+=`<div class="row"><button class="btn g" data-cutmk="1">${cur?'به‌روزرسانی لایه‌های قطع گاز':'ساخت لایه‌های قطع گاز در منوی لایه‌ها'}</button></div>`;
+ h+='<div class="row"><button class="btn" data-cutcombo="geojson">⬇ خروجی ترکیبی شیر + خط (یک فایل GeoJSON)</button></div>';
+ if(cur&&NET.cutLayers.line&&NET.cutLayers.valve)h+='<div class="row"><button class="btn g" data-cutcombo="sheet">خروجی ترکیبی با فرمت‌های دیگر (GPKG / QGIS / ZIP / CSV)</button></div>';
  if(cur){h+='<div class="row">'+(NET.cutLayers.line?'<button class="btn" data-cutexp="line">خروجی «خطوط قطع گاز»</button>':'')+(NET.cutLayers.valve?'<button class="btn" data-cutexp="valve">خروجی «شیرهای بسته‌شده»</button>':'')+'</div>'}
  return h+'</div>'}
+function netCutCombo(kind){
+ const c=NET.cutLast;if(!c||(!c.lineFeats.length&&!c.valveFeats.length&&!c.offValveFeats.length))return toast('خط یا شیر بسته‌ای برای خروجی نیست');
+ if(kind==='sheet'){const a=NET.cutLayers&&NET.cutLayers.line,b=NET.cutLayers&&NET.cutLayers.valve;
+  if(!a||!b||!layers.includes(a)||!layers.includes(b))return toast('ابتدا «ساخت لایه‌های قطع گاز» را بزنید');
+  svSel.clear();svSel.add(a.id);svSel.add(b.id);svSeen.add(a.id);svSeen.add(b.id);$('sSave').classList.remove('show');openSheet('sSave');return}
+ const mk=(arr,n)=>arr.map(f=>({type:'Feature',properties:{...f.properties,'نوع عارضه':n},geometry:f.geometry}));
+ const L1=mk(c.lineFeats,'خط قطع گاز'),L2=mk(c.valveFeats,'شیر بسته‌شده'),L3=mk(c.offValveFeats,'شیر خارج از سرویس');
+ const fc={type:'FeatureCollection',name:'GeoNegar_cut_valves_lines',features:[...L1,...L2,...L3]};
+ try{download(new Blob([JSON.stringify(fc)],{type:'application/geo+json'}),'GeoNegar_cut_valves_lines_'+new Date().toISOString().slice(0,10)+'.geojson');
+  toast(`خروجی ترکیبی: ${nwFa(L1.length)} خط + ${nwFa(L2.length+L3.length)} شیر در یک فایل`,5000)}catch(e){toast('ساخت خروجی ممکن نشد')}}
+function netEdgeFeats(idx,props){const G=NET.G,groups=new Map();
+ idx.forEach(i=>{const e=G.edges[i],p=NET.parts[e.pi];if(!p)return;const key=Number.isInteger(p.sourceFeatureIndex)?p.sourceFeatureIndex:'p'+e.pi;let g=groups.get(key);if(!g){const sp={...(p.sourceProperties||{})};delete sp.__sourceFeatureIndex;g={props:sp,len:0,pieces:[]};groups.set(key,g)}g.pieces.push(p.c.slice(e.a,e.b+1));g.len+=e.len});
+ return[...groups.values()].map(g=>({type:'Feature',properties:{...g.props,...props,'طول (متر)':Math.round(g.len*10)/10,'تعداد تکه':g.pieces.length},geometry:g.pieces.length===1?{type:'LineString',coordinates:g.pieces[0]}:{type:'MultiLineString',coordinates:g.pieces}}))}
+function netRepCombo(){
+ const r=NET.repLast,G=NET.G;if(!r||!G)return toast('ابتدا یک نقطه روی خط برای تعمیر انتخاب کنید');
+ const vp=n=>{const v=NET.valves.find(x=>x.node===n);return{...((v&&v.f&&v.f.properties)||{})}};
+ const sideT={up:'بالادست',down:'پایین‌دست',unknown:'نامشخص'};
+ const feats=[...netEdgeFeats(r.isoE,{'نوع عارضه':'بخش جداشده (محل تعمیر)'}),...netEdgeFeats(r.xE,{'نوع عارضه':'پایین‌دست بدون مسیر جایگزین'})];
+ r.bl.forEach(b=>feats.push({type:'Feature',properties:{...vp(b.n),'نام':b.name,'نوع عارضه':'شیر برای بستن','ترتیب بستن':b.order,'سمت':sideT[b.side]||'نامشخص'},geometry:{type:'Point',coordinates:G.nodes[b.n].ll.slice()}}));
+ r.offV.forEach(v=>feats.push({type:'Feature',properties:{...((v.f&&v.f.properties)||{}),'نام':v.name,'نوع عارضه':'شیر خارج از سرویس'},geometry:{type:'Point',coordinates:G.nodes[v.node].ll.slice()}}));
+ if(!feats.length)return toast('موردی برای خروجی نیست');
+ try{download(new Blob([JSON.stringify({type:'FeatureCollection',name:'GeoNegar_repair_valves_lines',features:feats})],{type:'application/geo+json'}),'GeoNegar_repair_valves_lines_'+new Date().toISOString().slice(0,10)+'.geojson');toast('خروجی ترکیبی تعمیر: '+nwFa(feats.length)+' عارضه (خط + شیر) در یک فایل',5000)}catch(e){toast('ساخت خروجی ممکن نشد')}}
 function niCutDirectionHtml(closed,affected){
  if(!closed?.length)return'';const rows=[];
  closed.forEach(v=>{const a=niValveSpec(v),ar=niFlowRank(a);if(ar==null)return;const vals=(affected||[]).map(x=>({v:x,s:niValveSpec(x),rank:niFlowRank(niValveSpec(x))})).filter(x=>x.rank!=null);const down=vals.filter(x=>x.rank<ar-0.01),same=vals.filter(x=>Math.abs(x.rank-ar)<=0.01),reverse=vals.filter(x=>x.rank>ar+0.01);rows.push({v,a,ar,down:down.length,same:same.length,reverse:reverse.length})});
@@ -5954,6 +5978,8 @@ function netRepair(near,p){
  if(hasSource&&(xE.length||r.offV.length||xC.length))h+=`<div><span style="color:#e53935">━</span> پایین‌دستِ بدون مسیر جایگزین (اضافه بر بخش جداشده): <b>${nwLen(xl)}</b>${r.offV.length?` — شیر: <b>${nwFa(r.offV.length)}</b>`:''}${NET.hasC?` — نقطه: <b>${nwFa(xC.length)}</b>`:''}</div>`;
  else if(hasSource&&bl.length)h+='<div style="color:#2e7d32">✔ جز همین بخش، جای دیگری قطع نمی‌شود.</div>';
  if(bl.length)h+='<div class="row"><button class="btn g" data-apply="1">اعمال این شیرها در «بستن شیر»</button></div>';
+ NET.repLast={isoE:[...iso.edges],xE:xE.slice(),bl:bl.map((b,k)=>({n:b.n,ll:b.ll,name:b.name,side:b.side,order:k+1})),offV:r.offV.slice()};
+ if(bl.length||iso.edges.size)h+='<div class="row"><button class="btn" data-repcombo="1">⬇ خروجی ترکیبی شیر + خط (یک فایل GeoJSON)</button></div>';
  $('netRes').innerHTML=h;netFit()}
 /* ---------- لمس نقشه / کلیک‌های نتیجه ---------- */
 map.on('click',e=>{
@@ -5989,6 +6015,8 @@ $('netRes').onclick=e=>{
   NET.closed.clear();NET.rep.bound.forEach(n=>{const v=NET.valves.find(v=>v.node===n);if(v)NET.closed.set(n,v)});
   netTab('close');netCutLayers();return}
  if(e.target.closest('[data-cutmk]')){netCutLayers();return}
+ const cb=e.target.closest('[data-cutcombo]');if(cb){netCutCombo(cb.dataset.cutcombo);return}
+ if(e.target.closest('[data-repcombo]')){netRepCombo();return}
  const ex=e.target.closest('[data-cutexp]');
  if(ex){const L_=NET.cutLayers&&NET.cutLayers[ex.dataset.cutexp];if(L_&&layers.includes(L_))exportResult(L_);else toast('لایه در دسترس نیست؛ دوباره بسازید')}};
 $('netChips').onclick=e=>{const x=e.target.closest('[data-x]');if(x){NET.closed.delete(+x.dataset.x);netAnalyze()}};
