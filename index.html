@@ -982,7 +982,7 @@ return new Promise(function(r){res=r})}})();
  <button type="button" data-fix="topology" class="on" role="tab" aria-selected="true">بررسی و اصلاح توپولوژی</button>
 </div>
 <div id="fixEditPane" role="tabpanel" hidden>
-<div class="row" style="margin:0 0 6px"><button class="btn g" id="eAttr">اطلاعات عارضه</button><button class="btn g" id="eNew">خط جدید</button><button class="btn g" id="ePt">نقطه روی خط</button><label style="font-size:13px"><input type="checkbox" id="eSnap" checked> چسبیدن (Snap)</label></div>
+<div class="row" style="margin:0 0 6px"><button class="btn g" id="eNew">خط جدید</button><button class="btn g" id="ePt">نقطه روی خط</button><label style="font-size:13px"><input type="checkbox" id="eSnap" checked> چسبیدن (Snap)</label></div>
 </div><!-- fixEditPane -->
 <div id="fixTopologyPane" role="tabpanel"><h3>بررسی عارضه و آماده‌سازی توپولوژی</h3>
 <div style="font-weight:700;font-size:14px;margin:6px 0">۱) آماده‌سازی شبکه برای تحلیل</div>
@@ -1034,14 +1034,14 @@ return new Promise(function(r){res=r})}})();
 .nwnum{background:#ffd600!important;border:2px solid #212121!important;color:#000!important;font-weight:800;border-radius:50%;padding:0 6px!important;box-shadow:none!important}.nwnum:before{display:none!important}
 </style>
 <div id="sNet" class="sheet"><h3>تحلیل شبکه</h3>
-<div class="lay" style="margin:6px 0"><b>وضعیت آماده‌سازی توپولوژی</b><div id="netPrepStatus" style="font-size:12px;margin:4px 0">برای استفاده از تحلیل شبکه، ابتدا از منوی «بررسی عارضه» شبکه را آماده کنید.</div><button class="btn g" id="netOpenPrep">رفتن به بررسی عارضه و آماده‌سازی شبکه</button></div>
+<div class="lay" style="margin:6px 0"><b>وضعیت آماده‌سازی توپولوژی</b><div id="netPrepStatus" style="font-size:12px;margin:4px 0">برای استفاده از تحلیل شبکه، ابتدا از منوی «اصلاح عارضه ← بررسی و اصلاح توپولوژی» شبکه را آماده کنید.</div><button class="btn g" id="netOpenPrep">رفتن به اصلاح عارضه و آماده‌سازی شبکه</button></div>
 <div id="netWork" style="display:none">
 <div id="netSourceBox" style="border:1px solid var(--bd);border-radius:10px;padding:8px;margin:6px 0;background:var(--sf,#fff)">
  <div id="netSrcStatus" style="font-size:12px;line-height:1.8"></div>
  <div class="row"><button class="btn" id="netPickSrc">تعیین ورودی شبکه روی نقشه</button><button class="btn g" id="netClearSrc">حذف ورودی‌های دستی</button></div>
  <div style="font-size:11px;color:#666">منابع ورودی را دستی تعیین کنید؛ یک یا چند گره اتصال، سه‌راهی یا انتهای خط را با دکمه‌ی «تعیین ورودی شبکه روی نقشه» لمس کنید. هیچ ایستگاهی بدون تأیید شما منبع فرض نمی‌شود. برای تحلیل معتبر، حداقل یک ورودی لازم است.</div>
 </div>
-<div class="seg" id="netMainTabs" role="tablist" aria-label="نوع تحلیل شبکه">
+<div class="seg" id="netMainTabs" style="display:none" role="tablist" aria-label="نوع تحلیل شبکه">
  <button type="button" data-main="cut" class="on" role="tab" aria-selected="true">قطع گاز</button>
  <button type="button" data-main="impact" role="tab" aria-selected="false">محدوده‌های TIS / EIS</button>
 </div>
@@ -1058,7 +1058,7 @@ return new Promise(function(r){res=r})}})();
 <div class="row"><button class="btn" id="netPickR">لمس نقطه‌ی خط روی نقشه</button></div>
 </div>
 </div><!-- netCutPane -->
-<div id="netImpactPane" role="tabpanel" hidden>
+<div id="netImpactPane" role="tabpanel" hidden style="display:none!important">
 <details id="netImpactBox" open style="border:1px solid var(--bd);border-radius:10px;padding:8px;margin-top:10px">
  <summary style="cursor:pointer;font-weight:700">تحلیل محدوده تأثیر شیرها (TIS / EIS)</summary>
  <div style="font-size:11px;color:#666;margin:5px 0 8px">شیرهای واجد شرایط به‌صورت خودکار از روی فیلدهای سایز و جنس شناسایی می‌شوند؛ کاربر لازم نیست تک‌تک شیرها را انتخاب کند. موارد فاقد سایز یا جنس معتبر جداگانه گزارش می‌شوند. جهت مهندسی جریان در یک مقیاس معادل مشترک محاسبه می‌شود: فولادی ۲/۴/۶/۸ اینچ معادل پلی‌اتیلن ۶۳/۹۰/۱۲۵/۱۶۰ میلی‌متر است. در اتصال واقعی سه‌راهی تبدیلی T/F عبور بین دو جنس مجاز است؛ سایز خط با شیرهای نصب‌شده روی آن و رتبه مسیر کنترل می‌شود.</div>
@@ -4169,7 +4169,7 @@ function edDraw(){
    L.marker(mid,{icon:L.divIcon({className:'',html:'<div class="emw"><div class="em"></div></div>',iconSize:[24,24],iconAnchor:[12,12]})})
     .on('click',()=>{ed.pts.splice(i+1,0,mid);ed.sn.splice(i+1,0,false);ed.sel=i+1;edDraw();edInfo()}).addTo(edG)}})}
 function edInfo(){
- $('eAttr').className='btn'+(ed.mode==='attr'?'':' g');$('eNew').className='btn'+(ed.mode==='line'?'':' g');$('ePt').className='btn'+(ed.mode==='point'?'':' g');
+ $('eNew').className='btn'+(ed.mode==='line'?'':' g');$('ePt').className='btn'+(ed.mode==='point'?'':' g');
  $('eDelV').style.display=ed.sel!=null?'':'none';$('eEnd').textContent='افزودن در: '+(ed.front?'ابتدا':'انتها');
  const stt=v=>v==='l'?'<b style="color:#8e44ad">روی خط</b>':v?'<b style="color:#27ae60">روی رأس</b>':'<b style="color:#e67e22">آزاد</b>';
  let h;
@@ -4332,7 +4332,6 @@ async function startEdit(L_,f){
 function edPeek(msg){if(!$('sFix').classList.contains('show'))return;sheetPeek('sFix',true);toast(msg,4500)} /* کادر اصلاح عارضه هنگام ترسیم روی نقشه جمع می‌شود */
 $('eNew').onclick=async()=>{if(ed.pts.length>1&&!await dlg('خط ثبت‌نشده کنار گذاشته شود؟'))return;edReset();ed.mode='line';edInfo();edPeek('روی نقشه ضربه بزنید تا رأس‌های خط ثبت شوند؛ برای «ثبت» یا «لغو»، نوار پایین را لمس کنید یا بالا بکشید')};
 $('ePt').onclick=()=>{ed.mode='point';edInfo();edPeek('نزدیک خط موردنظر روی نقشه ضربه بزنید؛ برای «ثبت»، نوار پایین را لمس کنید یا بالا بکشید')};
-$('eAttr').onclick=()=>{clearPP();clearMv();ed.mode='attr';edInfo()};
 $('eEnd').onclick=()=>{ed.front=!ed.front;edInfo()};
 $('eUndo').onclick=()=>{if(ed.mode==='point')clearPP();else if(ed.mode==='line'&&ed.pts.length){ed.front?(ed.pts.shift(),ed.sn.shift()):(ed.pts.pop(),ed.sn.pop());ed.sel=null;edDraw()}edInfo()};
 $('eDelV').onclick=()=>{if(ed.sel==null)return;ed.pts.splice(ed.sel,1);ed.sn.splice(ed.sel,1);ed.sel=null;edDraw();edInfo()};
@@ -4343,7 +4342,7 @@ $('eSave').onclick=async()=>{
   if(!ed.mv||!ed.mvM)return;const mv=ed.mv,ll=ed.mvM.getLatLng(),L_=mv.L_;
   const fx=await userFix(true);if(!fx||ed.mv!==mv)return;
   mv.f.geometry.coordinates=[+ll.lng.toFixed(7),+ll.lat.toFixed(7)];applyStamp(mv.f,fx,'ویرایش');rebuild(L_);clearMv();ed.mode='attr';edInfo();return toast('موقعیت نقطه ذخیره شد')}
- if(ed.mode==='attr')return toast('در حالت «اطلاعات عارضه»، ذخیره از داخل پنجره هر عارضه انجام می‌شود');
+ if(ed.mode==='attr')return toast('برای ویرایش مشخصات، روی عارضه ضربه بزنید؛ ذخیره از داخل پنجره‌ی همان عارضه انجام می‌شود');
  if(ed.mode==='point'){
   if(!ed.pp)return toast('ابتدا روی یک خط ضربه بزنید');
   const fx=await userFix(true);if(!fx||!ed.pp)return;
@@ -5536,10 +5535,11 @@ function netShow(kind){
 $('netTabs').onclick=e=>{const b=e.target.closest('button');if(b)netTab(b.dataset.t)};
 $('netMainTabs').onclick=e=>{const b=e.target.closest('button[data-main]');if(!b)return;netMainTab(b.dataset.main)};
 function netMainTab(t){
+ t='cut'; /* فقط «قطع گاز» نمایش داده می‌شود؛ TIS/EIS از رابط حذف شده است */
  NET.mainTab=t;
  $('netMainTabs').querySelectorAll('button[data-main]').forEach(b=>{const on=b.dataset.main===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
  $('netCutPane').hidden=t!=='cut';$('netImpactPane').hidden=t!=='impact';
- if(t==='impact'){if(!NET.prepared||!NET.G){$('netImpactValves').textContent='ابتدا شبکه را در «بررسی عارضه و آماده‌سازی توپولوژی» آماده کنید.';return}niRefreshCandidates()}
+ if(t==='impact'){if(!NET.prepared||!NET.G){$('netImpactValves').textContent='ابتدا شبکه را در «اصلاح عارضه ← آماده‌سازی توپولوژی» آماده کنید.';return}niRefreshCandidates()}
  else if(NET.G)netAnalyze();
 }
 function netTab(t){
@@ -5860,7 +5860,7 @@ function niRenderResult(mode,stats){
  box.innerHTML=html;box.onclick=e=>{if(e.target.id==='netImpactSave'){niSaveCurrent();return}const b=e.target.closest('[data-ni-show]');if(b){niShowLayer(b.dataset.niShow);return}const pb=e.target.closest('[data-ni-poly]');if(pb){blClear();const k=pb.dataset.niPoly;if(k==='tis')niDrawPolygon(NET.impactPolygon,'#e53935');else if(k==='up')niDrawPolygon(NET.impactPolygon.up,'#1976d2');else if(k==='down')niDrawPolygon(NET.impactPolygon.down,'#e53935');else niDrawPolygon(NET.impactPolygon.union,'#8e44ad');netFit();return}if(e.target.id==='netImpactClear')blClear()};
 }
 $('netImpactRun').onclick=()=>{
- if(!NET.prepared||!NET.G||!NET.srcNodes.size)return toast('ابتدا از منوی بررسی عارضه شبکه را آماده کنید و حداقل یک منبع/ورودی را مشخص کنید');
+ if(!NET.prepared||!NET.G||!NET.srcNodes.size)return toast('ابتدا از منوی اصلاح عارضه شبکه را آماده کنید و حداقل یک منبع/ورودی را مشخص کنید');
  const sf=$('netValveSizeField').value;if(!sf)return toast('فیلد سایز/شناسه شیر را تعیین کنید؛ فیلد جنس اختیاری است و در نبود آن از مقدار استاندارد سایز استنباط می‌شود');
  const targets=NET.valves.filter(v=>niEligible(v,NET.impactMode));niRefreshCandidates();if(!targets.length)return toast('هیچ شیر واجد شرایطی برای '+NET.impactMode.toUpperCase()+' پیدا نشد؛ فیلد سایز، جنس و داده‌های شیرها را بررسی کنید');
  $('netImpactValves').innerHTML=`در حال تحلیل خودکار ${nwFa(targets.length)} شیر هدف در کل شبکه...`;const dist=niDistancesFromSources();let zones=[];
