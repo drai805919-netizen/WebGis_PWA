@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#087fbd">
 <script>try{var __t=JSON.parse(localStorage.getItem("webgis_settings")||"{}").theme,__h=new Date().getHours();document.documentElement.dataset.theme=(__t==="dark"||(__t==="auto"&&(__h<6||__h>=18)))?"dark":"light"}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.77">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.77">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.77">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.78">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.78">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.78">
 <link rel="stylesheet" href="lib/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'">
 <style>
 :root{--bg:#f4f6f3;--fg:#17261f;--pri:#1f6f5c;--pri2:#e8f1ee;--bd:#cfd9d3}
@@ -627,9 +627,9 @@ return new Promise(function(r){res=r})}})();
 <div id="gnGate" role="dialog" aria-modal="true" aria-label="ورود به ژئونگار"><div id="gnCard"></div></div>
 <div id="startupSplash" role="status" aria-label="در حال آماده‌سازی ژئونگار">
  <div id="startupBrand">ژئونگار</div>
- <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=1.05.77" alt="نشان ژئونگار"></div>
+ <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=1.05.78" alt="نشان ژئونگار"></div>
  <div id="startupCaption">سامانه اطلاعات مکانی</div>
- <div id="startupVer">نسخه ۱.۰۵.۷۷</div>
+ <div id="startupVer">نسخه ۱.۰۵.۷۸</div>
 </div>
 
 <div id="map"></div><div id="cross"></div><div id="mkCenterPin" aria-hidden="true"><span></span></div>
@@ -1015,7 +1015,7 @@ return new Promise(function(r){res=r})}})();
 .nwnum{background:#ffd600!important;border:2px solid #212121!important;color:#000!important;font-weight:800;border-radius:50%;padding:0 6px!important;box-shadow:none!important}.nwnum:before{display:none!important}
 </style>
 <div id="sNet" class="sheet"><h3>تحلیل شبکه</h3>
-<div class="lay" style="margin:6px 0"><b>وضعیت آماده‌سازی توپولوژی</b><div id="netPrepStatus" style="font-size:12px;margin:4px 0">برای استفاده از تحلیل شبکه، ابتدا از منوی «بررسی عارضه» شبکه را آماده کنید.</div><button class="btn g" id="netOpenPrep">رفتن به بررسی عارضه و آماده‌سازی شبکه</button></div>
+<div class="lay" style="margin:6px 0"><b>وضعیت آماده‌سازی توپولوژی</b><div id="netPrepStatus" style="font-size:12px;margin:4px 0">برای استفاده از تحلیل شبکه، ابتدا از منوی «اصلاح عارضه» ← تب «بررسی و توپولوژی» شبکه را آماده کنید.</div><button class="btn g" id="netOpenPrep">رفتن به اصلاح عارضه (بررسی و توپولوژی) و آماده‌سازی شبکه</button></div>
 <div id="netWork" style="display:none">
 <div id="netSourceBox" style="border:1px solid var(--bd);border-radius:10px;padding:8px;margin:6px 0;background:var(--sf,#fff)">
  <div id="netSrcStatus" style="font-size:12px;line-height:1.8"></div>
@@ -5551,7 +5551,7 @@ function netAnalyze(){
  h+=niCutDirectionHtml([...NET.closed.values()],r.offV);
  NET.cutLast=netCutBuild(r,cl);h+=netCutHtml(r);
  $('netRes').innerHTML=h;netFit()}
-/* ---------- v1.05.77: لایه‌ها و فهرست خطوط قطع گاز + شیرهای بسته‌شده ---------- */
+/* ---------- v1.05.78: لایه‌ها و فهرست خطوط قطع گاز + شیرهای بسته‌شده ---------- */
 const NET_CUT_LN='خطوط قطع گاز',NET_CUT_VL='شیرهای بسته‌شده';
 const G_ll=v=>{const ll=NET.G.nodes[v.node].ll;return ll[1]+','+ll[0]};
 function netCutBuild(r,cl){
@@ -5834,7 +5834,7 @@ function niRenderResult(mode,stats){
  box.innerHTML=html;box.onclick=e=>{if(e.target.id==='netImpactSave'){niSaveCurrent();return}const b=e.target.closest('[data-ni-show]');if(b){niShowLayer(b.dataset.niShow);return}const pb=e.target.closest('[data-ni-poly]');if(pb){blClear();const k=pb.dataset.niPoly;if(k==='tis')niDrawPolygon(NET.impactPolygon,'#e53935');else if(k==='up')niDrawPolygon(NET.impactPolygon.up,'#1976d2');else if(k==='down')niDrawPolygon(NET.impactPolygon.down,'#e53935');else niDrawPolygon(NET.impactPolygon.union,'#8e44ad');netFit();return}if(e.target.id==='netImpactClear')blClear()};
 }
 $('netImpactRun').onclick=()=>{
- if(!NET.prepared||!NET.G||!NET.srcNodes.size)return toast('ابتدا از منوی بررسی عارضه شبکه را آماده کنید و حداقل یک منبع/ورودی را مشخص کنید');
+ if(!NET.prepared||!NET.G||!NET.srcNodes.size)return toast('ابتدا از منوی اصلاح عارضه (تب بررسی و توپولوژی) شبکه را آماده کنید و حداقل یک منبع/ورودی را مشخص کنید');
  const sf=$('netValveSizeField').value,mf=$('netValveMaterialField').value;if(!sf||!mf)return toast('فیلد سایز و جنس شیر را تعیین کنید');
  const targets=NET.valves.filter(v=>niEligible(v,NET.impactMode));if(!targets.length)return toast('هیچ شیر هدف ۲ اینچ فولادی یا ۶۳ میلی‌متر پلی‌اتیلن پیدا نشد');
  $('netImpactValves').innerHTML=`در حال تحلیل خودکار ${nwFa(targets.length)} شیر هدف در کل شبکه...`;const dist=niDistancesFromSources();let zones=[];
@@ -5956,16 +5956,16 @@ const UI_IC={
  bReport:'<path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-7"/>',
  bGd:'<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2V5Z"/><path d="M4 20a2 2 0 0 1 2-2h13v3H6a2 2 0 0 1-2-1Z"/><path d="M9 8h6M9 11.5h4"/>',
   bSet:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>'};
-const UI_LB={bL:'لایه‌ها',bMk:'نشانگر',bI:'شناسایی',bT:'برداشت مسیر',bMore:'سایر',bF:'باز کردن فایل',bG:'مختصات',bR:'خط‌کش',bE:'ویرایش',bFx:'اصلاح عوارض',bNet:'تحلیل شبکه',bS:'ذخیره',bB:'پشتیبان',bPx:'هشدار نزدیکی',bSet:'تنظیمات',bGd:'راهنمای سامانه',bReport:'گزارش'};
+const UI_LB={bL:'لایه‌ها',bMk:'نشانگر',bI:'شناسایی',bT:'برداشت مسیر',bMore:'سایر',bF:'باز کردن فایل',bG:'مختصات',bR:'خط‌کش',bE:'اصلاح عارضه',bFx:'اصلاح عارضه',bNet:'تحلیل شبکه',bS:'ذخیره',bB:'پشتیبان',bPx:'هشدار نزدیکی',bSet:'تنظیمات',bGd:'راهنمای سامانه',bReport:'گزارش'};
 function uiBuild(){
  const grid=$('moreGrid'),bar=$('bar');
  Object.keys(UI_LB).forEach(id=>{
   const b=$(id);if(!b)return;
   b.innerHTML=`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${UI_IC[id]}</svg><span>${UI_LB[id]}</span>`});
- ['bR','bE','bFx','bNet','bS','bB','bPx','bReport','bSet','bGd'].forEach(id=>{const b=$(id);if(b){b.classList.add('tile');grid.appendChild(b)}});
+ ['bR','bE','bNet','bS','bB','bPx','bReport','bSet','bGd'].forEach(id=>{const b=$(id);if(b){b.classList.add('tile');grid.appendChild(b)}});
  ['bL','bMk','bI','bT'].forEach(id=>bar.appendChild($(id)));
  bar.appendChild($('bMore'))}
-const APP_VER='1.05.77'; try{localStorage.removeItem('webgis_geo')}catch(e){} /* major.minor.counter — the last number grows by 1 with every change */
+const APP_VER='1.05.78'; try{localStorage.removeItem('webgis_geo')}catch(e){} /* major.minor.counter — the last number grows by 1 with every change */
 $('verLbl').textContent='ژئونگار — نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);{const sv=document.getElementById('startupVer');if(sv)sv.textContent='نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
 $('bMore').onclick=()=>openSheet('sMore');
 $('bFx').onclick=()=>openSheet('sFix');$('bReport').onclick=()=>openSheet('sReport');$('bPx').onclick=()=>openSheet('sPrx');$('bSet').onclick=()=>openSheet('sSet');$('bGd').onclick=()=>openSheet('sGuide');
@@ -6661,7 +6661,7 @@ addEventListener('popstate',()=>{
  if(n==='pv')pvHide();else if(n==='pk')pickEnd(false);else if(n==='idpk')idPkEnd(false);else if(n==='mkpk')mkPickCancelDo();else if(n==='nav')navBack()});
 const NAVP={},NAV_PD={sBase:'sLayers',sOffline:'sLayers',sFix:'sMore',sSet:'sMore',sBackup:'sMore',sSave:'sMore',sEdit:'sFix',sRule:'sMore',sPrx:'sMore',sGuide:'sMore',sSnap:'sEdit',sTbl:'sLayers',sSec:'sMore',sNet:'sMore',sDashboard:'sMore'};
 const PAGES=['sSec','sTbl','sGuide','sSet','sLayers','sBackup','sSave','sBase','sOffline','sFix','sSnap','sSearch','sWork','sDashboard'];
-const SH_TITLE={sRule:'خط‌کش',sEdit:'ویرایش عوارض',sMore:'سایر',sDashboard:'داشبورد مدیریتی GIS'};
+const SH_TITLE={sRule:'خط‌کش',sEdit:'اصلاح عارضه',sFix:'اصلاح عارضه',sMore:'سایر',sDashboard:'داشبورد مدیریتی GIS'};
 const ARROW='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>';
 const anySheet=()=>sheets.some(s=>$(s).classList.contains('show'));
 function navBack(){
@@ -6706,12 +6706,12 @@ sheets.forEach(id=>{
 {const mo2=new MutationObserver(ms=>ms.forEach(m=>{const el=m.target;if(!el.classList.contains('show')&&el.classList.contains('peek')){el.classList.remove('peek');el.style.transform='';el.style.transition=''}}));
  sheets.forEach(s=>mo2.observe($(s),{attributes:true,attributeFilter:['class']}))}
 
-/* v1.05.77: «ویرایش عوارض» به‌صورت تب جداگانه داخل منوی اصلاح عوارض */
-{const mkTabs=cur=>{const d=document.createElement('div');d.className='seg fxTabs';d.innerHTML='<button type="button" data-t="fix">بررسی و اصلاح</button><button type="button" data-t="edit">ویرایش عوارض</button>';d.querySelector('[data-t="'+cur+'"]').classList.add('on');
+/* v1.05.78: «ویرایش» و «بررسی و توپولوژی» دو تب منوی «اصلاح عارضه» */
+{const mkTabs=cur=>{const d=document.createElement('div');d.className='seg fxTabs';d.innerHTML='<button type="button" data-t="edit">ویرایش</button><button type="button" data-t="fix">بررسی و توپولوژی</button>';d.querySelector('[data-t="'+cur+'"]').classList.add('on');
   d.onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.t===cur)return;if(b.dataset.t==='edit')openSheet('sEdit','sFix');else openSheet('sFix','sMore')};return d};
  $('sFix').querySelector(':scope>.shd').after(mkTabs('fix'));
  $('sEdit').querySelector(':scope>.shd').after(mkTabs('edit'));
- const be=$('bE');if(be)be.style.display='none'}
+ const bf=$('bFx');if(bf)bf.style.display='none'}
 
 /* ---- pick a point by moving the map under a fixed pin (Neshan style) ---- */
 const PK={active:false,cb:null,restore:[]};
