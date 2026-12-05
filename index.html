@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#087fbd">
 <script>try{var __t=JSON.parse(localStorage.getItem("webgis_settings")||"{}").theme,__h=new Date().getHours();document.documentElement.dataset.theme=(__t==="dark"||(__t==="auto"&&(__h<6||__h>=18)))?"dark":"light"}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.78">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.78">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.78">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.79">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.79">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.79">
 <link rel="stylesheet" href="lib/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'">
 <style>
 :root{--bg:#f4f6f3;--fg:#17261f;--pri:#1f6f5c;--pri2:#e8f1ee;--bd:#cfd9d3}
@@ -448,6 +448,13 @@ html[data-theme=dark] #gnGate input[type=text],html[data-theme=dark] #gnGate inp
 .rp-types button svg{width:34px;height:34px;stroke:currentColor;stroke-width:1.8;fill:currentColor;fill-opacity:.2;stroke-linejoin:round;stroke-linecap:round}
 .rp-types button svg .fl{fill:currentColor;fill-opacity:.55}.rp-types button svg .sl{fill:none;stroke:#e67e22}
 .rp-types button.on{border-color:var(--pri);background:var(--pri2);color:var(--pri);font-weight:800}
+.rp-acc{border:1.5px solid var(--bd);border-radius:12px;margin:8px 0;background:var(--bg)}
+.rp-acc>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:8px 12px;cursor:pointer;font-weight:700;font-size:14px;list-style:none}
+.rp-acc>summary::-webkit-details-marker{display:none}
+.rp-acc>summary::after{content:'▾';margin-inline-start:auto;color:var(--pri);transition:transform .2s}
+.rp-acc[open]>summary::after{transform:rotate(180deg)}
+.rp-acc .rp-cnt{background:var(--pri2);color:var(--pri);border-radius:12px;padding:2px 10px;font-size:12px}
+.rp-acc>.rp-checks{margin:0 8px 8px}
 .rp-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0;align-items:end}
 .rp-grid2 label{display:flex;flex-direction:column;gap:4px;font-size:13px;margin:0}
 .rp-grid2 select,.rp-in,.report-sheet select{width:100%;min-height:46px;padding:9px 10px;border:1.5px solid var(--bd);border-radius:10px;background:var(--bg);font:inherit;font-size:14px;box-sizing:border-box;color:var(--fg)}
@@ -605,6 +612,16 @@ html[data-theme=dark] #gnGate input[type=text],html[data-theme=dark] #gnGate inp
 #sDashboard .dash-table tr[data-z]{cursor:pointer}#sDashboard .dash-table tr.on td{background:#1769aa22}
 #sDashboard .dash-table tfoot td{position:sticky;bottom:0;background:var(--pri2,#eef3f1);font-weight:800}
 #sDashboard .dash-out{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.dash-wrap .leaflet-popup-content-wrapper{border-radius:16px;padding:0;overflow:hidden;box-shadow:0 8px 28px rgba(7,40,60,.28)}.dash-wrap .leaflet-popup-content{margin:0;width:280px!important}
+.dp{font-size:12.5px;color:#17261f}.dp-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;background:linear-gradient(135deg,#0b5a86,#1f8fb8);color:#fff}.dp-h b{font-size:15px}
+.dp-rank{background:rgba(255,255,255,.22);border-radius:14px;padding:2px 10px;font-size:11px;white-space:nowrap}
+.dp-body{max-height:300px;overflow:auto;padding:6px 14px 2px}
+.dp-r{padding:8px 0;border-bottom:1px solid #e6edf0}.dp-r:last-child{border-bottom:0}
+.dp-t{display:flex;justify-content:space-between;gap:6px;color:#4b5f57;font-size:11.5px}.dp-v{font-size:21px;font-weight:800;color:#0b5a86;direction:ltr;text-align:right;line-height:1.5}.dp-v small{font-size:11px;font-weight:600;color:#6b7c75;margin-inline-start:4px}
+.dp-b{height:7px;border-radius:6px;background:#e3edf2;overflow:hidden;margin:3px 0}.dp-b i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#34a6c9,#0b5a86)}
+.dp-s{font-size:11px;color:#5a6b64;line-height:1.7;padding:0 0 4px}
+.dp-f{display:flex;gap:6px;padding:8px 14px 12px}.dp-f button{flex:1;min-height:38px;border:0;border-radius:10px;background:#0b5a86;color:#fff;font:inherit;font-weight:700;cursor:pointer}.dp-f button.g{background:#e3edf2;color:#0b5a86}
+.dp-t2{border-collapse:collapse;width:100%;margin:6px 0}.dp-t2 td{border-bottom:1px solid #e3e8e5;padding:4px 14px;vertical-align:top}.dp-t2 td:first-child{color:#5a6b64;white-space:nowrap}
 .dash-pop{font-size:12px;min-width:170px}.dash-pop table{border-collapse:collapse;width:100%;margin-top:4px}.dash-pop td{border-bottom:1px solid #e3e8e5;padding:3px 4px;vertical-align:top}
 @media(min-width:700px){#sDashboard .dash-controls{grid-template-columns:repeat(2,minmax(0,1fr))}#sDashboard .dash-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}#sDashboard .dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#sDashboard #dashMap{height:460px}#sDashboard .btn{width:auto;min-width:220px}}
 
@@ -627,9 +644,9 @@ return new Promise(function(r){res=r})}})();
 <div id="gnGate" role="dialog" aria-modal="true" aria-label="ورود به ژئونگار"><div id="gnCard"></div></div>
 <div id="startupSplash" role="status" aria-label="در حال آماده‌سازی ژئونگار">
  <div id="startupBrand">ژئونگار</div>
- <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=1.05.78" alt="نشان ژئونگار"></div>
+ <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=1.05.79" alt="نشان ژئونگار"></div>
  <div id="startupCaption">سامانه اطلاعات مکانی</div>
- <div id="startupVer">نسخه ۱.۰۵.۷۸</div>
+ <div id="startupVer">نسخه ۱.۰۵.۷۹</div>
 </div>
 
 <div id="map"></div><div id="cross"></div><div id="mkCenterPin" aria-hidden="true"><span></span></div>
@@ -865,15 +882,18 @@ return new Promise(function(r){res=r})}})();
   <div id="dashCrumb" class="dash-crumbs"></div>
   <div id="dashMap"></div>
   <div id="dashLegend" class="dash-legend"></div>
-  <div class="dash-note">با لمس هر ناحیه، پنجره‌ی مقادیر همه‌ی کارت‌ها باز می‌شود و کارت‌ها برای همان ناحیه نمایش داده می‌شوند. برای بازگشت، «استان گیلان» را در مسیر بالای نقشه لمس کنید.</div>
+  <div class="dash-note">با لمس هر نقطه از نقشه، پنجره‌ی تحلیل مقادیر همه‌ی کارت‌ها برای همان ناحیه باز می‌شود. با «Drill-down» وارد ریز عوارض همان ناحیه می‌شوید؛ روی میله یا قطعه‌ی نمودار هم بزنید تا به سطح بعد بروید. برای بازگشت، یکی از بخش‌های مسیر بالای نقشه را لمس کنید.</div>
  </section>
 
  <section class="dash-step">
-  <h4><i>۴</i>نمودارها</h4>
+  <h4><i>۴</i>نمودارها و Drill-down</h4>
+  <div id="dashDrillBar" class="dash-controls" style="display:none"><label class="dash-field">تفکیک عوارض ناحیه بر اساس ستون<select id="dashDrillField"></select></label></div>
+  <div id="dashDrillInfo" class="dash-note"></div>
   <div class="dash-grid">
-   <div class="dash-card"><h5>رتبه‌بندی نواحی <button type="button" id="dashPngBar">PNG</button></h5><canvas id="dashBar" aria-label="نمودار میله‌ای رتبه‌بندی نواحی"></canvas></div>
-   <div class="dash-card"><h5>سهم هر ناحیه <button type="button" id="dashPngPie">PNG</button></h5><canvas id="dashPie" aria-label="نمودار دایره‌ای سهم نواحی"></canvas></div>
+   <div class="dash-card"><h5><span id="dashBarT">رتبه‌بندی نواحی</span> <button type="button" id="dashPngBar">PNG</button></h5><canvas id="dashBar" aria-label="نمودار میله‌ای (قابل لمس برای Drill-down)"></canvas></div>
+   <div class="dash-card"><h5><span id="dashPieT">سهم هر ناحیه</span> <button type="button" id="dashPngPie">PNG</button></h5><canvas id="dashPie" aria-label="نمودار دایره‌ای (قابل لمس برای Drill-down)"></canvas></div>
   </div>
+  <div id="dashFeat" style="margin-top:10px"></div>
  </section>
 
  <section class="dash-step">
@@ -895,8 +915,8 @@ return new Promise(function(r){res=r})}})();
 
 <div id="rpPaneChart">
 <div class="rp-side">
-<div class="rp-lbl">۱) لایه‌های مورد تحلیل</div>
-<div id="rpLayers" class="rp-checks"></div>
+<details id="rpLayersAcc" class="rp-acc"><summary><span>۱) لایه‌های مورد تحلیل</span><b id="rpLayersCnt" class="rp-cnt">۰</b></summary>
+<div id="rpLayers" class="rp-checks"></div></details>
 <div class="rp-lbl">۲) نوع نمودار — یکی را لمس کنید</div>
 <div class="rp-types" id="rpTypes">
 <button type="button" data-t="bar" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9"/><rect x="10" y="5" width="4" height="16"/><rect x="17" y="9" width="4" height="12"/></svg><span>میله‌ای</span></button>
@@ -911,6 +931,10 @@ return new Promise(function(r){res=r})}})();
 <label>روش تجمیع مقدار<select id="rpAgg"><option value="count">تعداد عوارض</option><option value="sum">جمع</option><option value="avg">میانگین</option><option value="min">کمینه</option><option value="max">بیشینه</option></select></label></div>
 <div class="rp-lbl">۳) ستون‌های مقدار — برای چند ستون، چند مورد را تیک بزنید</div>
 <div id="rpYs" class="rp-checks"></div>
+<div id="rpDual" class="rp-dual"><div class="rp-lbl" style="margin-top:8px">ستون دیگر برای نمایش دوگانه روی همین نمودار (اختیاری)</div>
+<div class="rp-grid2"><label>ستون دوم محور X<select id="rpX2"></select></label>
+<label id="rpY2Wrap" style="display:none">ستون دوم محور Y<select id="rpY2"></select></label></div>
+<div id="rpDualHint" class="rep-note"></div></div>
 <div id="rpYHint" class="rep-note"></div>
 <div class="bgrid c2"><button type="button" class="btn" id="rpDraw">ساخت / به‌روزرسانی نمودار</button><button type="button" class="btn g" id="rpClear">پاک‌کردن انتخاب نمودار</button></div>
 </div>
@@ -1012,6 +1036,12 @@ return new Promise(function(r){res=r})}})();
 #netInfo .nwb{padding:2px 10px;border-radius:12px;border:1px solid var(--bd);background:var(--pri2);color:var(--fg,#222);font:inherit;font-size:12px;cursor:pointer}
 #netRes details{margin-top:4px}#netRes summary{cursor:pointer;color:var(--pri)}
 #netImpactBox .chip{margin:2px;display:inline-flex;align-items:center;gap:4px}#netImpactResult .impact-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--bd)}#netImpactResult .impact-count{font-weight:700;font-variant-numeric:tabular-nums}
+.tpRow{display:flex;align-items:center;gap:10px;margin:6px 0;padding:6px 8px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)}
+.tpBox{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:40px;height:40px;padding:0 6px;border-radius:50%;box-sizing:border-box;color:#fff;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.tpBox.g{background:#2e7d32}.tpBox.r{background:#c62828}.tpBox.o{background:#ef6c00}
+.tpLbl{flex:1;min-width:0;font-size:13px;line-height:1.6}.tpLbl small{display:block;color:var(--mt,#666);font-size:11px}
+.tpRow .nwb{flex:none;white-space:nowrap}
+.tpLegend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:6px 0}.tpLegend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:4px;vertical-align:-1px}
 .nwnum{background:#ffd600!important;border:2px solid #212121!important;color:#000!important;font-weight:800;border-radius:50%;padding:0 6px!important;box-shadow:none!important}.nwnum:before{display:none!important}
 </style>
 <div id="sNet" class="sheet"><h3>تحلیل شبکه</h3>
@@ -1033,7 +1063,8 @@ return new Promise(function(r){res=r})}})();
 <div style="font-size:12px;color:#666">محل خرابی را روی خط لمس کنید؛ شیرهایی که باید بسته شوند تا فقط همان بخش جدا شود نشان داده می‌شود.</div>
 <div class="row"><button class="btn" id="netPickR">لمس نقطه‌ی خط روی نقشه</button></div>
 </div>
-<details id="netImpactBox" open style="border:1px solid var(--bd);border-radius:10px;padding:8px;margin-top:10px">
+<!-- v1.05.79: امکان بررسی TIS/EIS از رابط کاربری حذف شد؛ این بخش پنهان فقط برای سازگاری منطق مشترک شیر/خط نگه داشته شده است -->
+<details id="netImpactBox" hidden style="display:none">
  <summary style="cursor:pointer;font-weight:700">تحلیل محدوده تأثیر شیرها (TIS / EIS)</summary>
  <div style="font-size:11px;color:#666;margin:5px 0 8px">جهت مهندسی جریان در یک مقیاس معادل مشترک محاسبه می‌شود: فولادی ۲/۴/۶/۸ اینچ معادل پلی‌اتیلن ۶۳/۹۰/۱۲۵/۱۶۰ میلی‌متر است. در اتصال واقعی سه‌راهی تبدیلی T/F عبور بین دو جنس مجاز است؛ سایز خط با شیرهای نصب‌شده روی آن و رتبه مسیر کنترل می‌شود.</div>
  <div class="nwr">
@@ -1177,7 +1208,7 @@ const UTM={Z:39,a:6378137,f:1/298.257223563,k0:.9996,
   return{lat:p/r,lon:(this.Z*6-183)+Math.atan2(Math.sinh(e),Math.cos(x))/r}}};
 
 /* ---------- Map ---------- */
-const map=L.map('map',{zoomControl:true,preferCanvas:true,renderer:L.canvas({padding:.3,tolerance:6})}).setView([37.28,49.58],9);
+const map=L.map('map',{zoomControl:true,preferCanvas:true,renderer:L.canvas({padding:.3,tolerance:6})}).setView([37.2808,49.5832],12); /* v1.05.79: شروع روی مرکز شهر رشت، زوم ۱۲ */
 /* v22: popups are kept fully visible (below the top bar, above open panels / bottom bar) */
 L.Popup.mergeOptions({autoPan:false});
 function popupFit(pop){
@@ -5226,17 +5257,18 @@ function fxRender(){
  $('fxInfo').innerHTML=`لایه‌ی «${esc(R.L_.name)}» — نقطه: <b>${kd.pt}</b> | خط: <b>${kd.ln}</b> | چندضلعی: <b>${kd.pg}</b><br><b>${checked}</b> نوع بررسی انجام شد: `+
   (R.issues.length?`<b style="color:#c0392b">${bad} نوع دارای خطا (${R.issues.length} مورد)</b> و ${checked-bad} نوع سالم`:'<b style="color:#27ae60">✔ هیچ خطایی پیدا نشد</b>');
  $('fxDo').style.display=keys.some(k=>FX_TYPES[k].fix)?'':'none';
- if(keys.length){const r=document.createElement('div');r.className='row';r.innerHTML='<button class="btn g" style="font-size:12px">نمایش همه‌ی خطاها روی نقشه</button>';r.firstChild.onclick=()=>fxFocus(R.issues);el.appendChild(r)}
+ {const lg=document.createElement('div');lg.className='tpLegend';lg.innerHTML='<span><i style="background:#2e7d32"></i>تغییریافته</span><span><i style="background:#c62828"></i>پیدا شده</span><span><i style="background:#ef6c00"></i>بدون تغییر / اطلاع</span>';el.appendChild(lg)}
+  if(keys.length){const r=document.createElement('div');r.className='row';r.innerHTML='<button class="btn g" style="font-size:12px">نمایش همه‌ی خطاها روی نقشه</button>';r.firstChild.onclick=()=>fxFocus(R.issues);el.appendChild(r)}
  sec.forEach(([title,ks])=>{
   const h=document.createElement('div');h.style.cssText='font-weight:700;font-size:13px;margin:10px 0 4px;color:#1f3a4d';h.textContent='بررسی خطاهای '+title;el.appendChild(h);
   ks.forEach(k=>{
    const list=by[k]||[],row=document.createElement('div');row.className='lay';row.style.cssText='display:flex;gap:8px;align-items:center';
    if(!list.length){
     row.style.opacity='.8';
-    row.innerHTML=`<span style="width:20px;flex:none;color:#27ae60;font-weight:700;text-align:center">✔</span><span style="flex:1;font-size:13px">${esc(FX_TYPES[k].t)}</span><span style="background:#27ae60;color:#fff;border-radius:12px;padding:1px 10px">0</span>`;
+    row.innerHTML=`<span class="tpBox o">0</span><span style="flex:1;font-size:13px">${esc(FX_TYPES[k].t)}<br><span style="font-size:11px;color:#666">خطایی پیدا نشد — بدون تغییر</span></span>`;
     el.appendChild(row);return}
    const can=FX_TYPES[k].fix,def=can&&k!=='dupline'&&k!=='kink';
-   row.innerHTML=`<input type="checkbox" data-t="${k}" ${can?'':'disabled'} ${def?'checked':''} style="width:20px;height:20px;flex:none"><span style="flex:1;font-size:13px"><b>${esc(FX_TYPES[k].t)}</b><br><span style="font-size:11px;color:#666">${can?(k==='dupline'?'رفع = حذف خط تکراری (با تأیید)':k==='kink'?'رفع = شکستن به چندضلعی‌های معتبر':'قابل رفع خودکار'):'فقط گزارش'}</span></span><span style="background:#c0392b;color:#fff;border-radius:12px;padding:1px 10px">${list.length}</span><button class="btn g" style="padding:4px 10px;font-size:12px">نمایش</button>`;
+   row.innerHTML=`<input type="checkbox" data-t="${k}" ${can?'':'disabled'} ${def?'checked':''} style="width:20px;height:20px;flex:none"><span style="flex:1;font-size:13px"><b>${esc(FX_TYPES[k].t)}</b><br><span style="font-size:11px;color:#666">${can?(k==='dupline'?'رفع = حذف خط تکراری (با تأیید)':k==='kink'?'رفع = شکستن به چندضلعی‌های معتبر':'قابل رفع خودکار'):'فقط گزارش'}</span></span><span class="tpBox r">${list.length}</span><button class="btn g" style="padding:4px 10px;font-size:12px;white-space:nowrap">نمایش روی نقشه</button>`;
    row.querySelector('button').onclick=()=>fxFocus(list);
    el.appendChild(row)})});
  if(keys.length){fxDrawIssues(R.issues);
@@ -5278,8 +5310,19 @@ $('fxDo').onclick=async()=>{
  const lk=Object.keys(lby),fx0=left.filter(i=>FX_TYPES[i.type].fix&&types.includes(i.type)).length;
  $('fxInfo').innerHTML=`<b>انجام شد</b> — ${res.fixed} اصلاح در ${passes} مرحله. بررسی خودکار پس از اصلاح: `+(left.length?`<b style="color:#c0392b">${left.length} مورد باقی مانده</b>`:'<b style="color:#27ae60">✔ هیچ خطایی باقی نماند</b>');
  const sb=document.createElement('div');sb.className='lay';sb.style.fontSize='13px';
- sb.innerHTML=`<b>نتیجه‌ی بررسی مجدد (پس از اصلاح)</b>`+(lk.length?lk.map(k=>{const why=!FX_TYPES[k].fix?'فقط گزارش؛ خودکار رفع نمی‌شود':!types.includes(k)?'برای رفع انتخاب نشده بود':'نیاز به بررسی دستی';return`<div style="display:flex;gap:8px;margin-top:4px"><span style="flex:1">${esc(FX_TYPES[k].t)}<br><span style="font-size:11px;color:#666">${why}</span></span><span style="background:#c0392b;color:#fff;border-radius:12px;padding:1px 10px;height:20px">${lby[k]}</span></div>`}).join(''):'<div style="color:#27ae60;margin-top:4px">✔ همه‌ی انواع خطای نقطه‌ای، خطی و چندضلعی سالم است.</div>')+(lk.length?'<div class="row"><button class="btn g" style="font-size:12px">نمایش فهرست کامل و رفع موارد باقی‌مانده</button></div>':'');
- const bb=sb.querySelector('button');if(bb)bb.onclick=()=>{fxS={L_:outL,issues:left,tg:tgs};fxCmp.clearLayers();fxRender()};
+const changedSet=new Set(beforeG.map(b=>b.f)),unchanged=geo.features.filter(f=>!changedSet.has(f));
+ const row3=(c,v,l,sub,k)=>`<div class="tpRow"><span class="tpBox ${c}">${v}</span><span class="tpLbl">${l}${sub?`<small>${sub}</small>`:''}</span>${k?`<button class="nwb" data-k="${k}">نمایش روی نقشه</button>`:''}</div>`;
+ sb.innerHTML=`<b>نتیجه‌ی اصلاح و بررسی مجدد</b><div class="tpLegend"><span><i style="background:#2e7d32"></i>تغییریافته</span><span><i style="background:#c62828"></i>پیدا شده</span><span><i style="background:#ef6c00"></i>بدون تغییر / اطلاع</span></div>`
+  +row3('g',res.fixed,'مقادیر اصلاح‌شده',`${beforeG.length} عارضه در ${passes} مرحله تغییر کرد`,res.fixed?'fixed':'')
+  +(lk.length?lk.map(k=>{const why=!FX_TYPES[k].fix?'فقط گزارش؛ خودکار رفع نمی‌شود':!types.includes(k)?'برای رفع انتخاب نشده بود':'نیاز به بررسی دستی';return row3('r',lby[k],esc(FX_TYPES[k].t),why,'left:'+k)}).join(''):row3('o',0,'خطای باقی‌مانده','✔ همه‌ی انواع خطای نقطه‌ای، خطی و چندضلعی سالم است',''))
+  +row3('o',unchanged.length,'عوارض بدون تغییر','برای اطلاع؛ دست‌نخورده ماندند',unchanged.length?'same':'')
+  +(lk.length?'<div class="row"><button class="btn g" data-k="list" style="font-size:12px">نمایش فهرست کامل و رفع موارد باقی‌مانده</button></div>':'');
+ sb.onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;
+  if(k==='list'){fxS={L_:outL,issues:left,tg:tgs};fxCmp.clearLayers();fxRender();return}
+  fxHL.clearLayers();
+  if(k==='fixed'){fxCmp.clearLayers();fxCmp.addLayer(fxAfter);try{const bb=L.featureGroup(fxAfter.getLayers()).getBounds();if(bb.isValid())map.fitBounds(bb,fxPad())}catch(_){}return}
+  if(k.startsWith('left:')){fxFocus(left.filter(i=>i.type===k.slice(5)));return}
+  if(k==='same'){fxCmp.clearLayers();const g=L.geoJSON({type:'FeatureCollection',features:unchanged.slice(0,3000)},{style:()=>({color:'#ef6c00',weight:4,opacity:.95,fillColor:'#ef6c00',fillOpacity:.15}),pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:7,color:'#ef6c00',weight:3,fillColor:'#fff',fillOpacity:.9}),interactive:false});fxCmp.addLayer(g);try{const bb=g.getBounds();if(bb.isValid())map.fitBounds(bb,fxPad())}catch(_){}}};
  $('fxRes').appendChild(sb)};
 $('fxUndo').onclick=()=>{
  const u=fxUndoD;if(!u)return toast('چیزی برای بازگردانی نیست');
@@ -5416,11 +5459,11 @@ $('netPrep').onclick=async()=>{
   LN.geo.features.forEach((f,sourceFeatureIndex)=>{const g=f.geometry;if(!g||!/LineString/.test(g.type))return;work.features.push({type:'Feature',properties:{...(f.properties||{}),__sourceFeatureIndex:sourceFeatureIndex},geometry:JSON.parse(JSON.stringify(g))})});
   if(!work.features.length)throw new Error('لایه‌ی خطوط عارضه‌ی خطی ندارد');
   const types=[];if($('netF1').checked)types.push('range','dupv');if($('netF2').checked)types.push('dupline');if($('netF3').checked)types.push('dangle');if($('netF4').checked)types.push('cross','tjoin');
-  const found={};let fixed=0;const fixPts=[];
+  const found={};let fixed=0;const fixPts=[],foundPts={};
   if(types.length){
    info('در حال بررسی و رفع خطای خطوط روی نسخه‌ی کار ...');await nwTick();
    const issues=fxScan(work,{endTol,types,targets:[],overlap:false});
-   issues.forEach(x=>{found[x.type]=(found[x.type]||0)+1;if(x.type!=='range'&&x.ll&&fixPts.length<3000)fixPts.push(nwLL(x.ll))});
+   issues.forEach(x=>{found[x.type]=(found[x.type]||0)+1;if(x.type!=='range'&&x.ll){if(fixPts.length<3000)fixPts.push(nwLL(x.ll));const a=(foundPts[x.type]=foundPts[x.type]||[]);if(a.length<1500)a.push(nwLL(x.ll))}});
    /* انتهای آویزان: اعمال یکی‌یکی؛ دو سرِ رو‌به‌رو (فاصله‌ی کوچک بین دو خط) فقط یک‌بار به هم وصل می‌شوند */
    fixed=fxApply(work,issues.filter(x=>x.type!=='dangle'),types.filter(k=>k!=='dangle'),{}).fixed;
    issues.filter(x=>x.type==='dangle').forEach(x=>{
@@ -5461,7 +5504,7 @@ $('netPrep').onclick=async()=>{
   const outValve=mkLayer(VL.name+' — نقاط متصل آماده تحلیل',snappedValves,true,{id:++lid,color:'#ef6c00',icon:'valve',on:true,noLab:true});saveL(outValve);
   NET.preparedLayerIds=[outLine.id,outValve.id];NET.prepared=true;NET.lastSel={...NET.lastSel,ln:String(outLine.id),vl:String(outValve.id)};
   renderList();
-  NET.hasC=!!CN;NET.fixPts=fixPts;netRebase();niFields();NET.flowAudit=niAuditValveLineSizes();niMode('tis');
+  NET.hasC=!!CN;NET.fixPts=fixPts;NET.foundPts=foundPts;NET.srcPts=Sx.ok.map(x=>x.ll);netRebase();niFields();NET.flowAudit=niAuditValveLineSizes();niMode('tis');
   NET.bad=[...V.bad,...Sx.bad,...Cbad];
   let offLen=0;NET.baseOff.forEach(i=>{offLen+=G.edges[i].len});
   const offC=NET.base?conns.filter(c=>!NET.base.on[c.edge]).length:0;
@@ -5470,16 +5513,31 @@ $('netPrep').onclick=async()=>{
   const order=valves.map((v,i)=>i).sort((a,b)=>valves[a].name.localeCompare(valves[b].name,'fa',{numeric:true})).slice(0,800);
   $('netVSel').innerHTML=order.map(i=>`<option value="${i}">${esc(valves[i].name)}</option>`).join('')||'<option value="">شیری نیست</option>';
   const lab=k=>FX_TYPES[k]?FX_TYPES[k].t:k;
-  const fxTxt=types.length?(Object.keys(found).length?Object.keys(found).map(k=>`${esc(lab(k))}: <b>${nwFa(found[k])}</b>`).join('<br>')+`<br>اصلاح‌شده روی نسخه‌ی کار: <b>${nwFa(fixed)}</b>`+(fixPts.length?` <button class="nwb" data-nw="fix">نمایش</button>`:''):'خطایی در خطوط پیدا نشد ✔'):'رفع خطا انتخاب نشده بود';
   const warn=[];
   if(!valves.length)warn.push('هیچ شیری به خط وصل نشد؛ فاصله‌ی مجاز را بیشتر کنید یا لایه را بررسی کنید.');
   const nb=NET.bad.length;
-  info(`<div style="color:#2e7d32;font-weight:700">✔ شبکه آماده شد؛ دو لایه خروجی مستقل ساخته و در دستگاه ذخیره شدند.</div><div>لایه خطوط: ${esc(outLine.name)} | لایه نقاط شیر: ${esc(outValve.name)}</div>`+
-   `<div>خطوط: ${nwFa(work.features.length)} عارضه ← ${nwFa(G.edges.length)} تکه‌ی گرافی بین ${nwFa(G.nodes.length)} گره — طول کل ${nwLen(totLen)}</div>`+
-   `<div style="margin:4px 0"><b>رفع خطا قبل از تحلیل:</b><br>${fxTxt}</div>`+
-   `<div>شیرهای وصل‌شده به خط: <b>${nwFa(valves.length)}</b> از ${nwFa(VL.geo.features.length)} — منابع لایه‌ای: <b>${nwFa(srcNodes.size)}</b>${SR?` از ${nwFa(SR.geo.features.length)}`:' (لایه انتخاب نشده)'}${CN?` — نقاط متصل: <b>${nwFa(conns.length)}</b> از ${nwFa(Ctot)}`:''}</div>`+niFlowAuditHtml(NET.flowAudit)+
-   (nb?`<div style="color:#c62828">● نقطه‌های دورتر از ${nwFa(tol)} متر از خط (در تحلیل نیستند): <b>${nwFa(nb)}</b> <button class="nwb" data-nw="bad">نمایش</button></div>`:'')+
-   (NET.baseOff.length?`<div style="color:#1e4fd8">● بخش‌هایی که از ابتدا به هیچ منبعی وصل نیستند: <b>${nwFa(NET.baseOff.length)}</b> تکه (${nwLen(offLen)}${CN?'، '+nwFa(offC)+' نقطه':''}) — این بخش‌ها در نتیجه‌ی بستن شیر حساب نمی‌شوند. <button class="nwb" data-nw="off">نمایش</button></div>`:'')+
+  /* v1.05.79: نتیجه‌ی بررسی در باکس‌های دایره‌ای رنگی؛ سبز=تغییریافته، قرمز=پیدا شده، نارنجی=بدون تغییر/اطلاعات */
+  const tb=(c,v,l,k,sub)=>`<div class="tpRow"><span class="tpBox ${c}">${nwFa(v)}</span><span class="tpLbl">${l}${sub?`<small>${sub}</small>`:''}</span>${k?`<button class="nwb" data-nw="${k}">نمایش روی نقشه</button>`:''}</div>`;
+  const foundKeys=Object.keys(found);
+  let fxBoxes='';
+  if(!types.length)fxBoxes+=tb('o',0,'رفع خطا قبل از تحلیل انتخاب نشده بود');
+  else{
+   fxBoxes+=foundKeys.map(k=>tb('r',found[k],esc(lab(k)),(NET.foundPts[k]||[]).length?'f:'+k:'','پیدا شده در خطوط')).join('');
+   if(fixed)fxBoxes+=tb('g',fixed,'مقادیر اصلاح‌شده روی نسخه‌ی کار',fixPts.length?'fix':'','روی کپی اصلاح شد؛ لایه‌ی اصلی دست‌نخورده است');
+   if(!foundKeys.length)fxBoxes+=tb('o',0,'خطایی در خطوط پیدا نشد ✔');
+   else if(foundKeys.length&&!fixed)fxBoxes+=tb('o',0,'مقداری تغییر نکرد','','موارد پیدا شده فقط گزارش شدند');
+  }
+  const infoBoxes=tb('o',work.features.length,'عوارض خطی بدون تغییر در لایه',NET.G.edges.length<=20000?'lines':'',`${nwFa(G.edges.length)} تکه‌ی گرافی بین ${nwFa(G.nodes.length)} گره — طول کل ${nwLen(totLen)}`)
+   +tb('o',valves.length,`شیرهای وصل‌شده به خط (از ${nwFa(VL.geo.features.length)})`,valves.length?'valves':'')
+   +tb('o',srcNodes.size,`منابع لایه‌ای${SR?` (از ${nwFa(SR.geo.features.length)})`:' (لایه انتخاب نشده)'}`,NET.srcPts.length?'src':'')
+   +(CN?tb('o',conns.length,`نقاط متصل (از ${nwFa(Ctot)})`,conns.length?'conns':''):'');
+  const redBoxes=(nb?tb('r',nb,`نقطه‌های دورتر از ${nwFa(tol)} متر از خط`,'bad','در تحلیل نیستند'):'')
+   +(NET.baseOff.length?tb('r',NET.baseOff.length,'بخش‌های بدون اتصال به منبع',  'off',`${nwLen(offLen)}${CN?'، '+nwFa(offC)+' نقطه':''} — در نتیجه‌ی بستن شیر حساب نمی‌شوند`):'');
+  info(`<div style="color:#2e7d32;font-weight:700">✔ شبکه آماده شد؛ دو لایه خروجی مستقل ساخته و در دستگاه ذخیره شدند.</div><div style="font-size:12px">لایه خطوط: ${esc(outLine.name)} | لایه نقاط شیر: ${esc(outValve.name)}</div>`+
+   `<div class="tpLegend"><span><i style="background:#2e7d32"></i>تغییریافته</span><span><i style="background:#c62828"></i>پیدا شده</span><span><i style="background:#ef6c00"></i>بدون تغییر / اطلاع</span></div>`+
+   `<div style="font-weight:700;margin-top:4px">رفع خطا قبل از تحلیل</div>${fxBoxes}`+
+   (redBoxes?`<div style="font-weight:700;margin-top:6px">موارد پیدا شده در اتصال</div>${redBoxes}`:'')+
+   `<div style="font-weight:700;margin-top:6px">اطلاعات شبکه</div>${infoBoxes}`+niFlowAuditHtml(NET.flowAudit)+
    warn.map(w=>`<div style="color:#c62828">⚠ ${w}</div>`).join(''));
   $('netWork').style.display=valves.length?'':'none';$('netSourceBox').style.display=valves.length?'':'none';netSourceStatus();
   netTab(NET.tab)
@@ -5490,7 +5548,12 @@ function netMLS(idx){return{type:'MultiLineString',coordinates:idx.map(i=>{const
 function netFit(){try{const b=blBounds();if(b)map.fitBounds(b,{paddingTopLeft:[30,70],paddingBottomRight:[30,Math.round(innerHeight*.5)],maxZoom:19})}catch(e){}}
 function netShow(kind){
  blClear();
- if(kind==='fix')NET.fixPts.forEach(ll=>blPt(ll,'#ff6d00',11));
+ if(kind==='fix')NET.fixPts.forEach(ll=>blPt(ll,'#2e7d32',11));
+ if(kind.startsWith('f:'))(NET.foundPts?.[kind.slice(2)]||[]).forEach(ll=>blPt(ll,'#c62828',11));
+ if(kind==='valves')NET.valves.slice(0,3000).forEach(v=>blPt(nwLL(v.ll),'#ef6c00',9));
+ if(kind==='conns')NET.conns.slice(0,3000).forEach(c=>blPt(nwLL(c.ll),'#ef6c00',8));
+ if(kind==='src')(NET.srcPts||[]).slice(0,1500).forEach(ll=>blPt(nwLL(ll),'#ef6c00',11));
+ if(kind==='lines'&&NET.G)blGeo(netMLS(NET.G.edges.map((e,i)=>i)),'#ef6c00');
  if(kind==='bad')NET.bad.slice(0,1500).forEach(x=>blPt(nwLL(x.ll),'#e53935',10));
  if(kind==='off'&&NET.baseOff.length)blGeo(netMLS(NET.baseOff),'#2962ff');
  netFit()}
@@ -5551,7 +5614,7 @@ function netAnalyze(){
  h+=niCutDirectionHtml([...NET.closed.values()],r.offV);
  NET.cutLast=netCutBuild(r,cl);h+=netCutHtml(r);
  $('netRes').innerHTML=h;netFit()}
-/* ---------- v1.05.78: لایه‌ها و فهرست خطوط قطع گاز + شیرهای بسته‌شده ---------- */
+/* ---------- v1.05.79: لایه‌ها و فهرست خطوط قطع گاز + شیرهای بسته‌شده ---------- */
 const NET_CUT_LN='خطوط قطع گاز',NET_CUT_VL='شیرهای بسته‌شده';
 const G_ll=v=>{const ll=NET.G.nodes[v.node].ll;return ll[1]+','+ll[0]};
 function netCutBuild(r,cl){
@@ -5965,7 +6028,7 @@ function uiBuild(){
  ['bR','bE','bNet','bS','bB','bPx','bReport','bSet','bGd'].forEach(id=>{const b=$(id);if(b){b.classList.add('tile');grid.appendChild(b)}});
  ['bL','bMk','bI','bT'].forEach(id=>bar.appendChild($(id)));
  bar.appendChild($('bMore'))}
-const APP_VER='1.05.78'; try{localStorage.removeItem('webgis_geo')}catch(e){} /* major.minor.counter — the last number grows by 1 with every change */
+const APP_VER='1.05.79'; try{localStorage.removeItem('webgis_geo')}catch(e){} /* major.minor.counter — the last number grows by 1 with every change */
 $('verLbl').textContent='ژئونگار — نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);{const sv=document.getElementById('startupVer');if(sv)sv.textContent='نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
 $('bMore').onclick=()=>openSheet('sMore');
 $('bFx').onclick=()=>openSheet('sFix');$('bReport').onclick=()=>openSheet('sReport');$('bPx').onclick=()=>openSheet('sPrx');$('bSet').onclick=()=>openSheet('sSet');$('bGd').onclick=()=>openSheet('sGuide');
@@ -6015,7 +6078,7 @@ function rpInit(){
  tl.innerHTML=layers.map(l=>`<option value="${rpEsc(l.id)}">${rpEsc(l.name)}</option>`).join('');
  if(oldT&&layers.some(l=>String(l.id)===oldT))tl.value=oldT;
  if(!ls.querySelector('input:checked')&&layers.length){const f=ls.querySelector('input');if(f)f.checked=true}
- rpFieldsRefresh();
+ rpLayerCount();rpFieldsRefresh();
  if(!RP.ready){RP.ready=true;
   $('rpTabs').onclick=e=>{const b=e.target.closest('button');if(b)rpTab(b.dataset.t)};
   $('rpTypes').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('rpType').value=b.dataset.t;rpTypeUI()};
@@ -6031,11 +6094,12 @@ function rpInit(){
   $('rpCanvas').addEventListener('click',rpChartClick);
   $('rpLegend').addEventListener('click',e=>{const g=e.target.closest('[data-gi]');if(g)rpSelectGroup(+g.dataset.gi)});
   $('rpSaveDef').onclick=rpSaveDefinition;$('rpLoadDef').onclick=rpLoadDefinition;$('rpDelDef').onclick=rpDeleteDefinition;rpRefreshDefinitions();
-  $('rpLayers').addEventListener('change',()=>{const first=rpSelectedLayers()[0];if(first)$('rpTableLayer').value=String(first.id);rpFieldsRefresh();rpLoadTableFields(true)});
+  $('rpLayers').addEventListener('change',()=>{rpLayerCount();const first=rpSelectedLayers()[0];if(first)$('rpTableLayer').value=String(first.id);rpFieldsRefresh();rpLoadTableFields(true)});
  }
  rpTypeUI();
  if(!RP.columns.length)rpLoadTableFields(true);
 }
+function rpLayerCount(){const n=$('rpLayers').querySelectorAll('input:checked').length,tot=$('rpLayers').querySelectorAll('input').length,el=$('rpLayersCnt');if(el)el.textContent=n.toLocaleString('fa-IR')+' از '+tot.toLocaleString('fa-IR')}
 function rpTab(t){
  document.querySelectorAll('#rpTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
  $('rpPaneChart').hidden=t!=='chart';$('rpPaneTable').hidden=t!=='table';$('rpPaneOut').hidden=t!=='out';
@@ -6045,6 +6109,8 @@ function rpTypeUI(){
  const t=$('rpType').value,cnt=$('rpAgg').value==='count';
  document.querySelectorAll('#rpTypes button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
  $('rpYs').style.opacity=cnt?.45:1;
+ const canDual=t!=='pie'&&t!=='doughnut';$('rpDual').style.display=canDual?'':'none';$('rpY2Wrap').style.display=t==='scatter'?'':'none';
+ $('rpDualHint').textContent=t==='scatter'?'با انتخاب «ستون دوم محور X» (و در صورت نیاز «ستون دوم محور Y») یک سری دوم با رنگ دیگر روی همان نمودار پراکندگی رسم می‌شود.':'با انتخاب «ستون دوم محور X»، همان ستون‌های مقدار یک بار هم بر اساس ستون دوم گروه‌بندی می‌شوند و دو سری روی یک نمودار نمایش داده می‌شوند (برچسب‌های مشترک روی هم قرار می‌گیرند).';
  $('rpYHint').textContent=cnt?'با روش «تعداد عوارض» نیازی به ستون مقدار نیست؛ برای چند ستون، روش تجمیع را روی جمع/میانگین/... بگذارید.'
   :t==='pie'?'نمودار دایره‌ای فقط یک ستون مقدار دارد (اولین ستون تیک‌خورده). برای چند ستون «دونات» یا «میله‌ای» را انتخاب کنید.'
   :t==='scatter'?'نمودار پراکندگی: ستون X و فقط یک ستون مقدار (عددی) لازم است.'
@@ -6055,13 +6121,16 @@ function rpSelectedLayers(){const ids=[...$('rpLayers').querySelectorAll('input:
 function rpFieldsRefresh(){
  const ls=rpSelectedLayers(),set=new Set();ls.forEach(l=>(l.geo.features||[]).forEach(f=>Object.keys(f.properties||{}).forEach(k=>set.add(k))));
  const fs=[...set];RP.fields=fs;
- const xe=$('rpX'),xv=xe.value;xe.innerHTML='<option value="">— نام لایه (بدون ستون) —</option>'+fs.map(f=>`<option value="${rpEsc(f)}">${rpEsc(f)}</option>`).join('');
+ const x2e=$('rpX2'),x2v=x2e.value,y2e=$('rpY2'),y2v=y2e.value;
+  const xe=$('rpX'),xv=xe.value;xe.innerHTML='<option value="">— نام لایه (بدون ستون) —</option>'+fs.map(f=>`<option value="${rpEsc(f)}">${rpEsc(f)}</option>`).join('');
  if(fs.includes(xv))xe.value=xv;else if(fs.length)xe.value=fs[0];
  const oldY=new Set([...$('rpYs').querySelectorAll('input:checked')].map(i=>i.value));
  const nums=fs.filter(k=>ls.some(l=>(l.geo.features||[]).some(f=>rpNum((f.properties||{})[k])!==null)));
  $('rpYs').innerHTML=nums.length?nums.map(k=>`<label class="rp-chk"><input type="checkbox" value="${rpEsc(k)}" ${oldY.has(k)?'checked':''}><span>${rpEsc(k)}</span></label>`).join(''):'<span class="rep-note">در لایه‌های انتخابی ستون عددی نیست؛ فقط «تعداد عوارض» قابل استفاده است.</span>';
  if(nums.length&&!$('rpYs').querySelector('input:checked'))$('rpYs').querySelector('input').checked=true;
- if(!RP.layerId&&ls.length)RP.layerId=ls[0].id;
+ x2e.innerHTML='<option value="">— بدون ستون دوم —</option>'+fs.map(f=>`<option value="${rpEsc(f)}">${rpEsc(f)}</option>`).join('');if(fs.includes(x2v))x2e.value=x2v;
+  y2e.innerHTML='<option value="">— همان ستون Y اول —</option>'+nums.map(f=>`<option value="${rpEsc(f)}">${rpEsc(f)}</option>`).join('');if(nums.includes(y2v))y2e.value=y2v;
+  if(!RP.layerId&&ls.length)RP.layerId=ls[0].id;
 }
 function rpLayer(){return layers.find(l=>String(l.id)===String($('rpTableLayer').value))||layers.find(l=>String(l.id)===String(RP.layerId))}
 function rpLoadTableFields(silent){
@@ -6102,7 +6171,7 @@ function rpRenderColumns(){
 }
 function rpFilteredRows(){
  const q=$('rpTableSearch').value.trim().toLocaleLowerCase('fa'),sel=RP.selected;
- return RP.rows.filter(r=>(!sel||String(r._p?.[RP.chart.x]??'بدون مقدار')===String(sel))&&(!q||RP.columns.some(c=>String(r[c.name]??'').toLocaleLowerCase('fa').includes(q))));
+ return RP.rows.filter(r=>(!sel||[RP.chart.x,RP.chart.dual?RP.chart.x2:null].some((c,ci)=>(ci===0||c)&&String(r._p?.[c]??'بدون مقدار')===String(sel)))&&(!q||RP.columns.some(c=>String(r[c.name]??'').toLocaleLowerCase('fa').includes(q))));
 }
 function rpColSum(rows,name){
  let s=0,n=0,bad=0;
@@ -6129,23 +6198,33 @@ const RP_COL=['#1976d2','#e67e22','#16a085','#8e44ad','#d35400','#2c9c69','#c039
 const RP_TYPE_NAME={bar:'نمودار میله‌ای',line:'نمودار خطی',pie:'نمودار دایره‌ای',doughnut:'نمودار دونات',area:'نمودار سطحی',scatter:'نمودار پراکندگی'};
 function rpAggFn(agg,a,cnt){return agg==='count'?cnt:agg==='sum'?a.reduce((s,n)=>s+n,0):agg==='avg'?(a.length?a.reduce((s,n)=>s+n,0)/a.length:0):agg==='min'?(a.length?Math.min(...a):0):(a.length?Math.max(...a):0)}
 function rpAggregate(){
- const ls=rpSelectedLayers(),x=$('rpX').value,agg=$('rpAgg').value,type=$('rpType').value,arr=[];
+ const ls=rpSelectedLayers(),x=$('rpX').value,x2=$('rpX2').value,y2=$('rpY2').value,agg=$('rpAgg').value,type=$('rpType').value,arr=[];
  let ys=[...$('rpYs').querySelectorAll('input:checked')].map(i=>i.value);
  ls.forEach(l=>(l.geo.features||[]).forEach(f=>arr.push({layer:l.name,p:f.properties||{},f})));
  if(type==='pie'||type==='scatter')ys=ys.slice(0,1);
- const series=agg==='count'?[{name:'تعداد عوارض',key:null}]:ys.map(k=>({name:k,key:k}));
- let groups;
+ const canDual=type!=='pie'&&type!=='doughnut';
+ const dual=canDual&&!!x2&&(type==='scatter'?(x2!==x||(!!y2&&y2!==ys[0])):x2!==x);
+ const nm=c=>c||'نام لایه';
+ let series,groups;
  if(type==='scatter'){
-  const k=series[0]&&series[0].key;
-  groups=arr.map(r=>({label:String(r.p[x]??''),xNum:rpNum(r.p[x]),value:k?rpNum(r.p[k]):null,count:1,items:[r]})).filter(g=>g.xNum!==null&&g.value!==null);
-  groups.forEach(g=>{g.vals=[g.value];g.vs=[[g.value]]});
+  const k1=agg==='count'?null:ys[0],k2=dual?(y2||k1):null;
+  series=[{name:(k1||'—')+(dual?' ('+nm(x)+')':''),key:k1,xcol:x}];
+  if(dual)series.push({name:(k2||'—')+' ('+nm(x2)+')',key:k2,xcol:x2});
+  groups=[];
+  series.forEach((s,si)=>arr.forEach(r=>{const xn=rpNum(r.p[s.xcol]),v=s.key?rpNum(r.p[s.key]):null;if(xn===null||v===null)return;groups.push({label:String(r.p[s.xcol]??''),xNum:xn,value:v,count:1,items:[r],si,vals:[v],vs:[[v]]})}));
  }else{
+  const base=agg==='count'?[{name:'تعداد عوارض',key:null}]:ys.map(k=>({name:k,key:k}));
+  series=[];(dual?[x,x2]:[x]).forEach(xc=>base.forEach(s=>series.push({name:s.name+(dual?' ('+nm(xc)+')':''),key:s.key,xcol:xc})));
   const m=new Map();
-  arr.forEach(r=>{const k=String(x?(r.p[x]??'بدون مقدار'):(r.layer||'همه'));if(!m.has(k))m.set(k,{label:k,vs:series.map(()=>[]),count:0,items:[]});const g=m.get(k);g.count++;g.items.push(r);series.forEach((s,si)=>{if(s.key){const n=rpNum(r.p[s.key]);if(n!==null)g.vs[si].push(n)}})});
+  series.forEach((s,si)=>arr.forEach(r=>{
+   const k=String(s.xcol?(r.p[s.xcol]??'بدون مقدار'):(r.layer||'همه'));
+   if(!m.has(k))m.set(k,{label:k,vs:series.map(()=>[]),cn:series.map(()=>0),count:0,items:[],seen:new Set()});
+   const g=m.get(k);g.cn[si]++;if(!g.seen.has(r)){g.seen.add(r);g.items.push(r);g.count++}
+   if(s.key){const n=rpNum(r.p[s.key]);if(n!==null)g.vs[si].push(n)}}));
   groups=[...m.values()];
-  groups.forEach(g=>{g.vals=series.map((s,si)=>rpAggFn(agg,g.vs[si],g.count));g.value=g.vals[0]});
+  groups.forEach(g=>{delete g.seen;g.vals=series.map((s,si)=>rpAggFn(agg,g.vs[si],g.cn[si]));g.value=g.vals[0]});
  }
- return{groups,x,series,agg,type,total:arr.length}
+ return{groups,x,x2:dual?x2:'',y2:dual?y2:'',dual,series,agg,type,total:arr.length}
 }
 function rpDrawChart(){
  if(!rpSelectedLayers().length)return toast('حداقل یک لایه انتخاب کنید');
@@ -6191,7 +6270,7 @@ function rpPaintChart(cv,W,H){
  const lab=(i,x)=>{const every=Math.ceil(ng/(Math.floor(gw/26)||1));if(i%every)return;ctx.save();ctx.translate(x,h-bottom+10);ctx.rotate(-Math.PI/5);ctx.textAlign='right';ctx.fillStyle='#37443d';ctx.font='10px Tahoma';ctx.fillText(d.groups[i].label.slice(0,18),0,0);ctx.restore()};
  if(type==='scatter'){
   const xs=d.groups.map(g=>g.xNum),ys=d.groups.map(g=>g.value),xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(0,...ys),ymax=Math.max(1,...ys),xr=Math.max(1e-9,xmax-xmin),yr=Math.max(1e-9,ymax-ymin);
-  d.groups.forEach((g,i)=>{const px=left+(g.xNum-xmin)/xr*gw,py=top+gh-(g.value-ymin)/yr*gh;ctx.beginPath();ctx.arc(px,py,5,0,Math.PI*2);ctx.fillStyle=RP_COL[0];ctx.globalAlpha=.8;ctx.fill();ctx.globalAlpha=1;G.push({kind:'point',x:px,y:py,r:9,i})});
+  d.groups.forEach((g,i)=>{const px=left+(g.xNum-xmin)/xr*gw,py=top+gh-(g.value-ymin)/yr*gh;ctx.beginPath();ctx.arc(px,py,5,0,Math.PI*2);ctx.fillStyle=RP_COL[(g.si||0)%RP_COL.length];ctx.globalAlpha=.8;ctx.fill();ctx.globalAlpha=1;G.push({kind:'point',x:px,y:py,r:9,i})});
   return;
  }
  if(type==='bar'){
@@ -6218,7 +6297,7 @@ function rpLegend(){
   el.innerHTML=d.groups.map((g,i)=>`<span class="lg" data-gi="${i}"><i style="background:${RP_COL[i%RP_COL.length]}"></i><span>${rpEsc(g.label)} <small>${g.vals.map((v,si)=>rpF(v)).join(' | ')} (${Math.round(Math.max(0,g.vals[0]||0)/sums[0]*1000)/10}٪)</small></span></span>`).join('')
    +(d.type==='doughnut'&&d.series.length>1?`<div style="flex:1 1 100%;font-size:12px;color:var(--mt,#59665f)">حلقه‌ها از بیرون به داخل: ${d.series.map(s=>rpEsc(s.name)).join(' ← ')}</div>`:'');
  }else if(d.type==='scatter'){
-  el.innerHTML=`<span class="lg"><i style="background:${RP_COL[0]};border-radius:50%"></i><span>${rpEsc(d.series[0].name)} (محور Y) نسبت به ${rpEsc(d.x||'X')}</span></span>`;
+  el.innerHTML=d.series.map((s,si)=>`<span class="lg"><i style="background:${RP_COL[si%RP_COL.length]};border-radius:50%"></i><span>${rpEsc(s.name)} (محور Y) نسبت به ${rpEsc(s.xcol||'X')}</span></span>`).join('');
  }else{
   el.innerHTML=d.series.map((s,si)=>`<span class="lg"><i style="background:${RP_COL[si%RP_COL.length]}"></i><span>${rpEsc(s.name)}${d.agg!=='count'?' <small>('+({sum:'جمع',avg:'میانگین',min:'کمینه',max:'بیشینه'})[d.agg]+')</small>':''}</span></span>`).join('');
  }
@@ -6228,7 +6307,12 @@ function rpChartTable(){
  const d=RP.chart,box=$('rpCtBox');if(!d){box.style.display='none';return}
  rpLegend();
  const pct=d.type==='pie'||d.type==='doughnut',cnt=d.agg==='count';
- const head=[d.x||'دسته','تعداد عوارض'].concat(cnt?[]:d.series.map(s=>s.name)).concat(pct?['درصد']:[]);
+ if(d.type==='scatter'){const h=['برچسب','سری','مقدار X','مقدار Y'],bd=d.groups.map(g=>[g.label,d.series[g.si||0].name,g.xNum,g.value]);RP.chartTable={head:h,body:bd,totals:['مجموع نقاط',d.groups.length,'','']};
+  const cl=(v)=>typeof v==='number'?`<td class="n">${rpF(v)}</td>`:`<td>${rpEsc(v)}</td>`;
+  $('rpCtWrap').innerHTML=`<table class="rep-table"><thead><tr>${h.map(x=>`<th>${rpEsc(x)}</th>`).join('')}</tr></thead><tbody>${bd.map((r,ri)=>`<tr data-gi="${ri}">${r.map(cl).join('')}</tr>`).join('')}</tbody><tfoot><tr>${RP.chartTable.totals.map(cl).join('')}</tr></tfoot></table>`;
+  $('rpCtWrap').querySelectorAll('tr[data-gi]').forEach(tr=>tr.onclick=()=>rpSelectGroup(+tr.dataset.gi));
+  $('rpCtInfo').textContent=`${bd.length.toLocaleString('fa-IR')} نقطه`;box.style.display='block';return}
+ const head=[(d.x||'دسته')+(d.dual?' / '+(d.x2||'دسته'):''),'تعداد عوارض'].concat(cnt?[]:d.series.map(s=>s.name)).concat(pct?['درصد']:[]);
  const sum0=d.groups.reduce((a,g)=>a+Math.max(0,g.vals[0]||0),0)||1;
  const body=d.groups.map(g=>[g.label,g.count].concat(cnt?[]:g.vals).concat(pct?[Math.round(Math.max(0,g.vals[0]||0)/sum0*1000)/10+'٪']:[]));
  const totals=[({count:'مجموع',sum:'مجموع',avg:'میانگین کل',min:'کمینه‌ی کل',max:'بیشینه‌ی کل'})[d.agg],d.groups.reduce((a,g)=>a+g.count,0)];
@@ -6706,7 +6790,7 @@ sheets.forEach(id=>{
 {const mo2=new MutationObserver(ms=>ms.forEach(m=>{const el=m.target;if(!el.classList.contains('show')&&el.classList.contains('peek')){el.classList.remove('peek');el.style.transform='';el.style.transition=''}}));
  sheets.forEach(s=>mo2.observe($(s),{attributes:true,attributeFilter:['class']}))}
 
-/* v1.05.78: «ویرایش» و «بررسی و توپولوژی» دو تب منوی «اصلاح عارضه» */
+/* v1.05.79: «ویرایش» و «بررسی و توپولوژی» دو تب منوی «اصلاح عارضه» */
 {const mkTabs=cur=>{const d=document.createElement('div');d.className='seg fxTabs';d.innerHTML='<button type="button" data-t="edit">ویرایش</button><button type="button" data-t="fix">بررسی و توپولوژی</button>';d.querySelector('[data-t="'+cur+'"]').classList.add('on');
   d.onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.t===cur)return;if(b.dataset.t==='edit')openSheet('sEdit','sFix');else openSheet('sFix','sMore')};return d};
  $('sFix').querySelector(':scope>.shd').after(mkTabs('fix'));
@@ -7897,12 +7981,29 @@ res=out;if(st.sel>=zones.length)st.sel=-1;const k=st.cards.find(c=>c.id===st.map
 say('محاسبه شد — '+fa(st.cards.length,0)+' کارت، '+fa(zones.length,0)+' ناحیه'+(o?'، '+fa(o,0)+' عارضه خارج از مرز نواحی (در جمع نواحی نیامده)':'')+(miss?'، '+fa(miss,0)+' کارت بدون لایه':''));
 renderAll()}catch(e){say('خطا در محاسبه: '+(e&&e.message||e));note('خطا در محاسبه‌ی داشبورد')}finally{running=false;if(btn)btn.disabled=false}}
 function renderAll(){renderCards();renderCrumb();renderMap();renderCharts();renderTable()}
-function renderCrumb(){const e=$('dashCrumb');if(!e)return;e.innerHTML=st.sel>=0&&zones[st.sel]?`<button type="button" id="dashAll">استان گیلان</button><span>‹</span><b>${esc(zones[st.sel].label)}</b>`:'<b>کل استان / کل داده‌ها</b>'}
-function selectZone(i){st.sel=i;renderCards();renderCrumb();renderMap(true)}
+function renderCrumb(){const e=$('dashCrumb');if(!e)return;const z=st.sel>=0&&zones[st.sel]?zones[st.sel]:null;
+ e.innerHTML=z?`<button type="button" id="dashAll">استان گیلان</button><span>‹</span>`+(st.cat!=null?`<button type="button" id="dashZoneBtn">${esc(z.label)}</button><span>‹</span><b>${esc(st.cat)}</b>`:`<b>${esc(z.label)}</b>`):'<b>کل استان / کل داده‌ها</b>'}
+function allBounds(){try{const b=L.geoJSON(zones.map(z=>({type:'Feature',properties:{},geometry:z.g}))).getBounds();return b.isValid()?b:null}catch(e){return null}}
+function selectZone(i,zoom){st.sel=i;st.cat=null;renderCards();renderCrumb();renderMap(true);renderCharts();renderTable();
+ if(miniMap){try{if(i>=0&&zones[i]){const b=L.geoJSON({type:'Feature',properties:{},geometry:zones[i].g}).getBounds();if(b.isValid())miniMap.fitBounds(b,{padding:[18,18]})}else if(i<0){const b=allBounds();if(b)miniMap.fitBounds(b,{padding:[10,10]})}}catch(e){}}}
+function selectCat(k){st.cat=k;renderCrumb();renderMap(true);renderCharts()}
 /* ----- نقشه ----- */
 function heat(t){t=Math.max(0,Math.min(1,Number(t)||0));const a=[219,234,254],b=[7,89,133];return'rgb('+a.map((x,i)=>Math.round(x+(b[i]-x)*t)).join(',')+')'}
-function zonePopup(z){const rows=st.cards.map(c=>{const r=res&&res.cards[c.id];if(!r||r.missing)return'';const v=r.zones.has(z.idx)?r.zones.get(z.idx):(c.op==='avg'||c.op==='min'||c.op==='max'?null:0);return`<tr><td>${esc(c.title)}</td><td dir="ltr"><b>${fmtVal(v,c)}</b> ${esc(unitOf(c))}</td></tr>`}).join('');return`<div dir="rtl" class="dash-pop"><b>${esc(z.label)}</b><table>${rows||'<tr><td>کارتی نیست</td></tr>'}</table></div>`}
-function ensureMap(){const el=$('dashMap');if(!el||typeof L==='undefined')return false;if(!miniMap){miniMap=L.map(el,{zoomControl:true,preferCanvas:true}).setView([37.3,49.4],8)}
+function zv(c,r,z){return r.zones.has(z.idx)?r.zones.get(z.idx):(c.op==='avg'||c.op==='min'||c.op==='max'?null:0)}
+function zonePopup(z){const mc=mapCardObj(),mr=mc&&res?res.cards[mc.id]:null;let rank='';
+ if(mr&&!mr.missing){const arr=zones.map(q=>zv(mc,mr,q)).filter(v=>v!==null&&Number.isFinite(v)).sort((a,b)=>b-a),v=zv(mc,mr,z);if(v!==null&&Number.isFinite(v))rank=`<span class="dp-rank">رتبه ${fa(arr.indexOf(v)+1,0)} از ${fa(arr.length,0)} · ${esc(mc.title)}</span>`}
+ const rows=st.cards.map(c=>{const r=res&&res.cards[c.id];if(!r||r.missing)return'';const v=zv(c,r,z);if(v===null||!Number.isFinite(v))return`<div class="dp-r"><div class="dp-t"><span>${esc(c.title)}</span></div><div class="dp-v">—</div></div>`;
+  const additive=c.op==='count'||c.op==='countv'||c.op==='sum',all=zones.map(q=>zv(c,r,q)).filter(x=>x!==null&&Number.isFinite(x)),mx=Math.max(0,...all),mean=all.length?all.reduce((s,x)=>s+x,0)/all.length:0;
+  let pct=additive&&r.total?Math.max(0,v/r.total*100):(mx?Math.max(0,v/mx*100):0),sub=[];
+  if(additive&&r.total)sub.push(`سهم از کل: <b>${fa(v/r.total*100,1)}٪</b>`);
+  if(mean>0)sub.push(`${fa(v/mean,2)} برابر میانگین نواحی`);
+  return`<div class="dp-r"><div class="dp-t"><span>${esc(c.title)}</span></div><div class="dp-v">${fmtVal(v,c)}<small>${esc(unitOf(c))}</small></div><div class="dp-b"><i style="width:${Math.min(100,pct).toFixed(1)}%"></i></div><div class="dp-s">${sub.join(' · ')}</div></div>`}).join('');
+ return`<div dir="rtl" class="dp"><div class="dp-h"><b>${esc(z.label)}</b>${rank}</div><div class="dp-body">${rows||'<div class="dp-r">کارتی نیست؛ ابتدا کارت بسازید و «اجرا» را بزنید.</div>'}</div><div class="dp-f"><button type="button" data-dz="${z.idx}">🔎 Drill-down: ریز عوارض</button><button type="button" class="g" data-dzoom="${z.idx}">بزرگ‌نمایی</button></div></div>`}
+function outsidePopup(ll){return`<div dir="rtl" class="dp"><div class="dp-h"><b>خارج از نواحی</b></div><div class="dp-body"><div class="dp-r"><div class="dp-s">مختصات: <span dir="ltr">${ll.lat.toFixed(5)}, ${ll.lng.toFixed(5)}</span><br>این نقطه داخل مرز هیچ ناحیه‌ای نیست.</div></div></div></div>`}
+const mapCardObj=()=>st.cards.find(c=>c.id===st.mapCard)||st.cards[0]||null;
+function ensureMap(){const el=$('dashMap');if(!el||typeof L==='undefined')return false;if(!miniMap){miniMap=L.map(el,{zoomControl:true,preferCanvas:true}).setView([37.3,49.4],8);
+ miniMap.on('click',e=>{if(!zones.length)return;const idx=zoneAt(zones,[e.latlng.lng,e.latlng.lat]);L.popup({maxWidth:300,className:'dash-wrap',autoPanPadding:[16,16]}).setLatLng(e.latlng).setContent(idx<0?outsidePopup(e.latlng):zonePopup(zones[idx])).openOn(miniMap)});
+ miniMap.on('popupopen',e=>{const root=e.popup.getElement();if(!root)return;root.querySelectorAll('[data-dz]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dz;miniMap.closePopup();selectZone(i,true);const f=$('dashFeat'),bar=$('dashDrillBar');if(bar&&bar.scrollIntoView)bar.scrollIntoView({behavior:'smooth',block:'start'})});root.querySelectorAll('[data-dzoom]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dzoom;miniMap.closePopup();try{miniMap.fitBounds(L.geoJSON({type:'Feature',properties:{},geometry:zones[i].g}).getBounds(),{padding:[18,18]})}catch(_){}})})}
 try{const active=(typeof baseList!=='undefined'?baseList:[]).find(x=>!x.overlay&&typeof baseL!=='undefined'&&baseL[x.id]&&map.hasLayer(baseL[x.id]));if(active&&active.id!==miniBaseId){if(miniBase)miniMap.removeLayer(miniBase);miniBase=L.tileLayer(active.url,{minZoom:active.minZoom||0,maxZoom:active.maxZoom||19,tms:!!active.tms,subdomains:'abc',attribution:active.attr||''}).addTo(miniMap);miniBaseId=active.id}}catch(e){}return true}
 function renderMap(keepView){if(!ensureMap())return;miniLayers.forEach(x=>{try{miniMap.removeLayer(x)}catch(e){}});miniLayers=[];
 const mc=st.cards.find(c=>c.id===st.mapCard),r=mc&&res?res.cards[mc.id]:null;if(!zones.length){try{zones=buildZones(zoneItems())}catch(e){}}
@@ -7910,19 +8011,55 @@ const vals=z=>r&&!r.missing&&r.zones.has(z.idx)?r.zones.get(z.idx):null;const ar
 const useColor=st.style!=='circles',useCircle=st.style!=='color';const grp=[];
 zones.forEach(z=>{const v=vals(z),has=v!==null&&Number.isFinite(v)&&v!==0,t=max>min?(v-min)/(max-min):(has?1:0),sel=z.idx===st.sel;
 const gj=L.geoJSON({type:'Feature',geometry:z.g,properties:{}},{style:{color:sel?'#d32f2f':'#546e7a',weight:sel?3:1.3,fillColor:useColor&&has?heat(.12+.88*t):'#cfd8dc',fillOpacity:useColor?(has?.62:.14):.10}});
-gj.bindTooltip(esc(z.label)+(r&&!r.missing?': '+fmtVal(v,mc):''),{sticky:true});gj.bindPopup(()=>zonePopup(z),{maxWidth:280});gj.on('click',()=>selectZone(z.idx));gj.addTo(miniMap);miniLayers.push(gj);grp.push(gj);
-if(useCircle&&has&&z.center){const rad=6+30*Math.sqrt(max?Math.max(0,v)/max:0);const cm=L.circleMarker([z.center[1],z.center[0]],{radius:rad,color:'#b23a1d',weight:1.5,fillColor:'#ef6c3d',fillOpacity:.55});cm.bindTooltip(esc(z.label)+': '+fmtVal(v,mc),{sticky:true});cm.bindPopup(()=>zonePopup(z),{maxWidth:280});cm.on('click',()=>selectZone(z.idx));cm.addTo(miniMap);miniLayers.push(cm)}});
+gj.bindTooltip(esc(z.label)+(r&&!r.missing?': '+fmtVal(v,mc):''),{sticky:true});gj.addTo(miniMap);miniLayers.push(gj);grp.push(gj);
+if(useCircle&&has&&z.center){const rad=6+30*Math.sqrt(max?Math.max(0,v)/max:0);const cm=L.circleMarker([z.center[1],z.center[0]],{radius:rad,color:'#b23a1d',weight:1.5,fillColor:'#ef6c3d',fillOpacity:.55});cm.bindTooltip(esc(z.label)+': '+fmtVal(v,mc),{sticky:true});cm.addTo(miniMap);miniLayers.push(cm)}});
+drawDrillFeats(mapCardObj());
 if(!keepView&&grp.length){try{miniMap.fitBounds(L.featureGroup(grp).getBounds(),{padding:[10,10]})}catch(e){}}
 const lg=$('dashLegend');if(lg)lg.innerHTML=mc&&r&&!r.missing?`<span>${fmtVal(min,mc)}</span><i></i><span>${fmtVal(max,mc)}</span><small>${esc(mc.title)}${useCircle?' — اندازه‌ی دایره متناسب با مقدار':''}</small>`:'<small>برای رنگ‌بندی نقشه، یک کارت را «نمایش روی نقشه» کنید و «اجرا» را بزنید.</small>'}
 /* ----- نمودارها ----- */
-function rowsFor(){const mc=st.cards.find(c=>c.id===st.mapCard),r=mc&&res?res.cards[mc.id]:null;if(!r||r.missing)return[];return zones.map(z=>({label:z.label,value:r.zones.has(z.idx)?r.zones.get(z.idx):0})).filter(x=>x.value!==null&&Number.isFinite(x.value)&&x.value>0).sort((a,b)=>b.value-a.value).slice(0,12)}
+/* ----- Drill-down: عوارض هر ناحیه (کش تخصیص مکانی) ----- */
+const zc=new Map();
+function assignZ(l){const fl=feats(l),ix=new Int32Array(fl.length);let li=null;if(st.join==='field'){li=new Map();zones.forEach(z=>{const k=norm(z.label);if(!li.has(k))li.set(k,z.idx)})}
+ fl.forEach((f,i)=>{let z=-1;try{if(st.join==='field'){const k=norm((f.properties||{})[st.joinField]);z=li.has(k)?li.get(k):-1}else z=zoneAt(zones,repPoint(f.geometry))}catch(e){}ix[i]=z});return{fl,ix}}
+function zoneFeats(card,idx){const l=cardLayer(card);if(!l)return[];const key=[card.id,res&&res.at||0,st.join,st.joinField,st.mapSrc,st.zoneName,feats(l).length].join('|');let a=zc.get(key);if(!a){a=assignZ(l);zc.clear();zc.set(key,a)}return a.fl.filter((f,i)=>a.ix[i]===idx)}
+const catKey=f=>{const raw=(f.properties||{})[st.dfield];return raw===undefined||raw===null||String(raw).trim()===''?'بدون مقدار':String(raw)};
+const inCat=f=>st.cat==null||catKey(f)===st.cat;
+function autoDField(card){const l=cardLayer(card);if(!l)return'';const fs=fieldList(l);let best='',bs=1e9;fs.forEach(k=>{const set=new Set();sample(l).forEach(f=>{const v=(f.properties||{})[k];if(v!==undefined&&v!==null&&String(v).trim()!=='')set.add(String(v))});const n=set.size;if(n>=2&&n<=60&&n<bs){bs=n;best=k}});return best||fs[0]||''}
+function groupRows(card,fl){const m=new Map();fl.forEach(f=>{const key=catKey(f);let g=m.get(key);if(!g){g={label:key,acc:newAcc(),n:0};m.set(key,g)}g.n++;addAcc(g.acc,card.op,featValue(f,card))});return[...m.values()].map(g=>({label:g.label,key:g.label,value:finAcc(g.acc,card.op),n:g.n}))}
+function rowsFor(){const mc=mapCardObj();if(!mc||!res)return[];const r=res.cards[mc.id];if(!r||r.missing)return[];
+ if(st.sel>=0&&zones[st.sel]){if(!st.dfield)st.dfield=autoDField(mc);return groupRows(mc,zoneFeats(mc,st.sel)).filter(x=>x.value!==null&&Number.isFinite(x.value)&&x.value>0).sort((a,b)=>b.value-a.value).slice(0,12)}
+ return zones.map(z=>({idx:z.idx,label:z.label,value:r.zones.has(z.idx)?r.zones.get(z.idx):0})).filter(x=>x.value!==null&&Number.isFinite(x.value)&&x.value>0).sort((a,b)=>b.value-a.value).slice(0,12)}
 function drawChart(cv,type,rows){if(!cv)return;const w=Math.max(280,cv.clientWidth||300),h=Math.max(200,cv.clientHeight||240),ratio=Math.min(2,window.devicePixelRatio||1);cv.width=w*ratio;cv.height=h*ratio;const c=cv.getContext('2d');c.setTransform(ratio,0,0,ratio,0,0);c.fillStyle=getComputedStyle(D.documentElement).getPropertyValue('--sf').trim()||'#fff';c.fillRect(0,0,w,h);const txt=getComputedStyle(D.documentElement).getPropertyValue('--fg').trim()||'#334155';c.font='11px Tahoma,sans-serif';c.textBaseline='middle';
-if(!rows.length){c.fillStyle=txt;c.textAlign='center';c.fillText('داده‌ای برای نمودار نیست — «اجرا» را بزنید',w/2,h/2);return}
-const sum=rows.reduce((a,r)=>a+r.value,0),max=Math.max(...rows.map(r=>r.value));
-if(type==='pie'){const cx=w*.32,cy=h/2,Rr=Math.min(w*.28,h*.42);let a=-Math.PI/2;rows.forEach((r,i)=>{const da=sum?r.value/sum*Math.PI*2:0;c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,Rr,a,a+da);c.closePath();c.fillStyle=colors[i%colors.length];c.fill();a+=da});rows.slice(0,8).forEach((r,i)=>{const y=18+i*Math.min(24,(h-30)/8);c.fillStyle=colors[i%colors.length];c.fillRect(w*.62,y-5,10,10);c.fillStyle=txt;c.textAlign='left';c.fillText(r.label.slice(0,12)+' '+(sum?(r.value/sum*100).toFixed(1):0)+'٪',w*.62+15,y)});return}
-const left=8,top=14,bottom=64,gh=h-top-bottom,step=(w-left-8)/rows.length;c.strokeStyle='#cfd8dc';for(let j=0;j<4;j++){const y=top+gh*j/3;c.beginPath();c.moveTo(left,y);c.lineTo(w-8,y);c.stroke()}
-rows.forEach((r,i)=>{const bh=gh*r.value/max,x=left+i*step+step*.15,bw=Math.max(4,step*.7);c.fillStyle=colors[i%colors.length];c.fillRect(x,top+gh-bh,bw,bh);c.fillStyle=txt;c.textAlign='center';c.fillText(fa(r.value,0),x+bw/2,top+gh-bh-8);c.save();c.translate(x+bw/2,h-bottom+8);c.rotate(-.7);c.textAlign='right';c.fillText(r.label.slice(0,14),0,0);c.restore()})}
-function renderCharts(){const rows=rowsFor();drawChart($('dashBar'),'bar',rows);drawChart($('dashPie'),'pie',rows)}
+ const hits=[];cv._hits=hits;cv._rows=rows;const dim=r=>st.sel>=0&&st.cat!=null&&r.label!==st.cat;
+ if(!rows.length){c.fillStyle=txt;c.textAlign='center';c.fillText(st.sel>=0?'برای این ناحیه داده‌ای نیست':'داده‌ای برای نمودار نیست — «اجرا» را بزنید',w/2,h/2);return}
+ const sum=rows.reduce((a,r)=>a+r.value,0),max=Math.max(...rows.map(r=>r.value));
+ if(type==='pie'){const cx=w*.32,cy=h/2,Rr=Math.min(w*.28,h*.42);let a=-Math.PI/2;rows.forEach((r,i)=>{const da=sum?r.value/sum*Math.PI*2:0;c.globalAlpha=dim(r)?.3:1;c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,Rr,a,a+da);c.closePath();c.fillStyle=colors[i%colors.length];c.fill();c.globalAlpha=1;hits.push({t:'a',cx,cy,r:Rr,a0:a,a1:a+da,i});a+=da});
+  rows.slice(0,8).forEach((r,i)=>{const y=18+i*Math.min(24,(h-30)/8);c.globalAlpha=dim(r)?.35:1;c.fillStyle=colors[i%colors.length];c.fillRect(w*.62,y-5,10,10);c.fillStyle=txt;c.textAlign='left';c.fillText(r.label.slice(0,12)+' '+(sum?(r.value/sum*100).toFixed(1):0)+'٪',w*.62+15,y);c.globalAlpha=1;hits.push({t:'r',x:w*.6,y:y-10,w:w*.4,h:20,i})});return}
+ const left=8,top=14,bottom=64,gh=h-top-bottom,step=(w-left-8)/rows.length;c.strokeStyle='#cfd8dc';for(let j=0;j<4;j++){const y=top+gh*j/3;c.beginPath();c.moveTo(left,y);c.lineTo(w-8,y);c.stroke()}
+ rows.forEach((r,i)=>{const bh=gh*r.value/max,x=left+i*step+step*.15,bw=Math.max(4,step*.7);c.globalAlpha=dim(r)?.3:1;c.fillStyle=colors[i%colors.length];c.fillRect(x,top+gh-bh,bw,bh);c.fillStyle=txt;c.textAlign='center';c.fillText(fa(r.value,0),x+bw/2,top+gh-bh-8);c.save();c.translate(x+bw/2,h-bottom+8);c.rotate(-.7);c.textAlign='right';c.fillText(r.label.slice(0,14),0,0);c.restore();c.globalAlpha=1;hits.push({t:'r',x:left+i*step,y:0,w:step,h:h,i})})}
+function chartPick(cv,e){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let hit=-1;for(const hh of cv._hits||[]){if(hh.t==='r'&&x>=hh.x&&x<=hh.x+hh.w&&y>=hh.y&&y<=hh.y+hh.h){hit=hh.i;break}
+  if(hh.t==='a'){const dx=x-hh.cx,dy=y-hh.cy,rr=Math.hypot(dx,dy);let a=Math.atan2(dy,dx);if(a<-Math.PI/2)a+=Math.PI*2;if(rr<=hh.r&&a>=hh.a0&&a<=hh.a1){hit=hh.i;break}}}
+ const row=hit>=0&&cv._rows?cv._rows[hit]:null;if(!row)return;
+ if(st.sel<0&&row.idx!==undefined)selectZone(row.idx,true);else if(st.sel>=0)selectCat(st.cat===row.key?null:row.key)}
+function renderCharts(){const rows=rowsFor();drawChart($('dashBar'),'bar',rows);drawChart($('dashPie'),'pie',rows);renderDrill()}
+let listFeats=[];
+function featPopup(f,mc){const p=f.properties||{},keys=Object.keys(p).slice(0,10),v=mc?featValue(f,mc):null;return`<div dir="rtl" class="dp"><div class="dp-h"><b>${esc(String(p[keys[0]]??'عارضه'))}</b></div><div class="dp-body"><table class="dp-t2">${keys.map(k=>`<tr><td>${esc(k)}</td><td>${esc(String(p[k]??''))}</td></tr>`).join('')}</table>${mc&&v!==null&&Number.isFinite(Number(v))?`<div class="dp-s">${esc(mc.title)}: <b>${fmtVal(Number(v),mc)}</b> ${esc(unitOf(mc))}</div>`:''}</div></div>`}
+function drawDrillFeats(mc){if(st.sel<0||!mc||!miniMap)return;const fl=zoneFeats(mc,st.sel);if(!fl.length)return;if(!st.dfield)st.dfield=autoDField(mc);
+ const sel=[],oth=[];fl.slice(0,4000).forEach(f=>(inCat(f)?sel:oth).push(f));
+ const mk=(arr,hi)=>{if(!arr.length)return;const col=hi?'#d32f2f':'#546e7a';const g=L.geoJSON({type:'FeatureCollection',features:arr},{style:()=>({color:col,weight:hi?3.5:2,opacity:hi?.95:.45,fillColor:col,fillOpacity:hi?.3:.08,bubblingMouseEvents:false}),pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:hi?6:4,color:'#fff',weight:1,fillColor:col,fillOpacity:hi?.95:.5,bubblingMouseEvents:false}),onEachFeature:(f,l)=>{l.bindPopup(()=>featPopup(f,mc),{maxWidth:300,className:'dash-wrap'})}});g.addTo(miniMap);miniLayers.push(g)};
+ mk(oth,false);mk(sel,true);
+ if(st.cat!=null&&sel.length){try{const b=L.geoJSON({type:'FeatureCollection',features:sel}).getBounds();if(b.isValid())miniMap.fitBounds(b,{padding:[24,24],maxZoom:17})}catch(e){}}}
+function renderDrill(){const bar=$('dashDrillBar'),info=$('dashDrillInfo'),box=$('dashFeat');if(!bar)return;const mc=mapCardObj(),lay=mc?cardLayer(mc):null;
+ if(mc&&st._dcard!==mc.id){st._dcard=mc.id;st.cat=null;st.dfield=''}
+ const z=st.sel>=0&&zones[st.sel]?zones[st.sel]:null,lvl=!z?0:(st.cat==null?1:2),fields=lay?fieldList(lay):[];
+ if(z&&mc&&!fields.includes(st.dfield))st.dfield=autoDField(mc);
+ bar.style.display=z&&mc?'':'none';if(z&&mc){const s=$('dashDrillField');s.innerHTML=fields.map(k=>opt(k,k,k===st.dfield)).join('')}
+ const T=(id,s)=>{const e=$(id);if(e)e.textContent=s};
+ T('dashBarT',z?`ریز «${st.dfield}» در ${z.label}`:'رتبه‌بندی نواحی');T('dashPieT',z?`سهم هر «${st.dfield}»`:'سهم هر ناحیه');
+ if(info)info.innerHTML=lvl===0?'<b>سطح ۱ — نواحی.</b> روی ناحیه‌ی نقشه، میله یا قطعه‌ی نمودار بزنید تا وارد ناحیه شوید.':lvl===1?`<b>سطح ۲ — ${esc(z.label)}.</b> نمودارها عوارض این ناحیه را به تفکیک «${esc(st.dfield)}» نشان می‌دهند؛ یک میله/قطعه را بزنید تا فهرست و محل عوارض آن دسته روی نقشه پررنگ شود. (در ریز عوارض، طول کامل هر خط بدون برش مرز ناحیه محاسبه می‌شود.)`:`<b>سطح ۳ — ${esc(st.cat)}.</b> عوارض این دسته روی نقشه قرمز شد؛ دوباره همان میله را بزنید یا از مسیر بالای نقشه برگردید.`;
+ if(!z||!mc){box.innerHTML='';listFeats=[];return}
+ const all=zoneFeats(mc,st.sel),fl=all.filter(inCat);listFeats=fl.slice(0,60);
+ box.innerHTML=`<div class="dash-card"><h5><span>فهرست عوارض ${esc(z.label)}${st.cat!=null?' — '+esc(st.cat):''} (${fa(fl.length,0)})</span></h5><div class="dash-table"><table><thead><tr><th>عارضه</th><th>${esc(mc.title)}</th><th></th></tr></thead><tbody>${listFeats.map((f,i)=>{const p=f.properties||{},k=Object.keys(p)[0],v=featValue(f,mc);return`<tr><td>${esc(String(k?p[k]:'عارضه'))}</td><td dir="ltr">${v!==null&&Number.isFinite(Number(v))?fmtVal(Number(v),mc):'—'}</td><td><button type="button" class="nwb" data-fi="${i}">📍</button></td></tr>`}).join('')}</tbody></table></div>${fl.length>60?'<div class="dash-note">۶۰ مورد نخست نمایش داده شد.</div>':''}</div>`}
 /* ----- جدول ----- */
 function renderTable(){const el=$('dashTable');if(!el)return;if(!res||!st.cards.length||!zones.length){el.innerHTML='<div class="dash-empty">پس از «اجرا»، جدول مقادیر هر ناحیه اینجا نمایش داده می‌شود.</div>';return}
 const head='<tr><th>ناحیه</th>'+st.cards.map(c=>`<th>${esc(c.title)}</th>`).join('')+'</tr>';
@@ -7948,8 +8085,11 @@ $('dashJoinField').onchange=()=>{st.joinField=$('dashJoinField').value;res=null;
 $('dashMapCard').onchange=()=>{st.mapCard=$('dashMapCard').value;renderCards();renderMap(true);renderCharts()};
 $('dashStyle').onchange=()=>{st.style=$('dashStyle').value;renderMap(true)};
 $('dashCards').onclick=e=>{const m=e.target.closest('[data-map]'),d=e.target.closest('[data-del]');if(m){st.mapCard=m.dataset.map;$('dashMapCard').value=st.mapCard;renderCards();renderMap(true);renderCharts()}else if(d)delCard(d.dataset.del)};
-$('dashCrumb').onclick=e=>{if(e.target.id==='dashAll')selectZone(-1)};
-$('dashTable').onclick=e=>{const tr=e.target.closest('tr[data-z]');if(tr)selectZone(+tr.dataset.z)};
+$('dashCrumb').onclick=e=>{if(e.target.id==='dashAll')selectZone(-1,true);else if(e.target.id==='dashZoneBtn')selectCat(null)};
+$('dashDrillField').onchange=()=>{st.dfield=$('dashDrillField').value;st.cat=null;renderCrumb();renderMap(true);renderCharts()};
+['dashBar','dashPie'].forEach(id=>{const cv=$(id);if(cv){cv.style.cursor='pointer';cv.addEventListener('click',e=>chartPick(cv,e))}});
+$('dashFeat').onclick=e=>{const b=e.target.closest('[data-fi]');if(!b)return;const f=listFeats[+b.dataset.fi];if(!f||!miniMap)return;const c=repPoint(f.geometry);if(!c)return;miniMap.setView([c[1],c[0]],Math.max(miniMap.getZoom(),14));L.popup({maxWidth:300,className:'dash-wrap'}).setLatLng([c[1],c[0]]).setContent(featPopup(f,mapCardObj())).openOn(miniMap);const m=$('dashMap');if(m&&m.scrollIntoView)m.scrollIntoView({behavior:'smooth',block:'center'})};
+$('dashTable').onclick=e=>{const tr=e.target.closest('tr[data-z]');if(tr)selectZone(+tr.dataset.z,true)};
 $('dashCsv').onclick=exportCsv;$('dashGeo').onclick=exportGeo;$('dashPngBar').onclick=()=>exportPng('dashBar','geonegar-dashboard-bar.png');$('dashPngPie').onclick=()=>exportPng('dashPie','geonegar-dashboard-pie.png');
 window.addEventListener('resize',()=>{if($('sDashboard').classList.contains('show')){renderCharts();if(miniMap)miniMap.invalidateSize()}});
 try{zones=buildZones(zoneItems())}catch(e){}refreshMapCard();renderCards();renderCrumb()}
