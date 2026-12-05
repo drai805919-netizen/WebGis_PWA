@@ -36,3 +36,5 @@ self.addEventListener('fetch',e=>{
   return e.respondWith(caches.match(r.url).then(c=>c||fetch(r.url).then(x=>{if(x.ok){const y=x.clone();caches.open(V).then(k=>k.put(r.url,y))}return x})))}
  if(PUBTILE.test(u.hostname))return e.respondWith(tileExt(r));
  if(r.destination==='image')return e.respondWith(off(r.url).then(h=>h||fetch(r)))});
+
+/* build-2: داشبورد جدید، اصلاح نوار پایین */
