@@ -5651,6 +5651,7 @@ function netCutHtml(r){
  if(cur&&NET.cutLayers.line&&NET.cutLayers.valve)h+='<div class="row"><button class="btn g" data-cutcombo="sheet">خروجی ترکیبی با فرمت‌های دیگر (GPKG / QGIS / ZIP / CSV)</button></div>';
  if(cur){h+='<div class="row">'+(NET.cutLayers.line?'<button class="btn" data-cutexp="line">خروجی «خطوط قطع گاز»</button>':'')+(NET.cutLayers.valve?'<button class="btn" data-cutexp="valve">خروجی «شیرهای بسته‌شده»</button>':'')+'</div>'}
  return h+'</div>'}
+function netDl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
 function netCutCombo(kind){
  const c=NET.cutLast;if(!c||(!c.lineFeats.length&&!c.valveFeats.length&&!c.offValveFeats.length))return toast('خط یا شیر بسته‌ای برای خروجی نیست');
  if(kind==='sheet'){const a=NET.cutLayers&&NET.cutLayers.line,b=NET.cutLayers&&NET.cutLayers.valve;
@@ -5659,8 +5660,8 @@ function netCutCombo(kind){
  const mk=(arr,n)=>arr.map(f=>({type:'Feature',properties:{...f.properties,'نوع عارضه':n},geometry:f.geometry}));
  const L1=mk(c.lineFeats,'خط قطع گاز'),L2=mk(c.valveFeats,'شیر بسته‌شده'),L3=mk(c.offValveFeats,'شیر خارج از سرویس');
  const fc={type:'FeatureCollection',name:'GeoNegar_cut_valves_lines',features:[...L1,...L2,...L3]};
- try{download(new Blob([JSON.stringify(fc)],{type:'application/geo+json'}),'GeoNegar_cut_valves_lines_'+new Date().toISOString().slice(0,10)+'.geojson');
-  toast(`خروجی ترکیبی: ${nwFa(L1.length)} خط + ${nwFa(L2.length+L3.length)} شیر در یک فایل`,5000)}catch(e){toast('ساخت خروجی ممکن نشد')}}
+ try{netDl(new Blob([JSON.stringify(fc)],{type:'application/geo+json'}),'GeoNegar_cut_valves_lines_'+new Date().toISOString().slice(0,10)+'.geojson');
+  toast(`خروجی ترکیبی: ${nwFa(L1.length)} خط + ${nwFa(L2.length+L3.length)} شیر در یک فایل`,5000)}catch(e){toast('ساخت خروجی ممکن نشد: '+(e&&e.message||e))}}
 function netEdgeFeats(idx,props){const G=NET.G,groups=new Map();
  idx.forEach(i=>{const e=G.edges[i],p=NET.parts[e.pi];if(!p)return;const key=Number.isInteger(p.sourceFeatureIndex)?p.sourceFeatureIndex:'p'+e.pi;let g=groups.get(key);if(!g){const sp={...(p.sourceProperties||{})};delete sp.__sourceFeatureIndex;g={props:sp,len:0,pieces:[]};groups.set(key,g)}g.pieces.push(p.c.slice(e.a,e.b+1));g.len+=e.len});
  return[...groups.values()].map(g=>({type:'Feature',properties:{...g.props,...props,'طول (متر)':Math.round(g.len*10)/10,'تعداد تکه':g.pieces.length},geometry:g.pieces.length===1?{type:'LineString',coordinates:g.pieces[0]}:{type:'MultiLineString',coordinates:g.pieces}}))}
@@ -5672,7 +5673,7 @@ function netRepCombo(){
  r.bl.forEach(b=>feats.push({type:'Feature',properties:{...vp(b.n),'نام':b.name,'نوع عارضه':'شیر برای بستن','ترتیب بستن':b.order,'سمت':sideT[b.side]||'نامشخص'},geometry:{type:'Point',coordinates:G.nodes[b.n].ll.slice()}}));
  r.offV.forEach(v=>feats.push({type:'Feature',properties:{...((v.f&&v.f.properties)||{}),'نام':v.name,'نوع عارضه':'شیر خارج از سرویس'},geometry:{type:'Point',coordinates:G.nodes[v.node].ll.slice()}}));
  if(!feats.length)return toast('موردی برای خروجی نیست');
- try{download(new Blob([JSON.stringify({type:'FeatureCollection',name:'GeoNegar_repair_valves_lines',features:feats})],{type:'application/geo+json'}),'GeoNegar_repair_valves_lines_'+new Date().toISOString().slice(0,10)+'.geojson');toast('خروجی ترکیبی تعمیر: '+nwFa(feats.length)+' عارضه (خط + شیر) در یک فایل',5000)}catch(e){toast('ساخت خروجی ممکن نشد')}}
+ try{netDl(new Blob([JSON.stringify({type:'FeatureCollection',name:'GeoNegar_repair_valves_lines',features:feats})],{type:'application/geo+json'}),'GeoNegar_repair_valves_lines_'+new Date().toISOString().slice(0,10)+'.geojson');toast('خروجی ترکیبی تعمیر: '+nwFa(feats.length)+' عارضه (خط + شیر) در یک فایل',5000)}catch(e){toast('ساخت خروجی ممکن نشد: '+(e&&e.message||e))}}
 function niCutDirectionHtml(closed,affected){
  if(!closed?.length)return'';const rows=[];
  closed.forEach(v=>{const a=niValveSpec(v),ar=niFlowRank(a);if(ar==null)return;const vals=(affected||[]).map(x=>({v:x,s:niValveSpec(x),rank:niFlowRank(niValveSpec(x))})).filter(x=>x.rank!=null);const down=vals.filter(x=>x.rank<ar-0.01),same=vals.filter(x=>Math.abs(x.rank-ar)<=0.01),reverse=vals.filter(x=>x.rank>ar+0.01);rows.push({v,a,ar,down:down.length,same:same.length,reverse:reverse.length})});
