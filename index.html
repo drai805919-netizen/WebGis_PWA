@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#087fbd">
 <script>try{var __t=JSON.parse(localStorage.getItem("webgis_settings")||"{}").theme,__h=new Date().getHours();document.documentElement.dataset.theme=(__t==="dark"||(__t==="auto"&&(__h<6||__h>=18)))?"dark":"light"}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.79">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.79">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.79">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.80">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.80">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.80">
 <link rel="stylesheet" href="lib/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'">
 <style>
 :root{--bg:#f4f6f3;--fg:#17261f;--pri:#1f6f5c;--pri2:#e8f1ee;--bd:#cfd9d3}
@@ -644,9 +644,9 @@ return new Promise(function(r){res=r})}})();
 <div id="gnGate" role="dialog" aria-modal="true" aria-label="ورود به ژئونگار"><div id="gnCard"></div></div>
 <div id="startupSplash" role="status" aria-label="در حال آماده‌سازی ژئونگار">
  <div id="startupBrand">ژئونگار</div>
- <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=1.05.79" alt="نشان ژئونگار"></div>
+ <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=1.05.80" alt="نشان ژئونگار"></div>
  <div id="startupCaption">سامانه اطلاعات مکانی</div>
- <div id="startupVer">نسخه ۱.۰۵.۷۹</div>
+ <div id="startupVer">نسخه ۱.۰۵.۸۰</div>
 </div>
 
 <div id="map"></div><div id="cross"></div><div id="mkCenterPin" aria-hidden="true"><span></span></div>
@@ -1063,7 +1063,7 @@ return new Promise(function(r){res=r})}})();
 <div style="font-size:12px;color:#666">محل خرابی را روی خط لمس کنید؛ شیرهایی که باید بسته شوند تا فقط همان بخش جدا شود نشان داده می‌شود.</div>
 <div class="row"><button class="btn" id="netPickR">لمس نقطه‌ی خط روی نقشه</button></div>
 </div>
-<!-- v1.05.79: امکان بررسی TIS/EIS از رابط کاربری حذف شد؛ این بخش پنهان فقط برای سازگاری منطق مشترک شیر/خط نگه داشته شده است -->
+<!-- v1.05.80: امکان بررسی TIS/EIS از رابط کاربری حذف شد؛ این بخش پنهان فقط برای سازگاری منطق مشترک شیر/خط نگه داشته شده است -->
 <details id="netImpactBox" hidden style="display:none">
  <summary style="cursor:pointer;font-weight:700">تحلیل محدوده تأثیر شیرها (TIS / EIS)</summary>
  <div style="font-size:11px;color:#666;margin:5px 0 8px">جهت مهندسی جریان در یک مقیاس معادل مشترک محاسبه می‌شود: فولادی ۲/۴/۶/۸ اینچ معادل پلی‌اتیلن ۶۳/۹۰/۱۲۵/۱۶۰ میلی‌متر است. در اتصال واقعی سه‌راهی تبدیلی T/F عبور بین دو جنس مجاز است؛ سایز خط با شیرهای نصب‌شده روی آن و رتبه مسیر کنترل می‌شود.</div>
@@ -1208,7 +1208,7 @@ const UTM={Z:39,a:6378137,f:1/298.257223563,k0:.9996,
   return{lat:p/r,lon:(this.Z*6-183)+Math.atan2(Math.sinh(e),Math.cos(x))/r}}};
 
 /* ---------- Map ---------- */
-const map=L.map('map',{zoomControl:true,preferCanvas:true,renderer:L.canvas({padding:.3,tolerance:6})}).setView([37.2808,49.5832],12); /* v1.05.79: شروع روی مرکز شهر رشت، زوم ۱۲ */
+const map=L.map('map',{zoomControl:true,preferCanvas:true,renderer:L.canvas({padding:.3,tolerance:6})}).setView([37.2808,49.5832],12); /* v1.05.80: شروع روی مرکز شهر رشت، زوم ۱۲ */
 /* v22: popups are kept fully visible (below the top bar, above open panels / bottom bar) */
 L.Popup.mergeOptions({autoPan:false});
 function popupFit(pop){
@@ -5319,7 +5319,7 @@ const changedSet=new Set(beforeG.map(b=>b.f)),unchanged=geo.features.filter(f=>!
   +(lk.length?'<div class="row"><button class="btn g" data-k="list" style="font-size:12px">نمایش فهرست کامل و رفع موارد باقی‌مانده</button></div>':'');
  sb.onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;
   if(k==='list'){fxS={L_:outL,issues:left,tg:tgs};fxCmp.clearLayers();fxRender();return}
-  fxHL.clearLayers();
+  fxHL.clearLayers();sheetPeek('sFix',true);
   if(k==='fixed'){fxCmp.clearLayers();fxCmp.addLayer(fxAfter);try{const bb=L.featureGroup(fxAfter.getLayers()).getBounds();if(bb.isValid())map.fitBounds(bb,fxPad())}catch(_){}return}
   if(k.startsWith('left:')){fxFocus(left.filter(i=>i.type===k.slice(5)));return}
   if(k==='same'){fxCmp.clearLayers();const g=L.geoJSON({type:'FeatureCollection',features:unchanged.slice(0,3000)},{style:()=>({color:'#ef6c00',weight:4,opacity:.95,fillColor:'#ef6c00',fillOpacity:.15}),pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:7,color:'#ef6c00',weight:3,fillColor:'#fff',fillOpacity:.9}),interactive:false});fxCmp.addLayer(g);try{const bb=g.getBounds();if(bb.isValid())map.fitBounds(bb,fxPad())}catch(_){}}};
@@ -5459,7 +5459,7 @@ $('netPrep').onclick=async()=>{
   LN.geo.features.forEach((f,sourceFeatureIndex)=>{const g=f.geometry;if(!g||!/LineString/.test(g.type))return;work.features.push({type:'Feature',properties:{...(f.properties||{}),__sourceFeatureIndex:sourceFeatureIndex},geometry:JSON.parse(JSON.stringify(g))})});
   if(!work.features.length)throw new Error('لایه‌ی خطوط عارضه‌ی خطی ندارد');
   const types=[];if($('netF1').checked)types.push('range','dupv');if($('netF2').checked)types.push('dupline');if($('netF3').checked)types.push('dangle');if($('netF4').checked)types.push('cross','tjoin');
-  const found={};let fixed=0;const fixPts=[],foundPts={};
+  const found={};let fixed=0;const fixPts=[],foundPts={},leftBy={},leftPts=[];
   if(types.length){
    info('در حال بررسی و رفع خطای خطوط روی نسخه‌ی کار ...');await nwTick();
    const issues=fxScan(work,{endTol,types,targets:[],overlap:false});
@@ -5471,6 +5471,8 @@ $('netPrep').onclick=async()=>{
     for(let i=1;i<x.target.c.length;i++)d=Math.min(d,fxNearSeg(end,x.target.c[i-1],x.target.c[i]).d);
     if(d<=0.02)return;
     const to=[+x.to[0].toFixed(7),+x.to[1].toFixed(7)];end[0]=to[0];end[1]=to[1];fxNode(x.target.c,to);fixed++})}
+  if(types.length){try{info('در حال بررسی مجدد نسخه‌ی کار برای مواردی که اصلاح نشدند ...');await nwTick();
+   fxScan(work,{endTol,types,targets:[],overlap:false}).forEach(x=>{leftBy[x.type]=(leftBy[x.type]||0)+1;if(x.type!=='range'&&x.ll&&leftPts.length<3000)leftPts.push(nwLL(x.ll))})}catch(e){}}
   const parts=[];
   work.features.forEach((f,sourceFeatureIndex)=>fxLines(f.geometry,[]).forEach((c,linePartIndex)=>{
    const d=c.filter((v,i)=>!i||nwKey(v)!==nwKey(c[i-1]));
@@ -5504,7 +5506,7 @@ $('netPrep').onclick=async()=>{
   const outValve=mkLayer(VL.name+' — نقاط متصل آماده تحلیل',snappedValves,true,{id:++lid,color:'#ef6c00',icon:'valve',on:true,noLab:true});saveL(outValve);
   NET.preparedLayerIds=[outLine.id,outValve.id];NET.prepared=true;NET.lastSel={...NET.lastSel,ln:String(outLine.id),vl:String(outValve.id)};
   renderList();
-  NET.hasC=!!CN;NET.fixPts=fixPts;NET.foundPts=foundPts;NET.srcPts=Sx.ok.map(x=>x.ll);netRebase();niFields();NET.flowAudit=niAuditValveLineSizes();niMode('tis');
+  NET.hasC=!!CN;NET.fixPts=fixPts;NET.foundPts=foundPts;NET.leftPts=leftPts;NET.srcPts=Sx.ok.map(x=>x.ll);netRebase();niFields();NET.flowAudit=niAuditValveLineSizes();niMode('tis');
   NET.bad=[...V.bad,...Sx.bad,...Cbad];
   let offLen=0;NET.baseOff.forEach(i=>{offLen+=G.edges[i].len});
   const offC=NET.base?conns.filter(c=>!NET.base.on[c.edge]).length:0;
@@ -5516,7 +5518,7 @@ $('netPrep').onclick=async()=>{
   const warn=[];
   if(!valves.length)warn.push('هیچ شیری به خط وصل نشد؛ فاصله‌ی مجاز را بیشتر کنید یا لایه را بررسی کنید.');
   const nb=NET.bad.length;
-  /* v1.05.79: نتیجه‌ی بررسی در باکس‌های دایره‌ای رنگی؛ سبز=تغییریافته، قرمز=پیدا شده، نارنجی=بدون تغییر/اطلاعات */
+  /* v1.05.80: نتیجه‌ی بررسی در باکس‌های دایره‌ای رنگی؛ سبز=تغییریافته، قرمز=پیدا شده، نارنجی=بدون تغییر/اطلاعات */
   const tb=(c,v,l,k,sub)=>`<div class="tpRow"><span class="tpBox ${c}">${nwFa(v)}</span><span class="tpLbl">${l}${sub?`<small>${sub}</small>`:''}</span>${k?`<button class="nwb" data-nw="${k}">نمایش روی نقشه</button>`:''}</div>`;
   const foundKeys=Object.keys(found);
   let fxBoxes='';
@@ -5525,12 +5527,14 @@ $('netPrep').onclick=async()=>{
    fxBoxes+=foundKeys.map(k=>tb('r',found[k],esc(lab(k)),(NET.foundPts[k]||[]).length?'f:'+k:'','پیدا شده در خطوط')).join('');
    if(fixed)fxBoxes+=tb('g',fixed,'مقادیر اصلاح‌شده روی نسخه‌ی کار',fixPts.length?'fix':'','روی کپی اصلاح شد؛ لایه‌ی اصلی دست‌نخورده است');
    if(!foundKeys.length)fxBoxes+=tb('o',0,'خطایی در خطوط پیدا نشد ✔');
+   const leftN=Object.values(leftBy).reduce((a,b)=>a+b,0);
+   if(leftN)fxBoxes+=tb('o',leftN,'پیدا شده ولی اصلاح نشد',leftPts.length?'u':'',Object.keys(leftBy).map(k=>esc(lab(k))+': '+nwFa(leftBy[k])).join(' | ')+' — بعد از بررسی مجدد روی نسخه‌ی کار باقی ماند');
    else if(foundKeys.length&&!fixed)fxBoxes+=tb('o',0,'مقداری تغییر نکرد','','موارد پیدا شده فقط گزارش شدند');
   }
   const infoBoxes=tb('o',work.features.length,'عوارض خطی بدون تغییر در لایه',NET.G.edges.length<=20000?'lines':'',`${nwFa(G.edges.length)} تکه‌ی گرافی بین ${nwFa(G.nodes.length)} گره — طول کل ${nwLen(totLen)}`)
-   +tb('o',valves.length,`شیرهای وصل‌شده به خط (از ${nwFa(VL.geo.features.length)})`,valves.length?'valves':'')
-   +tb('o',srcNodes.size,`منابع لایه‌ای${SR?` (از ${nwFa(SR.geo.features.length)})`:' (لایه انتخاب نشده)'}`,NET.srcPts.length?'src':'')
-   +(CN?tb('o',conns.length,`نقاط متصل (از ${nwFa(Ctot)})`,conns.length?'conns':''):'');
+   +tb('o',valves.length,`شیرهای وصل‌شده به خط <bdi>(از ${nwFa(VL.geo.features.length)})</bdi>`,valves.length?'valves':'')
+   +tb('o',srcNodes.size,`منابع لایه‌ای${SR?` <bdi>(از ${nwFa(SR.geo.features.length)})</bdi>`:' <bdi>(لایه انتخاب نشده)</bdi>'}`,NET.srcPts.length?'src':'')
+   +(CN?tb('o',conns.length,`نقاط متصل <bdi>(از ${nwFa(Ctot)})</bdi>`,conns.length?'conns':''):'');
   const redBoxes=(nb?tb('r',nb,`نقطه‌های دورتر از ${nwFa(tol)} متر از خط`,'bad','در تحلیل نیستند'):'')
    +(NET.baseOff.length?tb('r',NET.baseOff.length,'بخش‌های بدون اتصال به منبع',  'off',`${nwLen(offLen)}${CN?'، '+nwFa(offC)+' نقطه':''} — در نتیجه‌ی بستن شیر حساب نمی‌شوند`):'');
   info(`<div style="color:#2e7d32;font-weight:700">✔ شبکه آماده شد؛ دو لایه خروجی مستقل ساخته و در دستگاه ذخیره شدند.</div><div style="font-size:12px">لایه خطوط: ${esc(outLine.name)} | لایه نقاط شیر: ${esc(outValve.name)}</div>`+
@@ -5548,7 +5552,9 @@ function netMLS(idx){return{type:'MultiLineString',coordinates:idx.map(i=>{const
 function netFit(){try{const b=blBounds();if(b)map.fitBounds(b,{paddingTopLeft:[30,70],paddingBottomRight:[30,Math.round(innerHeight*.5)],maxZoom:19})}catch(e){}}
 function netShow(kind){
  blClear();
+ {const sh=['sFix','sNet'].find(s=>$(s)&&$(s).classList.contains('show'));if(sh){sheetPeek(sh,true);toast('برای برگشت به فهرست، نوار پایین صفحه را لمس کنید یا بالا بکشید',3500)}}
  if(kind==='fix')NET.fixPts.forEach(ll=>blPt(ll,'#2e7d32',11));
+ if(kind==='u')(NET.leftPts||[]).forEach(ll=>blPt(ll,'#ef6c00',11));
  if(kind.startsWith('f:'))(NET.foundPts?.[kind.slice(2)]||[]).forEach(ll=>blPt(ll,'#c62828',11));
  if(kind==='valves')NET.valves.slice(0,3000).forEach(v=>blPt(nwLL(v.ll),'#ef6c00',9));
  if(kind==='conns')NET.conns.slice(0,3000).forEach(c=>blPt(nwLL(c.ll),'#ef6c00',8));
@@ -5556,6 +5562,7 @@ function netShow(kind){
  if(kind==='lines'&&NET.G)blGeo(netMLS(NET.G.edges.map((e,i)=>i)),'#ef6c00');
  if(kind==='bad')NET.bad.slice(0,1500).forEach(x=>blPt(nwLL(x.ll),'#e53935',10));
  if(kind==='off'&&NET.baseOff.length)blGeo(netMLS(NET.baseOff),'#2962ff');
+ if(!blBounds())toast('موردی با مختصات قابل نمایش روی نقشه نیست');
  netFit()}
 /* ---------- زبانه‌ها ---------- */
 $('netTabs').onclick=e=>{const b=e.target.closest('button');if(b)netTab(b.dataset.t)};
@@ -5638,7 +5645,7 @@ function netAnalyze(){
  h+=niCutDirectionHtml([...NET.closed.values()],r.offV);
  NET.cutLast=netCutBuild(r,cl);h+=netCutHtml(r);
  $('netRes').innerHTML=h;netFit()}
-/* ---------- v1.05.79: لایه‌ها و فهرست خطوط قطع گاز + شیرهای بسته‌شده ---------- */
+/* ---------- v1.05.80: لایه‌ها و فهرست خطوط قطع گاز + شیرهای بسته‌شده ---------- */
 const NET_CUT_LN='خطوط قطع گاز',NET_CUT_VL='شیرهای بسته‌شده';
 const G_ll=v=>{const ll=NET.G.nodes[v.node].ll;return ll[1]+','+ll[0]};
 function netCutBuild(r,cl){
@@ -6104,7 +6111,7 @@ function uiBuild(){
  ['bR','bE','bNet','bS','bB','bPx','bReport','bSet','bGd'].forEach(id=>{const b=$(id);if(b){b.classList.add('tile');grid.appendChild(b)}});
  ['bL','bMk','bI','bT'].forEach(id=>bar.appendChild($(id)));
  bar.appendChild($('bMore'))}
-const APP_VER='1.05.79'; try{localStorage.removeItem('webgis_geo')}catch(e){} /* major.minor.counter — the last number grows by 1 with every change */
+const APP_VER='1.05.80'; try{localStorage.removeItem('webgis_geo')}catch(e){} /* major.minor.counter — the last number grows by 1 with every change */
 $('verLbl').textContent='ژئونگار — نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);{const sv=document.getElementById('startupVer');if(sv)sv.textContent='نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
 $('bMore').onclick=()=>openSheet('sMore');
 $('bFx').onclick=()=>openSheet('sFix');$('bReport').onclick=()=>openSheet('sReport');$('bPx').onclick=()=>openSheet('sPrx');$('bSet').onclick=()=>openSheet('sSet');$('bGd').onclick=()=>openSheet('sGuide');
@@ -6866,7 +6873,7 @@ sheets.forEach(id=>{
 {const mo2=new MutationObserver(ms=>ms.forEach(m=>{const el=m.target;if(!el.classList.contains('show')&&el.classList.contains('peek')){el.classList.remove('peek');el.style.transform='';el.style.transition=''}}));
  sheets.forEach(s=>mo2.observe($(s),{attributes:true,attributeFilter:['class']}))}
 
-/* v1.05.79: «ویرایش» و «بررسی و توپولوژی» دو تب منوی «اصلاح عارضه» */
+/* v1.05.80: «ویرایش» و «بررسی و توپولوژی» دو تب منوی «اصلاح عارضه» */
 {const mkTabs=cur=>{const d=document.createElement('div');d.className='seg fxTabs';d.innerHTML='<button type="button" data-t="edit">ویرایش</button><button type="button" data-t="fix">بررسی و توپولوژی</button>';d.querySelector('[data-t="'+cur+'"]').classList.add('on');
   d.onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.t===cur)return;if(b.dataset.t==='edit')openSheet('sEdit','sFix');else openSheet('sFix','sMore')};return d};
  $('sFix').querySelector(':scope>.shd').after(mkTabs('fix'));
