@@ -623,6 +623,44 @@ html[data-theme=dark] #gnGate input[type=text],html[data-theme=dark] #gnGate inp
 .dp-f{display:flex;gap:6px;padding:8px 14px 12px}.dp-f button{flex:1;min-height:38px;border:0;border-radius:10px;background:#0b5a86;color:#fff;font:inherit;font-weight:700;cursor:pointer}.dp-f button.g{background:#e3edf2;color:#0b5a86}
 .dp-t2{border-collapse:collapse;width:100%;margin:6px 0}.dp-t2 td{border-bottom:1px solid #e3e8e5;padding:4px 14px;vertical-align:top}.dp-t2 td:first-child{color:#5a6b64;white-space:nowrap}
 .dash-pop{font-size:12px;min-width:170px}.dash-pop table{border-collapse:collapse;width:100%;margin-top:4px}.dash-pop td{border-bottom:1px solid #e3e8e5;padding:3px 4px;vertical-align:top}
+/* ---- v1.05.80: ظاهر تازه‌ی داشبورد ---- */
+#sDashboard .dash-head{background:linear-gradient(135deg,#0b5a86,#1f8fb8);color:#fff;border:0;border-radius:14px;padding:11px 13px;margin-bottom:4px;top:-4px}
+#sDashboard .dash-head h3{color:#fff;font-size:17px}#sDashboard .dash-head .dash-note{color:#e3f2fb}
+#sDashboard .dash-head .btn{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.4)}
+#sDashboard .dash-step{border-radius:16px;box-shadow:0 2px 10px #0b2a3a12;border-inline-start:4px solid #1f8fb8}
+#sDashboard .dash-step h4 i{background:linear-gradient(135deg,#0b5a86,#1f8fb8)}
+#sDashboard .dash-sub{font-size:12.5px;font-weight:800;margin:10px 0 6px;color:var(--fg)}
+#sDashboard .dash-sub2{font-size:11px;color:var(--mt,#64748b);line-height:1.7;margin:-4px 0 6px}
+#sDashboard .dash-samples,#sDashboard .dash-presets,#sDashboard .dash-chips,#sDashboard .dash-vals{display:flex;flex-wrap:wrap;gap:7px}
+#sDashboard .dash-samples button,#sDashboard .dash-presets button,#sDashboard .dash-chips button[data-ins]{border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:20px;padding:8px 12px;font:inherit;font-size:12px;min-height:38px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+#sDashboard .dash-samples button:active,#sDashboard .dash-presets button:active{background:var(--pri2,#e6f2f8)}
+#sDashboard .dash-samples .si{font-size:15px}
+#sDashboard .dash-chips button.op{min-width:38px;justify-content:center;font-weight:800}
+#sDashboard .dash-calc{border:1px dashed #1f8fb8;border-radius:12px;padding:8px 10px;margin:8px 0;background:color-mix(in srgb,#1f8fb8 6%,transparent)}
+#sDashboard .dash-calcrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+#sDashboard .dash-calc input[type=text],#sDashboard .dash-condform input[type=text],#sDashboard .dash-condform select,#sDashboard .dash-calc select{min-height:42px}
+#sDashboard .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:16px;padding:3px 10px;font-size:11px;line-height:1.7}
+#sDashboard .chip.on{border-color:#1f8fb8;background:color-mix(in srgb,#1f8fb8 14%,transparent)}
+#sDashboard .chip.cond{border-color:#ef6c00;background:color-mix(in srgb,#ef6c00 12%,transparent);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sDashboard .chip button{border:0;background:transparent;color:inherit;font-size:13px;padding:0 2px;min-height:0;cursor:pointer}
+#sDashboard .dash-vals .chip{padding:6px 10px;font-size:12px;cursor:pointer}#sDashboard .dash-vals .chip input{width:18px;height:18px;margin:0}
+#sDashboard .dash-condform{border:1px solid var(--bd);border-radius:12px;padding:8px 10px;margin-top:6px}
+#sDashboard .dash-condbody{margin:8px 0}
+#sDashboard .dash-kpis{gap:11px}
+#sDashboard .dash-kpi{--tc:#1f8fb8;position:relative;border-radius:16px;padding:12px;border:1px solid var(--bd);border-top:4px solid var(--tc);box-shadow:0 3px 12px #0b2a3a14}
+#sDashboard .dash-kpi.tone-g{--tc:#2e7d32}#sDashboard .dash-kpi.tone-o{--tc:#ef6c00}#sDashboard .dash-kpi.tone-p{--tc:#7b1fa2}#sDashboard .dash-kpi.tone-r{--tc:#c62828}
+#sDashboard .dash-kpi.on{border-color:var(--tc);box-shadow:0 0 0 2px color-mix(in srgb,var(--tc) 30%,transparent),0 3px 12px #0b2a3a14}
+#sDashboard .kpi-top{display:flex;align-items:center;gap:9px;margin-bottom:4px}
+#sDashboard .kpi-top small{flex:1;min-width:0;font-weight:700;color:var(--fg)}
+#sDashboard .kpi-ic{position:relative;flex:none;width:40px;height:40px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;font-size:21px;background:color-mix(in srgb,var(--tc) 16%,transparent);color:var(--tc);font-weight:800}
+#sDashboard .kpi-ic b{position:absolute;bottom:-5px;inset-inline-start:-5px;background:var(--tc);color:#fff;border-radius:9px;min-width:17px;height:17px;font-size:10px;display:flex;align-items:center;justify-content:center;padding:0 3px}
+#sDashboard .dash-kpi strong{color:var(--tc);display:flex;align-items:baseline;gap:6px;justify-content:flex-end;direction:ltr}
+#sDashboard .dash-kpi strong .u{font-size:11px;font-weight:600;color:var(--mt,#64748b)}
+#sDashboard .kpi-meta{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 2px}
+#sDashboard .dash-card{border-radius:16px;box-shadow:0 2px 10px #0b2a3a10}
+#sDashboard .dash-card h5{font-size:13.5px;gap:8px}
+.dp-x{margin-inline-start:auto;flex:none;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.25);color:#fff;font-size:15px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.dp-x:active{background:rgba(255,255,255,.45)}
 @media(min-width:700px){#sDashboard .dash-controls{grid-template-columns:repeat(2,minmax(0,1fr))}#sDashboard .dash-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}#sDashboard .dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#sDashboard #dashMap{height:460px}#sDashboard .btn{width:auto;min-width:220px}}
 
 </style>
@@ -860,15 +898,35 @@ return new Promise(function(r){res=r})}})();
 
  <section class="dash-step">
   <h4><i>۲</i>ساخت کارت محاسباتی</h4>
+  <div class="dash-sub">⚡ نمونه‌های آماده برای لایه‌ی انتخاب‌شده (یک لمس = یک کارت)</div>
+  <div id="dashSamples" class="dash-samples"></div>
   <div class="dash-controls">
    <label class="dash-field">لایه<select id="dashCardLayer"></select></label>
    <label class="dash-field">عملیات<select id="dashCardOp"><option value="count">تعداد عوارض</option><option value="sum" selected>جمع ستون</option><option value="avg">میانگین ستون</option><option value="min">کمینه ستون</option><option value="max">بیشینه ستون</option><option value="countv">تعداد مقادیر غیرخالی ستون</option><option value="distinct">تعداد مقادیر یکتای ستون</option></select></label>
    <label class="dash-field" id="dashFieldWrap">ستون<select id="dashCardField"></select></label>
-   <label class="dash-field" id="dashExprWrap" style="display:none">فرمول (ستون محاسباتی)<input id="dashCardExpr" type="text" dir="ltr" placeholder="[مقدار] * 1.09   یا   [@طول] / 1000"></label>
-   <label class="dash-field">عنوان کارت (اختیاری)<input id="dashCardTitle" type="text" placeholder="مثلاً: مجموع طول شبکه"></label>
   </div>
-  <div class="dash-note">در فرمول، نام ستون را داخل کروشه بنویسید؛ عملگرهای + − × ÷ و پرانتز مجازند. برای طول و مساحت هندسی از [@طول] و [@مساحت] (کیلومتر) استفاده کنید.</div>
-  <button type="button" class="btn" id="dashCardAdd">➕ افزودن کارت</button>
+  <div id="dashExprWrap" class="dash-calc" style="display:none">
+   <div class="dash-sub">ƒ سازنده‌ی فرمول — ستون و عملیات را انتخاب کنید، فرمول خودکار ساخته می‌شود</div>
+   <div class="dash-presets" id="dashPresets"><button type="button" data-p="ratio">A ÷ B نسبت</button><button type="button" data-p="pct">٪ درصد A از B</button><button type="button" data-p="diff">A − B اختلاف</button><button type="button" data-p="sum">A + B جمع</button><button type="button" data-p="mul">A × ضریب</button><button type="button" data-p="km">متر ← کیلومتر</button></div>
+   <div class="dash-calcrow">
+    <label class="dash-field">ستون A<select id="dashCalcA"></select></label>
+    <label class="dash-field">عملگر<select id="dashCalcOp"><option value="/">÷ تقسیم</option><option value="*">× ضرب</option><option value="-">− تفریق</option><option value="+">+ جمع</option><option value="pct">٪ درصد A از B</option></select></label>
+    <label class="dash-field">B چیست؟<select id="dashCalcBT"><option value="col">یک ستون</option><option value="num">عدد ثابت</option></select></label>
+    <label class="dash-field" id="dashCalcBW">B<select id="dashCalcB"></select><input id="dashCalcN" type="text" inputmode="decimal" dir="ltr" value="1000" style="display:none"></label>
+   </div>
+   <label class="dash-field">فرمول (برای ویرایش دستی)<input id="dashCardExpr" type="text" dir="ltr" placeholder="[مقدار] * 1.09   یا   [@طول] / 1000"></label>
+   <div class="dash-chips" id="dashCalcChips"></div>
+   <div id="dashCalcSample" class="dash-note"></div>
+  </div>
+  <div class="dash-sub">🔎 شرط‌ها (اختیاری) — فقط عوارضی که همه‌ی شرط‌ها را دارند شمرده می‌شوند</div>
+  <div id="dashConds" class="dash-chips"></div>
+  <div class="dash-condform">
+   <label class="dash-field">ستون شرط<select id="dashCondField"></select></label>
+   <div id="dashCondBody" class="dash-condbody"></div>
+   <button type="button" class="btn g" id="dashCondAdd">➕ افزودن شرط</button>
+  </div>
+  <label class="dash-field" style="margin-top:8px">عنوان کارت (اختیاری)<input id="dashCardTitle" type="text" placeholder="مثلاً: مجموع طول شبکه"></label>
+  <button type="button" class="btn" id="dashCardAdd" style="margin-top:8px">➕ افزودن کارت</button>
  </section>
  <div class="dash-kpis" id="dashCards"></div>
 
@@ -890,8 +948,8 @@ return new Promise(function(r){res=r})}})();
   <div id="dashDrillBar" class="dash-controls" style="display:none"><label class="dash-field">تفکیک عوارض ناحیه بر اساس ستون<select id="dashDrillField"></select></label></div>
   <div id="dashDrillInfo" class="dash-note"></div>
   <div class="dash-grid">
-   <div class="dash-card"><h5><span id="dashBarT">رتبه‌بندی نواحی</span> <button type="button" id="dashPngBar">PNG</button></h5><canvas id="dashBar" aria-label="نمودار میله‌ای (قابل لمس برای Drill-down)"></canvas></div>
-   <div class="dash-card"><h5><span id="dashPieT">سهم هر ناحیه</span> <button type="button" id="dashPngPie">PNG</button></h5><canvas id="dashPie" aria-label="نمودار دایره‌ای (قابل لمس برای Drill-down)"></canvas></div>
+   <div class="dash-card"><h5><span id="dashBarT">رتبه‌بندی نواحی</span> <button type="button" id="dashPngBar">PNG</button></h5><div class="dash-sub2" id="dashBarS"></div><canvas id="dashBar" aria-label="نمودار میله‌ای (قابل لمس برای Drill-down)"></canvas></div>
+   <div class="dash-card"><h5><span id="dashPieT">سهم هر ناحیه</span> <button type="button" id="dashPngPie">PNG</button></h5><div class="dash-sub2" id="dashPieS"></div><canvas id="dashPie" aria-label="نمودار دایره‌ای (قابل لمس برای Drill-down)"></canvas></div>
   </div>
   <div id="dashFeat" style="margin-top:10px"></div>
  </section>
@@ -984,7 +1042,8 @@ return new Promise(function(r){res=r})}})();
 </div>
 
 <div id="sTbl" class="sheet"><h3>جدول مشخصات</h3>
-<div class="row" style="align-items:center;margin-top:8px"><select id="atQc" style="max-width:42%"></select><input type="search" id="atQ" placeholder="متن جستجو ..." style="flex:1;min-width:120px"><span id="atInfo" style="font-size:12px;color:var(--mt,#555)"></span></div>
+<div class="row" style="align-items:center;margin-top:8px"><select id="atQc" style="max-width:48%"></select><select id="atQo" style="max-width:48%"></select></div>
+<div class="row" style="align-items:center;margin-top:6px"><input type="search" id="atQ" placeholder="مقدار جستجو ..." style="flex:1;min-width:120px"><span id="atInfo" style="font-size:12px;color:var(--mt,#555)"></span></div>
 <div class="row" id="atAct" hidden style="margin-top:6px"><button type="button" class="btn" id="atAdd">➕ افزودن به لایه‌ها</button><button type="button" class="btn g" id="atRej">رد کردن</button></div>
 <div class="row" id="atDelRow" style="margin-top:6px"><button type="button" class="btn g" id="atDelCol">🗑 حذف ستون</button></div>
 <div class="sympanel" id="atDelP" hidden></div>
@@ -1008,6 +1067,8 @@ return new Promise(function(r){res=r})}})();
 <label class="nwl">لایه‌ی شیرها<select id="netVl"></select></label>
 <label class="nwl">لایه‌ی نقطه‌ای (اختیاری)<select id="netCn"></select></label>
 <label class="nwl">لایه‌ی منابع (ایستگاه تقلیل فشار / ورودی شبکه)<select id="netSr"></select></label>
+<label class="nwl">محدوده‌ی تحلیل (اختیاری)<select id="netArea"></select></label>
+<div style="font-size:11px;color:#666;margin:-2px 0 4px">فقط خطوطی که با محدوده برخورد دارند و شیر/نقطه/منبع داخل یا کنار آن در تحلیل می‌آیند. محدوده می‌تواند چندضلعی ثبت‌شده در منوی نشانگر یا یک لایه‌ی چندضلعی (حتی فیلترشده با رنگ‌بندی) باشد؛ لایه‌های خطوط/شیرها هم می‌توانند «(فیلترشده)» باشند.</div>
 <div class="nwr"><label class="nwl">فاصله‌ی مجاز اتصال نقطه‌ها به خط (متر)<input type="number" id="netTol" min="0.1" max="50" step="0.1"></label><label class="nwl">فاصله‌ی مجاز انتهای آویزان (متر)<input type="number" id="netEnd" min="0.1" max="50" step="0.1"></label></div>
 <div style="font-size:13px;font-weight:700;margin-top:6px">رفع خطا قبل از تحلیل</div>
 <div style="font-size:11px;color:#666;margin-bottom:2px">اصلاحات روی نسخه‌ی پردازشی انجام می‌شود؛ لایه‌ی اصلی دست‌نخورده می‌ماند. پس از آماده‌سازی موفق، دو لایه‌ی خروجی مستقل در دستگاه ذخیره می‌شوند.</div>
@@ -1208,7 +1269,7 @@ const UTM={Z:39,a:6378137,f:1/298.257223563,k0:.9996,
   return{lat:p/r,lon:(this.Z*6-183)+Math.atan2(Math.sinh(e),Math.cos(x))/r}}};
 
 /* ---------- Map ---------- */
-const map=L.map('map',{zoomControl:true,preferCanvas:true,renderer:L.canvas({padding:.3,tolerance:6})}).setView([37.2808,49.5832],12); /* v1.05.80: شروع روی مرکز شهر رشت، زوم ۱۲ */
+const map=L.map('map',{zoomControl:true,maxZoom:22,preferCanvas:true,renderer:L.canvas({padding:.3,tolerance:6})}).setView([37.2808,49.5832],12); /* v1.05.80: شروع روی مرکز شهر رشت، زوم ۱۲ */
 /* v22: popups are kept fully visible (below the top bar, above open panels / bottom bar) */
 L.Popup.mergeOptions({autoPan:false});
 function popupFit(pop){
@@ -1288,7 +1349,7 @@ function bsLoad(){try{const a=JSON.parse(bsLS.get('webgis_bases'));if(Array.isAr
 const bsSave=()=>bsLS.set('webgis_bases',JSON.stringify(baseList));
 function bsMake(d){
  let l;
- l=L.tileLayer(d.url,{minZoom:d.minZoom||0,tms:!!d.tms,maxZoom:d.maxZoom||19,attribution:d.attr||'',subdomains:'abc',zIndex:d.overlay?5:1});
+ l=L.tileLayer(d.url,{minZoom:d.minZoom||0,tms:!!d.tms,maxZoom:Math.max(22,d.maxZoom||19),maxNativeZoom:d.maxZoom||19,attribution:d.attr||'',subdomains:'abc',zIndex:d.overlay?5:1});
  if(!BASE_DEF.some(x=>x.id===d.id)){let n=0,w=false;l.on('tileerror',()=>{if(++n>=6&&!w&&navigator.onLine){w=true;toast('«'+d.name+'» بارگذاری نمی‌شود؛ آدرس، نام لایه، دسترسی شبکه یا HTTPS را بررسی کنید',7000)}});l.on('tileload',()=>{n=0})}
  return l}
 function bsAttach(d){const l=baseL[d.id]=bsMake(d);d.overlay?ctl.addOverlay(l,d.name):ctl.addBaseLayer(l,d.name);return l}
@@ -1742,7 +1803,7 @@ const DB={db:null,
  st(sn,m,f){return new Promise(r=>{try{const q=f(DB.db.transaction(sn,m).objectStore(sn));q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}})},
  run(m,f){return new Promise(r=>{try{const q=f(DB.db.transaction('layers',m).objectStore('layers'));q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}})},
  put(o){return DB.run('readwrite',st=>st.put(o))},del(id){return DB.run('readwrite',st=>st.delete(id))},clear(){return DB.run('readwrite',st=>st.clear())},all(){return DB.run('readonly',st=>st.getAll()).then(x=>x||[])},impactPut(o){return DB.st('impactRuns','readwrite',st=>st.put(o))},impactGetAll(){return DB.st('impactRuns','readonly',st=>st.getAll()).then(x=>x||[])},impactGet(id){return DB.st('impactRuns','readonly',st=>st.get(id))},impactDel(id){return DB.st('impactRuns','readwrite',st=>st.delete(id))}};
-function saveL(L_){DB.put({id:L_.id,name:L_.name,geo:L_.geo,color:L_.color,icon:L_.icon,on:L_.on,user:L_.user,noLab:!!L_.noLab,res:!!L_.res,sym:L_.sym||null,lab:L_.lab||null,fill:L_.fill!==false,dash:!!L_.dash})}
+function saveL(L_){FLT.delete(L_.id);if(L_.virt)return;DB.put({id:L_.id,name:L_.name,geo:L_.geo,color:L_.color,icon:L_.icon,on:L_.on,user:L_.user,noLab:!!L_.noLab,res:!!L_.res,sym:L_.sym||null,lab:L_.lab||null,fill:L_.fill!==false,dash:!!L_.dash})}
 
 /* ---------- GeoPackage reader (pure JS SQLite parser, no WASM / no CDN) ---------- */
 function gpkgRead(buf,opt){
@@ -2525,7 +2586,18 @@ function symBuild(L_,field){
  return{field,map,hide}}
 function vcount(geo){let n=0;const w=x=>{if(typeof x[0]==='number')n++;else for(const y of x)w(y)};
  (geo.features||[]).forEach(f=>{if(f&&f.geometry&&f.geometry.coordinates)w(f.geometry.coordinates)});return n}
-function restyle(L_){L_.lyr.clearLayers();L_.lyr.addData(L_.geo);if(L_.labL)L_.labL.invalidate();saveL(L_)}
+/* ---------- «لایه‌ی فیلترشده»: وقتی در رنگ‌بندی چند مقدار یک ستون پنهان شود، نسخه‌ی فیلترشده‌ی لایه
+   (فقط عوارض دیده‌شده) در گزارش، داشبورد و تحلیل شبکه هم به‌صورت یک لایه‌ی جدا قابل انتخاب است ---------- */
+const FLT=new Map();
+function fltSig(L_){const s=L_&&L_.sym;if(!s||!s.field||!s.hide)return'';const k=Object.keys(s.hide).filter(x=>s.hide[x]);return k.length?s.field+'|'+k.sort().join('\u0001'):''}
+function fltOf(L_){const sig=fltSig(L_);if(!sig||!L_.geo||!Array.isArray(L_.geo.features)){FLT.delete(L_.id);return null}
+ let v=FLT.get(L_.id);
+ if(!v||v.sig!==sig||v.srcGeo!==L_.geo||v.n!==L_.geo.features.length){
+  const feats=L_.geo.features.filter(f=>!symHidden(L_,f));
+  v={id:L_.id+'~f',name:L_.name+' (فیلترشده)',geo:{type:'FeatureCollection',features:feats},color:L_.color,icon:L_.icon,user:false,virt:true,base:L_,sig,srcGeo:L_.geo,n:L_.geo.features.length};FLT.set(L_.id,v)}
+ return v}
+function LP(){const out=[];layers.forEach(L_=>{out.push(L_);const v=fltOf(L_);if(v)out.push(v)});return out}
+function restyle(L_){FLT.delete(L_.id);L_.lyr.clearLayers();L_.lyr.addData(L_.geo);if(L_.labL)L_.labL.invalidate();saveL(L_)}
 let symT=0;const restyleSoon=L_=>{clearTimeout(symT);symT=setTimeout(()=>restyle(L_),150)};
 function symPanel(L_,box){
  box.innerHTML='';
@@ -2563,7 +2635,7 @@ function symPanel(L_,box){
   co.onchange=()=>{s.map[k]=co.value;restyleSoon(L_)};
   r.append(cb,co,nm,cn);list.appendChild(r)});
  box.appendChild(list)}
-function symTitle(L_){const el=document.getElementById('symt-'+L_.id);if(el)el.textContent=L_.sym?'رنگ‌بندی بر اساس ستون «'+L_.sym.field+'»':''}
+function symTitle(L_){const el=document.getElementById('symt-'+L_.id);if(!el)return;const h=L_.sym&&L_.sym.hide?Object.keys(L_.sym.hide).filter(k=>L_.sym.hide[k]).length:0;el.textContent=L_.sym?'رنگ‌بندی بر اساس ستون «'+L_.sym.field+'»'+(h?` — فیلتر فعال: ${h} مقدار پنهان؛ در گزارش، داشبورد و تحلیل شبکه با نام «${L_.name} (فیلترشده)» قابل انتخاب است`:''):''}
 
 /* ---------- Python-style expression calculator for attribute columns (safe mini-interpreter, no eval) ----------
    Field reference: !FIELD!   (ArcGIS style).  Also $length $area $x $y $id (QGIS style) and !shape.length! !shape.area! ...
@@ -4798,7 +4870,7 @@ $('bkMake').onclick=async()=>{
   toast('پشتیبان '+all.length+' لایه و '+photos.length+' عکس آماده شد',4000)
  }catch(e){toast('پشتیبان‌گیری ناموفق: '+e.message,7000)}};
 function removeLayerObj(L_,dbDel){
- const i=layers.indexOf(L_);if(i>=0)layers.splice(i,1);
+ FLT.delete(L_.id);const i=layers.indexOf(L_);if(i>=0)layers.splice(i,1);
  try{if(L_.labL)map.removeLayer(L_.labL);map.removeLayer(L_.lyr);ctl.removeLayer(L_.lyr)}catch(e){}
  if(L_===userL)userL=null;if(L_===editL)editL=null;if(dbDel!==false)DB.del(L_.id)}
 $('bkRestore').onclick=()=>$('bkFile').click();
@@ -5186,7 +5258,7 @@ pxUI();
 const fxHL=L.layerGroup().addTo(map),fxCmp=L.layerGroup().addTo(map),fxBefore=L.layerGroup(),fxAfter=L.layerGroup();let fxS=null,fxUndoD=null;
 const FX_COL={feat:'#d500f9',spot:'#ff1744',before:'#ff6d00',after:'#00c853'};
 const fxStyle=c=>({color:c,weight:6,opacity:.8,fillColor:c,fillOpacity:.18}),fxPt=c=>(f,ll)=>L.circleMarker(ll,{radius:9,color:c,weight:4,fillColor:'#fff',fillOpacity:.6});
-const fxPad=()=>({paddingTopLeft:[40,70],paddingBottomRight:[40,Math.round(innerHeight*.5)],maxZoom:19});
+const fxPad=()=>({paddingTopLeft:[40,70],paddingBottomRight:[40,Math.round(innerHeight*.5)],maxZoom:22});
 /* draw the erroneous features (purple) and the exact error spots (red ring, tooltip = error type) BEFORE any correction */
 function fxDrawIssues(list,peek){
  fxHL.clearLayers();fxCmp.clearLayers();fxBefore.clearLayers();fxAfter.clearLayers();
@@ -5202,7 +5274,7 @@ function fxDrawIssues(list,peek){
   if(i.type==='dangle'&&i.to&&i.ll)L.polyline([[i.ll[1],i.ll[0]],[i.to[1],i.to[0]]],{color:FX_COL.spot,weight:3,dashArray:'4 5',interactive:false}).addTo(fxHL);
   if(i.type==='overlap'&&i.shape)L.geoJSON(i.shape,{style:{color:FX_COL.spot,weight:2,fillColor:FX_COL.spot,fillOpacity:.45},interactive:false}).addTo(fxHL)});
  if(list.length>MAX)toast(`فقط ${MAX} مورد اول روی نقشه نشان داده شد`,4000);
- if(peek){map.invalidateSize();try{if(b.isValid())map.fitBounds(b,{paddingTopLeft:[40,70],paddingBottomRight:[40,110],maxZoom:19})}catch(e){}}
+ if(peek){map.invalidateSize();try{if(b.isValid())map.fitBounds(b,{paddingTopLeft:[40,70],paddingBottomRight:[40,110],maxZoom:22})}catch(e){}}
  else try{if(b.isValid())map.fitBounds(b,fxPad())}catch(e){}}
 /* «نمایش»: کادر پایین می‌رود، نقشه روی محل خطاها زوم می‌شود و محل خطا نبض می‌زند */
 function fxFocus(list){
@@ -5412,8 +5484,29 @@ const nwTick=()=>new Promise(r=>setTimeout(r,20));
 function nwName(f,def){const p=(f&&f.properties)||{};for(const k of ['نام','name','Name','NAME','شماره','کد','code','Code','ID','id','OBJECTID']){const v=p[k];if(v!==undefined&&v!==null&&String(v).trim()!=='')return String(v).slice(0,40)}return def}
 const nwHas=(L_,re)=>L_.geo.features.some(f=>f.geometry&&re.test(f.geometry.type));
 const nwLL=ll=>[ll[1],ll[0]];                 /* [lng,lat] -> [lat,lng] */
-function netInit(){
- const ln=layers.filter(l=>nwHas(l,/LineString/)),pt=layers.filter(l=>nwHas(l,/^Point$/));
+/* ---------- محدوده‌ی تحلیل شبکه ---------- */
+function nwaRingIn(pt,ring){let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if((a[1]>pt[1])!==(b[1]>pt[1])&&pt[0]<(b[0]-a[0])*(pt[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+function nwaPolyIn(pt,g){const ps=g.type==='Polygon'?[g.coordinates]:g.coordinates;return ps.some(r=>nwaRingIn(pt,r[0])&&!r.slice(1).some(h=>nwaRingIn(pt,h)))}
+function nwaSegX(a,b,c,d){const o=(p,q,r)=>(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);const d1=o(a,b,c),d2=o(a,b,d),d3=o(c,d,a),d4=o(c,d,b);return(d1>0)!==(d2>0)&&(d3>0)!==(d4>0)}
+function nwaRings(g){return(g.type==='Polygon'?[g.coordinates]:g.coordinates).flatMap(r=>r)}
+function nwaLineHits(g,pg){const parts=g.type==='LineString'?[g.coordinates]:g.coordinates,rings=nwaRings(pg);
+ for(const c of parts){for(const v of c)if(nwaPolyIn(v,pg))return true;
+  for(let i=1;i<c.length;i++)for(const r of rings)for(let k=1;k<r.length;k++)if(nwaSegX(c[i-1],c[i],r[k-1],r[k]))return true}return false}
+function nwaSegDist(p,a,b){const kx=111320*Math.cos(p[1]*Math.PI/180),ky=110540,ax=(a[0]-p[0])*kx,ay=(a[1]-p[1])*ky,bx=(b[0]-p[0])*kx,by=(b[1]-p[1])*ky,dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy;let u=l?-(ax*dx+ay*dy)/l:0;u=Math.max(0,Math.min(1,u));return Math.hypot(ax+u*dx,ay+u*dy)}
+function nwaPtNear(pt,pg,tolM){if(nwaPolyIn(pt,pg))return true;if(!tolM)return false;for(const r of nwaRings(pg))for(let k=1;k<r.length;k++)if(nwaSegDist(pt,r[k-1],r[k])<=tolM)return true;return false}
+function netAreaFill(){const el=$('netArea');if(!el)return;const old=el.value,mp=layers.find(l=>l.user&&l.name==='چندضلعی‌های من'),mf=mp?mp.geo.features.map((f,i)=>[f,i]).filter(([f])=>f.geometry&&/Polygon/.test(f.geometry.type)):[];
+ const pls=LP().filter(l=>!l.user&&nwHas(l,/Polygon/));
+ el.innerHTML='<option value="">کل لایه‌ها (بدون محدوده)</option>'+(mf.length?`<optgroup label="چندضلعی‌های منوی نشانگر"><option value="mine">همه‌ی چندضلعی‌های نشانگر (${mf.length})</option>`+mf.map(([f,i])=>`<option value="p${i}">${esc(String((f.properties&&f.properties['نام'])||'چندضلعی '+(i+1)))}</option>`).join('')+'</optgroup>':'')+(pls.length?`<optgroup label="لایه‌های چندضلعی">`+pls.map(l=>`<option value="L${esc(l.id)}">${esc(l.name)} (${l.geo.features.length})</option>`).join('')+'</optgroup>':'');
+ if([...el.options].some(o=>o.value===old))el.value=old}
+function netAreaPolys(){const v=($('netArea')&&$('netArea').value)||'';if(!v)return null;let fs=[];
+ if(v==='mine'||v[0]==='p'){const pl=layers.find(l=>l.user&&l.name==='چندضلعی‌های من');if(!pl)return null;fs=v==='mine'?pl.geo.features:[pl.geo.features[+v.slice(1)]]}
+ else if(v[0]==='L'){const L_=LP().find(l=>String(l.id)===v.slice(1));fs=L_?L_.geo.features:[]}
+ fs=fs.filter(f=>f&&f.geometry&&/Polygon/.test(f.geometry.type));return fs.length?fs:null}
+function netAreaLayer(L_,polys,mode,tolM){const feats=L_.geo.features.filter(f=>{const g=f.geometry;if(!g)return false;return polys.some(pf=>{const pg=pf.geometry;
+  if(mode==='line')return/LineString/.test(g.type)&&nwaLineHits(g,pg);if(g.type==='Point')return nwaPtNear(g.coordinates,pg,tolM);if(g.type==='MultiPoint')return g.coordinates.some(c=>nwaPtNear(c,pg,tolM));return false})});
+ return{...L_,id:L_.id+'~a',name:L_.name+' (محدوده)',geo:{type:'FeatureCollection',features:feats},virt:true}}
+function netInit(){netAreaFill();
+ const ln=LP().filter(l=>nwHas(l,/LineString/)),pt=LP().filter(l=>nwHas(l,/^Point$/));
  const fill=(id,arr,guess,key,none)=>{const el=$(id);
   let o=arr.map(l=>`<option value="${l.id}">${esc(l.name)} (${l.geo.features.length})</option>`).join('');
   if(none)o='<option value="">— ندارد —</option>'+o;
@@ -5443,16 +5536,20 @@ function netSourceStatus(){
 }
 /* ---------- آماده‌سازی: نسخه‌ی کار ← رفع خطا ← گراف ---------- */
 $('netPrep').onclick=async()=>{
- const byId=id=>layers.find(l=>String(l.id)===$(id).value);
- const LN=byId('netLn'),VL=byId('netVl'),CN=byId('netCn'),SR=byId('netSr');
+ const byId=id=>LP().find(l=>String(l.id)===$(id).value);
+ let LN=byId('netLn'),VL=byId('netVl'),CN=byId('netCn'),SR=byId('netSr');const VL0=VL;
  if(!LN)return toast('لایه‌ی خطوط گاز را انتخاب کنید');
  if(!VL)return toast('لایه‌ی شیرها را انتخاب کنید');
  const pl=[VL,SR,CN].filter(Boolean);
  if(new Set(pl).size<pl.length)return toast('لایه‌ی شیر، نقطه و منبع باید از هم جدا باشند');
  NET.lastSel={ln:String(LN.id),vl:String(VL.id),cn:CN?String(CN.id):'',sr:SR?String(SR.id):''};
+ let areaInfo=null;{const AP=netAreaPolys();if($('netArea')&&$('netArea').value&&!AP)return toast('محدوده‌ی انتخاب‌شده چندضلعی ندارد');
+  if(AP){const tl=Math.max(5,2*Math.max(.1,Math.min(50,+$('netTol').value||2)));const lnN=LN.geo.features.length;LN=netAreaLayer(LN,AP,'line',0);VL=netAreaLayer(VL,AP,'pt',tl);if(CN)CN=netAreaLayer(CN,AP,'pt',tl);if(SR)SR=netAreaLayer(SR,AP,'pt',tl);
+   if(!LN.geo.features.length)return toast('در محدوده‌ی انتخاب‌شده خط گازی پیدا نشد');if(!VL.geo.features.length)return toast('در محدوده‌ی انتخاب‌شده شیری پیدا نشد');
+   areaInfo={n:AP.length,lines:LN.geo.features.length,linesAll:lnN,valves:VL.geo.features.length,conns:CN?CN.geo.features.length:0,src:SR?SR.geo.features.length:0}}}
  const tol=Math.max(.1,Math.min(50,+$('netTol').value||2)),endTol=Math.max(.1,Math.min(50,+$('netEnd').value||1));
  const info=m=>{$('netInfo').innerHTML=m;$('netPrepStatus').innerHTML=m.replace(/<[^>]*>/g,' ').slice(0,700)};
- $('netPrep').disabled=true;netReset();
+ $('netPrep').disabled=true;netReset();NET.area=areaInfo;
  try{
   info('در حال ساخت نسخه‌ی کار (کپی خطوط؛ لایه‌ی اصلی تغییر نمی‌کند) ...');await nwTick();
   const work={type:'FeatureCollection',features:[]};
@@ -5495,7 +5592,7 @@ $('netPrep').onclick=async()=>{
   const conns=[];let Cbad=[],Cskip=0,Ctot=0;
   if(CN){Ctot=CN.geo.features.length;const C=snap(CN,'نقطه',ix);Cskip=C.skip;Cbad=C.bad;
    C.ok.forEach(x=>{const e=parts[x.n.pi].seg[x.n.i];if(e>=0)conns.push({name:x.name,ll:x.ll,f:x.f,edge:e});else Cbad.push(x)})}
-  NET.G=G;NET.parts=parts;NET.ix=ix;NET.valves=valves;NET.valveLayerId=VL.id;NET.conns=conns;NET.layerSrcNodes=new Set(srcNodes);NET.manualSrcNodes.clear();NET.valveNodes=new Set(valves.map(v=>v.node));
+  NET.G=G;NET.parts=parts;NET.ix=ix;NET.valves=valves;NET.valveLayerId=VL0.id;NET.conns=conns;NET.layerSrcNodes=new Set(srcNodes);NET.manualSrcNodes.clear();NET.valveNodes=new Set(valves.map(v=>v.node));
   /* حذف خروجی‌های آماده‌سازی قبلی همین نشست، تا لایه‌های تکراری تولید نشوند */
   NET.preparedLayerIds.forEach(id=>{const old=layers.find(l=>String(l.id)===String(id));if(old)removeLayerObj(old)});NET.preparedLayerIds=[];
   /* خروجی قابل مشاهده و مستقل: خطوط پاک‌سازی‌شده و شیرهای نقطه‌ای چسبانده‌شده */
@@ -5531,7 +5628,7 @@ $('netPrep').onclick=async()=>{
    if(leftN)fxBoxes+=tb('o',leftN,'پیدا شده ولی اصلاح نشد',leftPts.length?'u':'',Object.keys(leftBy).map(k=>esc(lab(k))+': '+nwFa(leftBy[k])).join(' | ')+' — بعد از بررسی مجدد روی نسخه‌ی کار باقی ماند');
    else if(foundKeys.length&&!fixed)fxBoxes+=tb('o',0,'مقداری تغییر نکرد','','موارد پیدا شده فقط گزارش شدند');
   }
-  const infoBoxes=tb('o',work.features.length,'عوارض خطی بدون تغییر در لایه',NET.G.edges.length<=20000?'lines':'',`${nwFa(G.edges.length)} تکه‌ی گرافی بین ${nwFa(G.nodes.length)} گره — طول کل ${nwLen(totLen)}`)
+  const infoBoxes=(NET.area?tb('o',NET.area.lines,'خطوط داخل محدوده‌ی انتخابی',NET.area.lines?'lines':'',`از ${nwFa(NET.area.linesAll)} خط؛ ${nwFa(NET.area.valves)} شیر${NET.area.conns?'، '+nwFa(NET.area.conns)+' نقطه':''}${NET.area.src?'، '+nwFa(NET.area.src)+' منبع':''} داخل محدوده — ${nwFa(NET.area.n)} چندضلعی`):'')+tb('o',work.features.length,'عوارض خطی بدون تغییر در لایه',NET.G.edges.length<=20000?'lines':'',`${nwFa(G.edges.length)} تکه‌ی گرافی بین ${nwFa(G.nodes.length)} گره — طول کل ${nwLen(totLen)}`)
    +tb('o',valves.length,`شیرهای وصل‌شده به خط <bdi>(از ${nwFa(VL.geo.features.length)})</bdi>`,valves.length?'valves':'')
    +tb('o',srcNodes.size,`منابع لایه‌ای${SR?` <bdi>(از ${nwFa(SR.geo.features.length)})</bdi>`:' <bdi>(لایه انتخاب نشده)</bdi>'}`,NET.srcPts.length?'src':'')
    +(CN?tb('o',conns.length,`نقاط متصل <bdi>(از ${nwFa(Ctot)})</bdi>`,conns.length?'conns':''):'');
@@ -5549,7 +5646,7 @@ $('netPrep').onclick=async()=>{
  finally{$('netPrep').disabled=false}};
 $('netInfo').onclick=e=>{const b=e.target.closest('[data-nw]');if(b)netShow(b.dataset.nw)};
 function netMLS(idx){return{type:'MultiLineString',coordinates:idx.map(i=>{const e=NET.G.edges[i];return NET.parts[e.pi].c.slice(e.a,e.b+1)})}}
-function netFit(){try{const b=blBounds();if(b)map.fitBounds(b,{paddingTopLeft:[30,70],paddingBottomRight:[30,Math.round(innerHeight*.5)],maxZoom:19})}catch(e){}}
+function netFit(){try{const b=blBounds(),pk=['sFix','sNet'].some(s=>$(s)&&$(s).classList.contains('show')&&$(s).classList.contains('peek'));if(b){map.invalidateSize();map.fitBounds(b,{paddingTopLeft:[30,70],paddingBottomRight:[30,pk?110:Math.round(innerHeight*.5)],maxZoom:22})}}catch(e){}}
 function netShow(kind){
  blClear();
  {const sh=['sFix','sNet'].find(s=>$(s)&&$(s).classList.contains('show'));if(sh){sheetPeek(sh,true);toast('برای برگشت به فهرست، نوار پایین صفحه را لمس کنید یا بالا بکشید',3500)}}
@@ -5767,7 +5864,7 @@ function niValveRank(v){return niFlowRank(niValveSpec(v))}
 function niLineRank(edge){return niFlowRank(niLineSpecForEdge(edge))}
 function niRankLabel(spec){const r=niFlowRank(spec);return r==null?'نامشخص':nwFa(r)+' اینچ معادل'}
 function niLineSpecForEdge(edge){
- const part=NET.parts?.[edge?.pi],fi=part?.sourceFeatureIndex,L=layers.find(x=>String(x.id)===String(NET.lastSel.ln));
+ const part=NET.parts?.[edge?.pi],fi=part?.sourceFeatureIndex,L=LP().find(x=>String(x.id)===String(NET.lastSel.ln));
  if(part?.sourceProperties)return niFeatureSize({properties:part.sourceProperties});
  if(!L||!Number.isInteger(fi))return null;
  return niFeatureSize(L.geo?.features?.[fi]);
@@ -5793,7 +5890,7 @@ function niAuditValveLineSizes(){
 }
 function niFlowAuditHtml(r){if(!r)return'';const order=f=>Object.keys(r.sizeCounts?.[f]||{}).map(Number).sort((a,b)=>b-a).map(n=>nwFa(n)).join(' ← ')||'نامشخص';return `<div style="margin-top:5px;padding:7px;border:1px solid var(--bd);border-radius:8px"><b>کنترل مهندسی سایز و اتصال تبدیلی</b><br>فولادی: ${nwFa(r.steel)} شیر | پلی‌اتیلن: ${nwFa(r.pe)} شیر | نامشخص: ${nwFa(r.unknown)}<br><b>مقیاس مشترک معادل:</b> فولادی ۲/۴/۶/۸ اینچ ↔ پلی‌اتیلن ۶۳/۹۰/۱۲۵/۱۶۰ میلی‌متر<br><b>اولویت فولادی:</b> ${order('steel')} اینچ | <b>اولویت پلی‌اتیلن:</b> ${order('pe')} میلی‌متر<br>تطبیق رتبه: <b>${nwFa(r.exact)}</b> | اتصال تبدیلی هم‌معادل در شیر: <b>${nwFa(r.equivalentTransition)}</b> | تغییر رتبه در محل شیر: <b>${nwFa(r.transition)}</b> | اختلاف رتبه: <b>${nwFa(r.mismatch)}</b> | فاقد سایز خط: ${nwFa(r.noLineSize)}<br><b>گره‌های متصل‌کننده فولادی و پلی‌اتیلن:</b> ${nwFa(r.crossFamilyNodes)} (هم‌رتبه: ${nwFa(r.crossFamilyEquivalentNodes)}، تغییر رتبه: ${nwFa(r.crossFamilyRankChangeNodes)}، سایز نامشخص: ${nwFa(r.crossFamilyUnknownNodes)})${r.crossFamilyExamples?.length?`<details style="margin-top:5px"><summary>نمونه گره‌های فولادی/پلی‌اتیلن برای کنترل اتصال T/F (${nwFa(r.crossFamilyExamples.length)} مورد نخست)</summary>${r.crossFamilyExamples.map(x=>`<div style="font-size:11px;border-top:1px solid var(--bd);padding:3px 0">گره ${nwFa(x.node)} — ${x.ll?nwFa(x.ll[1].toFixed(6))+', '+nwFa(x.ll[0].toFixed(6)):'مختصات ثبت نشده'} — ${esc(x.kind)} — ${esc(x.line)}</div>`).join('')}</details>`:''}${r.mismatch||r.transition||r.crossFamilyNodes?'<div style="color:#b26a00">گره‌های دارای دو جنس باید با نقشه اجرایی کنترل شوند تا اتصال واقعی T/F از تقاطع یا تماس هندسی اشتباه تفکیک شود. اختلاف رتبه خودکار اصلاح نمی‌شود.</div>':''}<div style="color:var(--mt);font-size:11px">جنس متفاوت به‌تنهایی مسیر را قطع نمی‌کند؛ اتصال باید در گراف به‌صورت گره مشترک واقعی وجود داشته باشد. سایزهای PE خارج از جدول معادل‌سازی جهت قطعی نمی‌گیرند.</div></div>`}
 function niFields(){
- const VL=layers.find(l=>String(l.id)===String(NET.valveLayerId));if(!VL)return;
+ const VL=LP().find(l=>String(l.id)===String(NET.valveLayerId));if(!VL)return;
  const keys=new Set();VL.geo.features.forEach(f=>Object.keys(f.properties||{}).forEach(k=>keys.add(k)));
  const a=[...keys],guessSize=a.find(k=>/سایز|قطر|قطر اسمی|اندازه|size|diameter|dn|nominal/i.test(k))||a.find(k=>/name|نام|lable|label/i.test(k))||a.find(k=>VL.geo.features.some(f=>niSize(f.properties?.[k]))),guessMat=a.find(k=>/جنس|متریال|material|mat|نوع شیر/i.test(k));
  const make=(id,guess)=>{const el=$(id);el.innerHTML='<option value="">— تشخیص خودکار از مقدار —</option>'+a.map(k=>`<option value="${esc(k)}">${esc(k)}</option>`).join('');if(guess)el.value=guess};
@@ -6063,7 +6160,7 @@ map.on('click',e=>{
   NET.pick=null;sheetPeek('sNet',false);netRepair(n,p)}});
 $('netRes').onclick=e=>{
  const z=e.target.closest('[data-z]');
- if(z){const [la,ln]=z.dataset.z.split(',').map(Number);map.fitBounds(L.latLngBounds([[la,ln],[la,ln]]),{paddingTopLeft:[30,70],paddingBottomRight:[30,Math.round(innerHeight*.5)],maxZoom:19});return}
+ if(z){const [la,ln]=z.dataset.z.split(',').map(Number);map.fitBounds(L.latLngBounds([[la,ln],[la,ln]]),{paddingTopLeft:[30,70],paddingBottomRight:[30,Math.round(innerHeight*.5)],maxZoom:22});return}
  const x=e.target.closest('[data-x]');
  if(x){NET.closed.delete(+x.dataset.x);netAnalyze();return}
  if(e.target.closest('[data-apply]')&&NET.rep){
@@ -6157,10 +6254,10 @@ const rpNum=v=>{if(typeof v==='number')return Number.isFinite(v)?v:null;if(v===n
 function rpInit(){
  const ls=$('rpLayers'),tl=$('rpTableLayer');
  const old=new Set([...ls.querySelectorAll('input:checked')].map(i=>i.value)),oldT=tl.value;
- ls.innerHTML=layers.length?layers.map(l=>`<label class="rp-chk"><input type="checkbox" value="${rpEsc(l.id)}" ${old.has(String(l.id))?'checked':''}><span>${rpEsc(l.name)} <small>(${(l.geo.features||[]).length})</small></span></label>`).join(''):'<span class="rep-note">لایه‌ای بارگذاری نشده است.</span>';
- tl.innerHTML=layers.map(l=>`<option value="${rpEsc(l.id)}">${rpEsc(l.name)}</option>`).join('');
- if(oldT&&layers.some(l=>String(l.id)===oldT))tl.value=oldT;
- if(!ls.querySelector('input:checked')&&layers.length){const f=ls.querySelector('input');if(f)f.checked=true}
+ ls.innerHTML=LP().length?LP().map(l=>`<label class="rp-chk"><input type="checkbox" value="${rpEsc(l.id)}" ${old.has(String(l.id))?'checked':''}><span>${rpEsc(l.name)} <small>(${(l.geo.features||[]).length})</small></span></label>`).join(''):'<span class="rep-note">لایه‌ای بارگذاری نشده است.</span>';
+ tl.innerHTML=LP().map(l=>`<option value="${rpEsc(l.id)}">${rpEsc(l.name)}</option>`).join('');
+ if(oldT&&LP().some(l=>String(l.id)===oldT))tl.value=oldT;
+ if(!ls.querySelector('input:checked')&&LP().length){const f=ls.querySelector('input');if(f)f.checked=true}
  rpLayerCount();rpFieldsRefresh();
  if(!RP.ready){RP.ready=true;
   $('rpTabs').onclick=e=>{const b=e.target.closest('button');if(b)rpTab(b.dataset.t)};
@@ -6200,7 +6297,7 @@ function rpTypeUI(){
   :t==='doughnut'?'در دونات، هر ستون مقدار یک حلقه‌ی جدا می‌سازد (حلقه‌ی بیرونی = ستون اول).'
   :'می‌توانید چند ستون مقدار را تیک بزنید؛ هر ستون یک سری رنگی با لژند جدا می‌شود.'}
 
-function rpSelectedLayers(){const ids=[...$('rpLayers').querySelectorAll('input:checked')].map(o=>o.value);return layers.filter(l=>ids.includes(String(l.id)))}
+function rpSelectedLayers(){const ids=[...$('rpLayers').querySelectorAll('input:checked')].map(o=>o.value);return LP().filter(l=>ids.includes(String(l.id)))}
 function rpFieldsRefresh(){
  const ls=rpSelectedLayers(),set=new Set();ls.forEach(l=>(l.geo.features||[]).forEach(f=>Object.keys(f.properties||{}).forEach(k=>set.add(k))));
  const fs=[...set];RP.fields=fs;
@@ -6215,7 +6312,7 @@ function rpFieldsRefresh(){
   y2e.innerHTML='<option value="">— همان ستون Y اول —</option>'+nums.map(f=>`<option value="${rpEsc(f)}">${rpEsc(f)}</option>`).join('');if(nums.includes(y2v))y2e.value=y2v;
   if(!RP.layerId&&ls.length)RP.layerId=ls[0].id;
 }
-function rpLayer(){return layers.find(l=>String(l.id)===String($('rpTableLayer').value))||layers.find(l=>String(l.id)===String(RP.layerId))}
+function rpLayer(){return LP().find(l=>String(l.id)===String($('rpTableLayer').value))||LP().find(l=>String(l.id)===String(RP.layerId))}
 function rpLoadTableFields(silent){
  const l=rpLayer();if(!l)return toast('ابتدا یک لایه بارگذاری کنید');
  const changed=RP.layerId!==null&&String(RP.layerId)!==String(l.id);if(changed)RP.columns=[];
@@ -6438,7 +6535,7 @@ function rpSaveDefinition(){
 }
 function rpLoadDefinition(){
  const i=+$('rpDefs').value,d=rpDefinitions()[i];if(!d)return toast('یک تعریف جدول انتخاب کنید');
- const l=layers.find(x=>String(x.id)===String(d.layerId))||layers.find(x=>x.name===d.layerName);
+ const l=LP().find(x=>String(x.id)===String(d.layerId))||LP().find(x=>x.name===d.layerName);
  if(l)$('rpTableLayer').value=String(l.id);
  RP.columns=(d.columns||[]).map(c=>({...c}));$('rpRowPopup').checked=d.rowPopup!==false;
  rpBuildRows();rpRenderColumns();rpRenderTable();toast('تعریف جدول بارگذاری شد');
@@ -7538,7 +7635,20 @@ function colDelPanel(L_,box,done){
   if(done)done()}
  upd()}
 /* ---------- Attribute table: a separate page listing every column of a layer ---------- */
-const AT={L:null,cols:[],idx:[],sort:null,q:'',qc:-1,pg:0,PS:100};
+const AT={L:null,cols:[],idx:[],sort:null,q:'',qc:-1,qo:'has',pg:0,PS:100};
+const AT_OPS=[['has','شامل باشد'],['nhas','شامل نباشد'],['eq','مساوی با'],['ne','مساوی نباشد'],['sw','شروع شود با'],['ew','پایان یابد با'],['gt','بزرگ‌تر از'],['ge','بزرگ‌تر یا مساوی'],['lt','کوچک‌تر از'],['le','کوچک‌تر یا مساوی'],['bt','بین (دو مقدار با ؛ یا - جدا)'],['null','خالی (null) باشد'],['nnull','خالی نباشد']];
+const atNoVal=()=>AT.qo==='null'||AT.qo==='nnull';
+function atCmp(a,b){if(isNum(a)&&isNum(b)){const x=numOf(a),y=numOf(b);return x<y?-1:x>y?1:0}return String(a).localeCompare(String(b),'fa',{numeric:true})}
+function atTest(v,op,q,q2){const empty=v==null||v===''||(typeof v==='string'&&v.trim()==='');
+ if(op==='null')return empty;if(op==='nnull')return !empty;
+ if(empty)return op==='nhas'||op==='ne';
+ const s=String(v).toLowerCase(),ql=String(q).toLowerCase();
+ switch(op){case'has':return s.includes(ql);case'nhas':return !s.includes(ql);
+  case'eq':return isNum(v)&&isNum(q)?numOf(v)===numOf(q):s===ql;case'ne':return isNum(v)&&isNum(q)?numOf(v)!==numOf(q):s!==ql;
+  case'sw':return s.startsWith(ql);case'ew':return s.endsWith(ql);
+  case'gt':return atCmp(v,q)>0;case'ge':return atCmp(v,q)>=0;case'lt':return atCmp(v,q)<0;case'le':return atCmp(v,q)<=0;
+  case'bt':return q2!=null&&atCmp(v,q)>=0&&atCmp(v,q2)<=0}
+ return false}
 function atCols(L_){const names=[],seen=new Set();for(const f of L_.geo.features){const p=f&&f.properties;if(!p)continue;for(const k in p)if(!seen.has(k)){seen.add(k);names.push(k)}}return names}
 function atCell(v){
  if(v==null)return'';
@@ -7546,11 +7656,14 @@ function atCell(v){
  if(isImg(v)||(typeof v==='string'&&DATA_IMG.test(v)))return'🖼 تصویر';
  const s=String(v);return s.length>300?s.slice(0,300)+'…':s}
 function atView(){
- const F=AT.L.geo.features,q=AT.q.trim().toLowerCase();let idx=[];
+ const F=AT.L.geo.features,q=AT.q.trim(),op=AT.qo||'has';let idx=[],q1=q,q2=null;
+ if(op==='bt'){const m=q.split(/\s*(?:;|؛|\sتا\s|\s-\s)\s*/);q1=m[0]||'';q2=m.length>1?m[1]:null}
+ const active=atNoVal()||(op==='bt'?(q1!==''&&q2!==null&&q2!==''):q!=='');
+ const cs=AT.qc>=0&&AT.cols[AT.qc]!==undefined?[AT.cols[AT.qc]]:AT.cols,every=op==='nhas'||op==='ne'||op==='nnull';
  for(let i=0;i<F.length;i++){
-  if(!q){idx.push(i);continue}
-  const p=(F[i]&&F[i].properties)||{};
-  for(const k of (AT.qc>=0&&AT.cols[AT.qc]!==undefined?[AT.cols[AT.qc]]:AT.cols)){const v=p[k];if(v!=null&&!isImg(v)&&String(v).toLowerCase().includes(q)){idx.push(i);break}}}
+  if(!active){idx.push(i);continue}
+  const p=(F[i]&&F[i].properties)||{},pass=k=>{const v=p[k];return atTest(isImg(v)?null:v,op,q1,q2)};
+  if(every?cs.every(pass):cs.some(pass))idx.push(i)}
  if(AT.sort){
   const k=AT.cols[AT.sort.c],d=AT.sort.d,get=i=>{const p=F[i]&&F[i].properties;return p?p[k]:null};
   idx.sort((a,b)=>{
@@ -7574,12 +7687,12 @@ function atRender(){
  if(!AT.cols.length)h='<div style="padding:14px;font-size:13px">این لایه ستونی (ویژگی) ندارد.</div>';
  else if(!n)h+='<div style="padding:14px;font-size:13px">ردیفی با این جستجو پیدا نشد.</div>';
  $('atW').innerHTML=h;
- $('atInfo').textContent=(AT.q.trim()?n+' از '+F.length:F.length)+' عارضه | '+AT.cols.length+' ستون';
+ $('atInfo').textContent=((AT.q.trim()||atNoVal())?n+' از '+F.length:F.length)+' عارضه | '+AT.cols.length+' ستون';
  $('atPn').textContent='صفحه '+(AT.pg+1)+' از '+pages;
  $('atPrev').disabled=AT.pg<=0;$('atNext').disabled=AT.pg>=pages-1;
  $('atPg').style.display=pages>1?'':'none'}
 function atOpen(L_,from){
- AT.L=L_;AT.cols=atCols(L_);AT.q='';AT.qc=-1;AT.pg=0;AT.sort=null;$('atQ').value='';
+ AT.L=L_;AT.cols=atCols(L_);AT.q='';AT.qc=-1;AT.qo='has';if($('atQo')){$('atQo').value='has';$('atQ').style.display=''}AT.pg=0;AT.sort=null;$('atQ').value='';
  $('atAct').hidden=!L_.onCommit;
  $('atDelP').hidden=true;$('atDelRow').hidden=!layers.includes(L_);
  $('atQc').innerHTML='<option value="-1">همه‌ی ستون‌ها</option>'+AT.cols.map((c,j)=>`<option value="${j}">${esc(c)}</option>`).join('');
@@ -7613,6 +7726,8 @@ $('atW').onclick=e=>{
  AT.pg=0;atView();atRender()};
 let _atT=0;
 $('atQc').onchange=()=>{AT.qc=+$('atQc').value;AT.pg=0;atView();atRender()};
+$('atQo').innerHTML=AT_OPS.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');
+$('atQo').onchange=()=>{AT.qo=$('atQo').value;$('atQ').style.display=atNoVal()?'none':'';$('atQ').placeholder=AT.qo==='bt'?'مثلاً: 10 ؛ 50':'مقدار جستجو ...';AT.pg=0;atView();atRender()};
 $('atQ').oninput=()=>{clearTimeout(_atT);_atT=setTimeout(()=>{AT.q=$('atQ').value;AT.pg=0;atView();atRender()},250)};
 $('atPrev').onclick=()=>{AT.pg--;atRender();$('atW').scrollTop=0};
 $('atNext').onclick=()=>{AT.pg++;atRender();$('atW').scrollTop=0};
@@ -7999,8 +8114,16 @@ const add=()=>{let v=mul();while(toks[p]&&(toks[p].t==='+'||toks[p].t==='-')){co
 const out=add();if(p!==toks.length)throw new Error('بخش اضافه در فرمول');return Number.isFinite(out)?out:null}
 function featValue(f,card){const p=f.properties||{},g=f.geometry;if(card.field==='__length')return featLen(g);if(card.field==='__area')return featArea(g);if(card.field===CALC){try{return calcExpr(card.expr,Object.assign({},p,{'@طول':featLen(g),'@مساحت':featArea(g)}))}catch(e){return null}}
 const raw=p[card.field];if(card.op==='countv')return raw!==undefined&&raw!==null&&String(raw).trim()!==''?1:0;if(card.op==='distinct')return raw===undefined||raw===null||String(raw).trim()===''?null:String(raw);return num(raw)}
+/* شرط‌های کارت: همه (AND). k=range:{f,min,max} | in:{f,vals} | has:{f,txt}؛ f می‌تواند __length/__area باشد */
+function condPass(f,card){const cs=card&&card.conds;if(!cs||!cs.length)return true;const p=f.properties||{};
+ for(const c of cs){
+  if(c.k==='range'){const v=c.f==='__length'?featLen(f.geometry):c.f==='__area'?featArea(f.geometry):num(p[c.f]);if(v===null||!Number.isFinite(v))return false;if(c.min!=null&&v<c.min)return false;if(c.max!=null&&v>c.max)return false}
+  else{const s=p[c.f],str=(s===undefined||s===null)?'':String(s).trim();
+   if(c.k==='in'){if(!c.vals.includes(str===''?'(خالی)':str))return false}
+   else if(c.k==='has'){if(!str.toLowerCase().includes(String(c.txt).toLowerCase()))return false}}}
+ return true}
 /* محاسبه‌ی یک کارت روی یک لایه؛ zones=[] یعنی بدون تفکیک ناحیه. join: 'spatial' | 'field' */
-function computeCard(card,feats,zones,join,joinField,tick){const total=newAcc(),za=new Map(),labelIdx=new Map();if(join==='field')zones.forEach(z=>{const k=norm(z.label);if(!labelIdx.has(k))labelIdx.set(k,z.idx)});
+function computeCard(card,feats,zones,join,joinField,tick){if(card.conds&&card.conds.length)feats=feats.filter(f=>condPass(f,card));const total=newAcc(),za=new Map(),labelIdx=new Map();if(join==='field')zones.forEach(z=>{const k=norm(z.label);if(!labelIdx.has(k))labelIdx.set(k,z.idx)});
 const clip=zones.length&&join==='spatial'&&card.field==='__length'&&card.op!=='count';let outside=0;
 const zacc=i=>{let a=za.get(i);if(!a){a=newAcc();za.set(i,a)}return a};
 for(let k=0;k<feats.length;k++){const f=feats[k];if(tick&&k%200===0)tick(k);const v=featValue(f,card);addAcc(total,card.op,v);if(!zones.length)continue;
@@ -8008,7 +8131,7 @@ if(clip&&/LineString/.test(f.geometry.type)){geomLines(f.geometry).forEach(c=>cl
 let idx=-1;if(join==='field'){const key=norm((f.properties||{})[joinField]);idx=labelIdx.has(key)?labelIdx.get(key):-1}else idx=zoneAt(zones,repPoint(f.geometry));
 if(idx<0){outside++;continue}addAcc(zacc(idx),card.op,v)}
 const zv=new Map();za.forEach((a,i)=>zv.set(i,finAcc(a,card.op)));return{total:finAcc(total,card.op),zones:zv,outside,count:feats.length}}
-const core={num,norm,hav,lineLen,featLen,featArea,pipGeom,bboxOf,polyCenter,repPoint,buildZones,zoneAt,clipLine,calcExpr,featValue,computeCard,newAcc,addAcc,finAcc,OPS,opLabel,PSEUDO,CALC,unitOf,fa,esc};
+const core={num,norm,hav,lineLen,featLen,featArea,pipGeom,bboxOf,polyCenter,repPoint,buildZones,zoneAt,clipLine,calcExpr,featValue,computeCard,newAcc,addAcc,finAcc,OPS,opLabel,PSEUDO,CALC,unitOf,fa,esc,condPass};
 if(typeof window!=='undefined')window.GN_DASH_CORE=core;
 if(typeof module!=='undefined'&&module.exports)module.exports=core;
 
@@ -8017,7 +8140,7 @@ const GILAN={"type":"FeatureCollection","features":[{"type":"Feature","propertie
 const KEY='gn_dash_cards_v1',colors=['#2478bd','#19a477','#e39a35','#8b65c7','#d85b62','#299ba8','#8b9b35','#cf6b2c','#5576a8','#a85b92'];
 const st={cards:[],mapSrc:'builtin',join:'spatial',joinField:'',zoneName:'',mapCard:'',style:'both',sel:-1};
 let res=null,zones=[],running=false,miniMap=null,miniLayers=[],miniBase=null,miniBaseId='';
-const lyrs=()=>typeof layers!=='undefined'?layers:[];
+const lyrs=()=>typeof LP==='function'?LP():(typeof layers!=='undefined'?layers:[]);
 const layerBy=id=>lyrs().find(l=>String(l.id)===String(id))||null;
 const feats=l=>l&&l.geo&&Array.isArray(l.geo.features)?l.geo.features.filter(f=>f&&f.geometry):[];
 const sample=l=>feats(l).slice(0,3000);
@@ -8027,7 +8150,7 @@ const kind=l=>{const t=sample(l).slice(0,60).map(f=>f.geometry.type).join(',');r
 const opt=(v,t,sel)=>`<option value="${esc(v)}"${sel?' selected':''}>${esc(t)}</option>`;
 const say=t=>{const e=$('dashStatus');if(e)e.textContent=t};
 const note=t=>{if(typeof toast==='function')toast(t)};
-function save(){try{localStorage.setItem(KEY,JSON.stringify(st.cards.map(c=>({id:c.id,title:c.title,layerId:c.layerId,layerName:c.layerName,op:c.op,field:c.field,expr:c.expr}))))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st.cards.map(c=>({id:c.id,title:c.title,layerId:c.layerId,layerName:c.layerName,op:c.op,field:c.field,expr:c.expr,conds:c.conds||[]}))))}catch(e){}}
 function load(){try{const a=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(a))st.cards=a.filter(c=>c&&c.id&&c.op)}catch(e){}}
 function cardLayer(c){return layerBy(c.layerId)||lyrs().find(l=>l.name===c.layerName)||null}
 function fmtVal(v,c){return v===null||v===undefined?'—':fa(v,c&&(c.field==='__length'||c.field==='__area'||c.op==='avg')?2:2)}
@@ -8039,19 +8162,86 @@ refreshZoneField();refreshJoinField();refreshCardFields();refreshMapCard()}
 function mapLayer(){return st.mapSrc.startsWith('L')?layerBy(st.mapSrc.slice(1)):null}
 function refreshZoneField(){const w=$('dashZoneWrap'),z=$('dashZoneName');if(!z)return;const l=mapLayer();w.style.display=l?'':'none';if(!l){z.innerHTML='';st.zoneName='';return}const fs=fieldList(l),old=z.value;z.innerHTML=fs.map(f=>opt(f,f)).join('');const guess=fs.find(f=>/^(address|name|نام|ناحیه|شهرستان|county)/i.test(f))||fs[0]||'';z.value=fs.includes(old)?old:guess;st.zoneName=z.value}
 function refreshJoinField(){const j=$('dashJoinField'),w=$('dashJoinWrap');if(!j)return;w.style.display=st.join==='field'?'':'none';const all=new Set();lyrs().forEach(l=>fieldList(l).forEach(f=>all.add(f)));const old=j.value;j.innerHTML=[...all].map(f=>opt(f,f)).join('');const guess=[...all].find(f=>/شهرستان|ناحیه|county|city|address/i.test(f))||[...all][0]||'';j.value=all.has(old)?old:guess;st.joinField=j.value}
-function refreshCardFields(){const l=layerBy($('dashCardLayer').value),op=$('dashCardOp').value,f=$('dashCardField'),fw=$('dashFieldWrap');if(!f)return;const need=op!=='count';fw.style.display=need?'':'none';if(!l||!need){f.innerHTML='';$('dashExprWrap').style.display='none';return}
+function refreshCardFields0(){const l=layerBy($('dashCardLayer').value),op=$('dashCardOp').value,f=$('dashCardField'),fw=$('dashFieldWrap');if(!f)return;const need=op!=='count';fw.style.display=need?'':'none';if(!l||!need){f.innerHTML='';$('dashExprWrap').style.display='none';return}
 let list=[];if(op==='countv'||op==='distinct')list=fieldList(l).map(k=>[k,k]);else{list=numFields(l).map(k=>[k,k]);const kd=kind(l);if(kd==='line')list.push(['__length',PSEUDO.__length]);if(kd==='poly')list.push(['__area',PSEUDO.__area]);list.push([CALC,'ƒ ستون محاسباتی (فرمول)'])}
 const old=f.value;f.innerHTML=list.map(x=>opt(x[0],x[1])).join('');if(list.some(x=>x[0]===old))f.value=old;$('dashExprWrap').style.display=f.value===CALC?'':'none'}
 function refreshMapCard(){const m=$('dashMapCard');if(!m)return;const old=m.value||st.mapCard;m.innerHTML=st.cards.length?st.cards.map(c=>opt(c.id,c.title)).join(''):opt('','ابتدا یک کارت بسازید');m.value=st.cards.some(c=>c.id===old)?old:(st.cards[0]?st.cards[0].id:'');st.mapCard=m.value}
 /* ----- کارت‌ها ----- */
+/* ---------- سازنده‌ی کارت: فرمول، شرط، نمونه‌ها ---------- */
+const draftConds=[];
+function refreshCardFields(){refreshCardFields0();renderSamples();renderCondFields();if($('dashCardOp').value!=='count'&&$('dashCardField').value===CALC)fillCalc()}
+const calcCols=l=>{const a=numFields(l).map(k=>['['+k+']',k]);const kd=kind(l);if(kd==='line')a.push(['[@طول]','طول هندسی (کیلومتر)']);if(kd==='poly')a.push(['[@مساحت]','مساحت هندسی (کیلومتر مربع)']);return a};
+function fillCalc(){const l=layerBy($('dashCardLayer').value),cols=l?calcCols(l):[],o=cols.map(x=>opt(x[0],x[1])).join(''),A=$('dashCalcA'),B=$('dashCalcB'),oa=A.value,ob=B.value;
+ A.innerHTML=o;B.innerHTML=o;if(cols.some(x=>x[0]===oa))A.value=oa;if(cols.some(x=>x[0]===ob))B.value=ob;else if(cols[1])B.value=cols[1][0];
+ $('dashCalcChips').innerHTML=cols.slice(0,24).map(x=>`<button type="button" data-ins="${esc(x[0])}">${esc(x[1])}</button>`).join('')+['+','-','*','/','(',')'].map(o=>`<button type="button" data-ins=" ${o} " class="op">${o==='*'?'×':o==='/'?'÷':o==='-'?'−':o}</button>`).join('');
+ if(!$('dashCardExpr').value.trim())calcBuild();else calcSample()}
+function calcBuild(){const A=$('dashCalcA').value;if(!A){$('dashCardExpr').value='';calcSample();return}
+ const op=$('dashCalcOp').value,bt=$('dashCalcBT').value;$('dashCalcB').style.display=bt==='col'?'':'none';$('dashCalcN').style.display=bt==='num'?'':'none';
+ let B=bt==='col'?$('dashCalcB').value:String(num($('dashCalcN').value)??0);if(!B)B='1';
+ $('dashCardExpr').value=op==='pct'?`${A} / ${B} * 100`:`${A} ${op} ${B}`;calcSample()}
+function calcSample(){const el=$('dashCalcSample'),l=layerBy($('dashCardLayer').value),ex=$('dashCardExpr').value.trim();if(!el)return;if(!l||!ex){el.textContent='';return}
+ try{calcExpr(ex.replace(/\[[^\]]+\]/g,'1'),{})}catch(e){el.innerHTML='<span style="color:#c62828">فرمول نامعتبر است: '+esc(e.message)+'</span>';return}
+ for(const f of sample(l).slice(0,200)){const row=Object.assign({},f.properties||{},{'@طول':featLen(f.geometry),'@مساحت':featArea(f.geometry)});let v=null;try{v=calcExpr(ex,row)}catch(e){}
+  if(v!==null){const shown=ex.replace(/\[([^\]]+)\]/g,(m,k)=>{const n=num(row[k]);return n===null?'؟':fa(n,2)});el.innerHTML='نمونه روی یک عارضه: <b dir="ltr">'+esc(shown)+' = '+fa(v,3)+'</b>';return}}
+ el.innerHTML='<span style="color:#b26a00">روی ۲۰۰ عارضه‌ی اول نتیجه‌ی عددی به دست نیامد؛ ستون‌ها را بررسی کنید.</span>'}
+function calcPreset(p){const A=$('dashCalcA'),B=$('dashCalcB');const set=(op,bt,n)=>{$('dashCalcOp').value=op;$('dashCalcBT').value=bt;if(n!==undefined)$('dashCalcN').value=n;calcBuild()};
+ if(p==='ratio')set('/','col');else if(p==='pct')set('pct','col');else if(p==='diff')set('-','col');else if(p==='sum')set('+','col');else if(p==='mul')set('*','num','1.09');else if(p==='km')set('/','num','1000')}
+function insertExpr(txt){const e=$('dashCardExpr'),s=e.selectionStart??e.value.length,en=e.selectionEnd??s;e.value=e.value.slice(0,s)+txt+e.value.slice(en);const c=s+txt.length;try{e.setSelectionRange(c,c)}catch(_){}e.focus();calcSample()}
+/* شرط‌ها */
+const condLabel=k=>k==='__length'?'طول هندسی':k==='__area'?'مساحت هندسی':k;
+function condText(c){if(c.k==='range'){const n=condLabel(c.f);return c.min!=null&&c.max!=null?`${n} بین ${fa(c.min,3)} تا ${fa(c.max,3)}`:c.min!=null?`${n} ≥ ${fa(c.min,3)}`:`${n} ≤ ${fa(c.max,3)}`}
+ if(c.k==='in')return`${c.f} = ${c.vals.slice(0,3).join('، ')}${c.vals.length>3?' و '+fa(c.vals.length-3,0)+' مورد دیگر':''}`;return`${c.f} شامل «${c.txt}»`}
+function renderConds(){const el=$('dashConds');if(!el)return;el.innerHTML=draftConds.length?draftConds.map((c,i)=>`<span class="chip on">${esc(condText(c))}<button type="button" data-rc="${i}" aria-label="حذف شرط">✕</button></span>`).join(''):'<span class="dash-note" style="margin:0">بدون شرط — همه‌ی عوارض لایه حساب می‌شوند.</span>'}
+function renderCondFields(){const l=layerBy($('dashCardLayer').value),s=$('dashCondField');if(!s)return;
+ if(st._condLayer!==(l&&String(l.id))){st._condLayer=l&&String(l.id);draftConds.length=0}
+ const old=s.value,kd=l?kind(l):'point',list=l?fieldList(l).map(k=>[k,k]):[];if(kd==='line')list.push(['__length','طول هندسی (کیلومتر)']);if(kd==='poly')list.push(['__area','مساحت هندسی (کیلومتر مربع)']);
+ s.innerHTML=list.map(x=>opt(x[0],x[1])).join('');if(list.some(x=>x[0]===old))s.value=old;renderConds();renderCondBody()}
+function distinctVals(l,k,quick){const m=new Map();(quick?sample(l):feats(l)).forEach(f=>{const v=(f.properties||{})[k];const s=(v===undefined||v===null||String(v).trim()==='')?'(خالی)':String(v).trim();m.set(s,(m.get(s)||0)+1)});return[...m.entries()].sort((a,b)=>b[1]-a[1])}
+function renderCondBody(){const l=layerBy($('dashCardLayer').value),k=$('dashCondField').value,b=$('dashCondBody');if(!b)return;if(!l||!k){b.innerHTML='';return}
+ const numeric=k==='__length'||k==='__area'||numFields(l).includes(k);
+ if(numeric){let lo='',hi='';const vals=k==='__length'?null:k==='__area'?null:feats(l).map(f=>num((f.properties||{})[k])).filter(v=>v!==null);if(vals&&vals.length){lo=Math.min(...vals);hi=Math.max(...vals)}
+  b.innerHTML=`<div class="dash-calcrow"><label class="dash-field">از (کمینه)<input id="dashCondMin" type="text" inputmode="decimal" dir="ltr" placeholder="${lo!==''?'کمترین: '+lo:'بدون حد پایین'}"></label><label class="dash-field">تا (بیشینه)<input id="dashCondMax" type="text" inputmode="decimal" dir="ltr" placeholder="${hi!==''?'بیشترین: '+hi:'بدون حد بالا'}"></label></div><div class="dash-note" style="margin:0">یکی از دو مقدار را خالی بگذارید تا فقط حد پایین یا فقط حد بالا اعمال شود.</div>`}
+ else{const dv=distinctVals(l,k);const top=dv.slice(0,60);
+  b.innerHTML=`<div class="dash-note" style="margin:0">یک یا چند مقدار را تیک بزنید (${fa(dv.length,0)} مقدار یکتا${dv.length>60?'، ۶۰ مورد پرتکرار نمایش داده شد':''}):</div><div class="dash-vals">${top.map(([v,n],i)=>`<label class="chip"><input type="checkbox" value="${esc(v)}"><span>${esc(v)} <small>(${fa(n,0)})</small></span></label>`).join('')}</div><label class="dash-field">یا «شامل این متن» (اختیاری)<input id="dashCondTxt" type="text" placeholder="مثلاً: پلی"></label>`}}
+function addCond(){const l=layerBy($('dashCardLayer').value),k=$('dashCondField').value;if(!l||!k)return note('ابتدا لایه و ستون شرط را انتخاب کنید');
+ if($('dashCondMin')||$('dashCondMax')){const mn=num($('dashCondMin').value),mx=num($('dashCondMax').value);if(mn===null&&mx===null)return note('حداقل یکی از دو حد را بنویسید');if(mn!==null&&mx!==null&&mn>mx)return note('حد پایین نباید از حد بالا بزرگ‌تر باشد');draftConds.push({f:k,k:'range',min:mn,max:mx})}
+ else{const vals=[...$('dashCondBody').querySelectorAll('.dash-vals input:checked')].map(i=>i.value),txt=($('dashCondTxt')&&$('dashCondTxt').value.trim())||'';if(!vals.length&&!txt)return note('یک مقدار را تیک بزنید یا متن بنویسید');if(vals.length)draftConds.push({f:k,k:'in',vals});if(txt)draftConds.push({f:k,k:'has',txt})}
+ renderConds();renderCondBody()}
+/* نمونه‌های آماده */
+function sampleSpecs(l){const out=[],kd=kind(l),nf=numFields(l),all=fieldList(l);out.push({t:'تعداد عوارض',op:'count',field:''});
+ if(kd==='line')out.push({t:'مجموع طول (کیلومتر)',op:'sum',field:'__length'});if(kd==='poly')out.push({t:'مساحت کل (کیلومتر مربع)',op:'sum',field:'__area'});
+ if(nf[0]){out.push({t:'میانگین «'+nf[0]+'»',op:'avg',field:nf[0]});out.push({t:'جمع «'+nf[0]+'»',op:'sum',field:nf[0]})}
+ const cat=all.filter(k=>!nf.includes(k)).map(k=>[k,distinctVals(l,k,true)]).filter(x=>x[1].length>=2&&x[1].length<=60)[0];
+ if(cat){out.push({t:'تعداد مقادیر یکتای «'+cat[0]+'»',op:'distinct',field:cat[0]});const [v]=cat[1][0];out.push({t:'تعداد عوارض با «'+cat[0]+' = '+v+'»',op:'count',field:'',conds:[{f:cat[0],k:'in',vals:[v]}]})}
+ return out.slice(0,7)}
+let sampleList=[];
+function renderSamples(){const el=$('dashSamples');if(!el)return;const l=layerBy($('dashCardLayer').value);if(!l||!feats(l).length){el.innerHTML='<span class="dash-note" style="margin:0">ابتدا یک لایه‌ی دارای عارضه انتخاب کنید.</span>';sampleList=[];return}
+ sampleList=sampleSpecs(l);el.innerHTML=sampleList.map((s,i)=>`<button type="button" data-sm="${i}"><span class="si">${esc(cardIcon({op:s.op,field:s.field,expr:'',layerId:l.id}).ic)}</span>${esc(s.t)}</button>`).join('')}
+function pushCard(c){st.cards.push(c);save();refreshMapCard();if(!st.mapCard||st.cards.length===1){st.mapCard=c.id;$('dashMapCard').value=c.id}run()}
+function initBuilder(){
+ $('dashSamples').onclick=e=>{const b=e.target.closest('[data-sm]');if(!b)return;const s=sampleList[+b.dataset.sm],l=layerBy($('dashCardLayer').value);if(!s||!l)return;pushCard({id:'c'+Date.now().toString(36)+Math.floor(Math.random()*99),title:s.t+' — '+l.name,layerId:l.id,layerName:l.name,op:s.op,field:s.field,expr:'',conds:(s.conds||[]).map(x=>({...x}))})};
+ $('dashPresets').onclick=e=>{const b=e.target.closest('[data-p]');if(b)calcPreset(b.dataset.p)};
+ ['dashCalcA','dashCalcOp','dashCalcBT','dashCalcB'].forEach(i=>$(i).onchange=calcBuild);$('dashCalcN').oninput=calcBuild;$('dashCardExpr').oninput=calcSample;
+ $('dashCalcChips').onclick=e=>{const b=e.target.closest('[data-ins]');if(b)insertExpr(b.dataset.ins)};
+ $('dashCondField').onchange=renderCondBody;$('dashCondAdd').onclick=addCond;
+ $('dashConds').onclick=e=>{const b=e.target.closest('[data-rc]');if(b){draftConds.splice(+b.dataset.rc,1);renderConds()}}}
 function addCard(){const l=layerBy($('dashCardLayer').value);if(!l)return note('ابتدا لایه‌ی کارت را انتخاب کنید');const op=$('dashCardOp').value,field=op==='count'?'':$('dashCardField').value,expr=$('dashCardExpr').value.trim();
 if(op!=='count'&&!field)return note('ستون موردنظر را انتخاب کنید');if(field===CALC){if(!expr)return note('فرمول را بنویسید');try{calcExpr(expr.replace(/\[[^\]]+\]/g,'1'),{})}catch(e){return note('فرمول نامعتبر است: '+e.message)}}
-let title=$('dashCardTitle').value.trim();if(!title)title=op==='count'?'تعداد '+l.name:opLabel(op)+' '+(field===CALC?expr:(PSEUDO[field]||field))+' — '+l.name;
-const c={id:'c'+Date.now().toString(36)+Math.floor(Math.random()*99),title,layerId:l.id,layerName:l.name,op,field,expr:field===CALC?expr:''};st.cards.push(c);save();$('dashCardTitle').value='';refreshMapCard();if(!st.mapCard||st.cards.length===1){st.mapCard=c.id;$('dashMapCard').value=c.id}run()}
+let title=$('dashCardTitle').value.trim();if(!title)title=(op==='count'?'تعداد '+l.name:opLabel(op)+' '+(field===CALC?expr:(PSEUDO[field]||field))+' — '+l.name)+(draftConds.length?' (با شرط)':'');
+const c={id:'c'+Date.now().toString(36)+Math.floor(Math.random()*99),title,layerId:l.id,layerName:l.name,op,field,expr:field===CALC?expr:'',conds:draftConds.map(x=>({...x}))};$('dashCardTitle').value='';draftConds.length=0;renderConds();pushCard(c)}
 async function delCard(id){const c=st.cards.find(x=>x.id===id);if(!c)return;if(typeof dlg==='function'&&!await dlg('کارت «'+c.title+'» حذف شود؟'))return;st.cards=st.cards.filter(x=>x.id!==id);save();refreshMapCard();if(res)delete res.cards[id];renderAll()}
 function curVal(c){const r=res&&res.cards[c.id];if(!r||r.missing)return null;return st.sel>=0?(r.zones.has(st.sel)?r.zones.get(st.sel):(c.op==='avg'||c.op==='min'||c.op==='max'?null:0)):r.total}
-function renderCards(){const el=$('dashCards');if(!el)return;if(!st.cards.length){el.innerHTML='<div class="dash-empty">هنوز کارتی نساخته‌اید. از بخش «۲) ساخت کارت» لایه، عملیات و ستون را انتخاب و «افزودن کارت» را بزنید.</div>';return}
-el.innerHTML=st.cards.map((c,i)=>{const r=res&&res.cards[c.id],miss=!cardLayer(c),v=curVal(c);return`<div class="dash-kpi${c.id===st.mapCard?' on':''}" data-id="${esc(c.id)}"><small>${esc(c.title)}</small><strong>${miss?'لایه یافت نشد':(r?fmtVal(v,c):'—')}</strong><em>${esc(unitOf(c))}${r&&!miss&&st.sel>=0?' · ناحیه‌ی انتخابی':''}</em><div class="dash-actions"><button type="button" data-map="${esc(c.id)}">🗺 نمایش روی نقشه</button><button type="button" data-del="${esc(c.id)}">🗑 حذف</button></div></div>`}).join('')}
+const IC_RULES=[[/(قطر|سایز|size|diam|\bdn\b)/i,'⭕','b'],[/(طول|length|\blen\b)/i,'📏','g'],[/(مساحت|area)/i,'📐','p'],[/(فشار|press)/i,'🧭','o'],[/(سال|تاریخ|date|year)/i,'📅','p'],[/(قیمت|هزینه|cost|price|ریال|تومان)/i,'💰','g'],[/(وزن|weight)/i,'⚖️','o'],[/(ارتفاع|height|elev)/i,'⛰️','g'],[/(جمعیت|pop)/i,'👥','b'],[/(مشترک|customer|subs)/i,'👤','b'],[/(شیر|valve)/i,'🚰','o'],[/(وضعیت|status|state)/i,'🚦','r'],[/(جنس|mat)/i,'🧱','o'],[/(نوع|type|kind)/i,'🧩','p'],[/(نام|name)/i,'🏷️','b']];
+function cardIcon(c){let ic='🔢',tone='b';const f=c.field===CALC?'':(c.field||'');
+ if(c.field==='__length'){ic='📏';tone='g'}else if(c.field==='__area'){ic='📐';tone='p'}else if(c.field===CALC){ic='ƒ';tone='o'}
+ else if(c.op==='count'){const l=c.layerId!==undefined?layerBy(c.layerId):null,kd=l?kind(l):'point';ic=kd==='line'?'🛣️':kd==='poly'?'⬛':'📍'}
+ else{const r=IC_RULES.find(x=>x[0].test(f));if(r){ic=r[1];tone=r[2]}else if(c.op==='distinct'){ic='🔣';tone='p'}else if(c.op==='countv'){ic='✅';tone='g'}}
+ const badge={sum:'Σ',avg:'x̄',min:'↓',max:'↑',count:'#',distinct:'◇',countv:'✓'}[c.op]||'';return{ic,tone,badge}}
+function renderCards(){const el=$('dashCards');if(!el)return;if(!st.cards.length){el.innerHTML='<div class="dash-empty">هنوز کارتی نساخته‌اید. از «نمونه‌های آماده» در بخش ۲ شروع کنید یا لایه، عملیات و ستون را انتخاب و «افزودن کارت» را بزنید.</div>';return}
+ el.innerHTML=st.cards.map((c,i)=>{const r=res&&res.cards[c.id],miss=!cardLayer(c),v=curVal(c),ci=cardIcon(c),addv=c.op==='count'||c.op==='countv'||c.op==='sum';
+  const share=r&&!miss&&st.sel>=0&&addv&&r.total&&v!==null?`<span class="chip">${fa(v/r.total*100,1)}٪ از کل</span>`:'';
+  const conds=(c.conds||[]).slice(0,2).map(x=>`<span class="chip cond" title="${esc(condText(x))}">🔎 ${esc(condText(x))}</span>`).join('')+((c.conds||[]).length>2?`<span class="chip cond">+${fa(c.conds.length-2,0)} شرط</span>`:'');
+  return`<div class="dash-kpi tone-${ci.tone}${c.id===st.mapCard?' on':''}" data-id="${esc(c.id)}"><div class="kpi-top"><span class="kpi-ic">${esc(ci.ic)}${ci.badge?`<b>${esc(ci.badge)}</b>`:''}</span><small>${esc(c.title)}</small></div><strong>${miss?'لایه یافت نشد':(r?fmtVal(v,c):'—')}${!miss&&r&&unitOf(c)?`<span class="u">${esc(unitOf(c))}</span>`:''}</strong><div class="kpi-meta"><span class="chip">${esc(opLabel(c.op))}</span>${share}${st.sel>=0&&r&&!miss?'<span class="chip on">ناحیه‌ی انتخابی</span>':''}${conds}</div><div class="dash-actions"><button type="button" data-map="${esc(c.id)}">🗺 نمایش روی نقشه</button><button type="button" data-del="${esc(c.id)}">🗑 حذف</button></div></div>`}).join('')}
 /* ----- اجرا ----- */
 function zoneItems(){const l=mapLayer();if(!l){try{return GILAN.features.map(f=>({label:f.properties.name,geometry:f.geometry,props:{}}))}catch(e){return[]}}
 const f=st.zoneName;return feats(l).filter(x=>/Polygon/.test(x.geometry.type)).map((x,i)=>({label:String((x.properties||{})[f]??('ناحیه '+(i+1))),geometry:x.geometry,props:x.properties||{}}))}
@@ -8081,13 +8271,13 @@ function zonePopup(z){const mc=mapCardObj(),mr=mc&&res?res.cards[mc.id]:null;let
   if(additive&&r.total)sub.push(`سهم از کل: <b>${fa(v/r.total*100,1)}٪</b>`);
   if(mean>0)sub.push(`${fa(v/mean,2)} برابر میانگین نواحی`);
   return`<div class="dp-r"><div class="dp-t"><span>${esc(c.title)}</span></div><div class="dp-v">${fmtVal(v,c)}<small>${esc(unitOf(c))}</small></div><div class="dp-b"><i style="width:${Math.min(100,pct).toFixed(1)}%"></i></div><div class="dp-s">${sub.join(' · ')}</div></div>`}).join('');
- return`<div dir="rtl" class="dp"><div class="dp-h"><b>${esc(z.label)}</b>${rank}</div><div class="dp-body">${rows||'<div class="dp-r">کارتی نیست؛ ابتدا کارت بسازید و «اجرا» را بزنید.</div>'}</div><div class="dp-f"><button type="button" data-dz="${z.idx}">🔎 Drill-down: ریز عوارض</button><button type="button" class="g" data-dzoom="${z.idx}">بزرگ‌نمایی</button></div></div>`}
-function outsidePopup(ll){return`<div dir="rtl" class="dp"><div class="dp-h"><b>خارج از نواحی</b></div><div class="dp-body"><div class="dp-r"><div class="dp-s">مختصات: <span dir="ltr">${ll.lat.toFixed(5)}, ${ll.lng.toFixed(5)}</span><br>این نقطه داخل مرز هیچ ناحیه‌ای نیست.</div></div></div></div>`}
+ return`<div dir="rtl" class="dp"><div class="dp-h"><b>${esc(z.label)}</b>${rank}<button type="button" class="dp-x" data-dpx aria-label="بستن">✕</button></div><div class="dp-body">${rows||'<div class="dp-r">کارتی نیست؛ ابتدا کارت بسازید و «اجرا» را بزنید.</div>'}</div><div class="dp-f"><button type="button" data-dz="${z.idx}">🔎 Drill-down: ریز عوارض</button><button type="button" class="g" data-dzoom="${z.idx}">بزرگ‌نمایی</button></div></div>`}
+function outsidePopup(ll){return`<div dir="rtl" class="dp"><div class="dp-h"><b>خارج از نواحی</b><button type="button" class="dp-x" data-dpx aria-label="بستن">✕</button></div><div class="dp-body"><div class="dp-r"><div class="dp-s">مختصات: <span dir="ltr">${ll.lat.toFixed(5)}, ${ll.lng.toFixed(5)}</span><br>این نقطه داخل مرز هیچ ناحیه‌ای نیست.</div></div></div></div>`}
 const mapCardObj=()=>st.cards.find(c=>c.id===st.mapCard)||st.cards[0]||null;
-function ensureMap(){const el=$('dashMap');if(!el||typeof L==='undefined')return false;if(!miniMap){miniMap=L.map(el,{zoomControl:true,preferCanvas:true}).setView([37.3,49.4],8);
- miniMap.on('click',e=>{if(!zones.length)return;const idx=zoneAt(zones,[e.latlng.lng,e.latlng.lat]);L.popup({maxWidth:300,className:'dash-wrap',autoPanPadding:[16,16]}).setLatLng(e.latlng).setContent(idx<0?outsidePopup(e.latlng):zonePopup(zones[idx])).openOn(miniMap)});
- miniMap.on('popupopen',e=>{const root=e.popup.getElement();if(!root)return;root.querySelectorAll('[data-dz]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dz;miniMap.closePopup();selectZone(i,true);const f=$('dashFeat'),bar=$('dashDrillBar');if(bar&&bar.scrollIntoView)bar.scrollIntoView({behavior:'smooth',block:'start'})});root.querySelectorAll('[data-dzoom]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dzoom;miniMap.closePopup();try{miniMap.fitBounds(L.geoJSON({type:'Feature',properties:{},geometry:zones[i].g}).getBounds(),{padding:[18,18]})}catch(_){}})})}
-try{const active=(typeof baseList!=='undefined'?baseList:[]).find(x=>!x.overlay&&typeof baseL!=='undefined'&&baseL[x.id]&&map.hasLayer(baseL[x.id]));if(active&&active.id!==miniBaseId){if(miniBase)miniMap.removeLayer(miniBase);miniBase=L.tileLayer(active.url,{minZoom:active.minZoom||0,maxZoom:active.maxZoom||19,tms:!!active.tms,subdomains:'abc',attribution:active.attr||''}).addTo(miniMap);miniBaseId=active.id}}catch(e){}return true}
+function ensureMap(){const el=$('dashMap');if(!el||typeof L==='undefined')return false;if(!miniMap){miniMap=L.map(el,{zoomControl:true,maxZoom:22,preferCanvas:true}).setView([37.3,49.4],8);
+ miniMap.on('click',e=>{if(!zones.length)return;const idx=zoneAt(zones,[e.latlng.lng,e.latlng.lat]);L.popup({maxWidth:300,className:'dash-wrap',autoPanPadding:[16,16],closeButton:false}).setLatLng(e.latlng).setContent(idx<0?outsidePopup(e.latlng):zonePopup(zones[idx])).openOn(miniMap)});
+ miniMap.on('popupopen',e=>{const root=e.popup.getElement();if(!root)return;root.querySelectorAll('[data-dpx]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();miniMap.closePopup()});root.querySelectorAll('[data-dz]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dz;miniMap.closePopup();selectZone(i,true);const f=$('dashFeat'),bar=$('dashDrillBar');if(bar&&bar.scrollIntoView)bar.scrollIntoView({behavior:'smooth',block:'start'})});root.querySelectorAll('[data-dzoom]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dzoom;miniMap.closePopup();try{miniMap.fitBounds(L.geoJSON({type:'Feature',properties:{},geometry:zones[i].g}).getBounds(),{padding:[18,18]})}catch(_){}})})}
+try{const active=(typeof baseList!=='undefined'?baseList:[]).find(x=>!x.overlay&&typeof baseL!=='undefined'&&baseL[x.id]&&map.hasLayer(baseL[x.id]));if(active&&active.id!==miniBaseId){if(miniBase)miniMap.removeLayer(miniBase);miniBase=L.tileLayer(active.url,{minZoom:active.minZoom||0,maxZoom:Math.max(22,active.maxZoom||19),maxNativeZoom:active.maxZoom||19,tms:!!active.tms,subdomains:'abc',attribution:active.attr||''}).addTo(miniMap);miniBaseId=active.id}}catch(e){}return true}
 function renderMap(keepView){if(!ensureMap())return;miniLayers.forEach(x=>{try{miniMap.removeLayer(x)}catch(e){}});miniLayers=[];
 const mc=st.cards.find(c=>c.id===st.mapCard),r=mc&&res?res.cards[mc.id]:null;if(!zones.length){try{zones=buildZones(zoneItems())}catch(e){}}
 const vals=z=>r&&!r.missing&&r.zones.has(z.idx)?r.zones.get(z.idx):null;const arr=zones.map(vals).filter(v=>v!==null&&Number.isFinite(v));const max=Math.max(0,...arr),min=arr.length?Math.min(...arr):0;
@@ -8104,7 +8294,7 @@ const lg=$('dashLegend');if(lg)lg.innerHTML=mc&&r&&!r.missing?`<span>${fmtVal(mi
 const zc=new Map();
 function assignZ(l){const fl=feats(l),ix=new Int32Array(fl.length);let li=null;if(st.join==='field'){li=new Map();zones.forEach(z=>{const k=norm(z.label);if(!li.has(k))li.set(k,z.idx)})}
  fl.forEach((f,i)=>{let z=-1;try{if(st.join==='field'){const k=norm((f.properties||{})[st.joinField]);z=li.has(k)?li.get(k):-1}else z=zoneAt(zones,repPoint(f.geometry))}catch(e){}ix[i]=z});return{fl,ix}}
-function zoneFeats(card,idx){const l=cardLayer(card);if(!l)return[];const key=[card.id,res&&res.at||0,st.join,st.joinField,st.mapSrc,st.zoneName,feats(l).length].join('|');let a=zc.get(key);if(!a){a=assignZ(l);zc.clear();zc.set(key,a)}return a.fl.filter((f,i)=>a.ix[i]===idx)}
+function zoneFeats(card,idx){const l=cardLayer(card);if(!l)return[];const key=[card.id,res&&res.at||0,st.join,st.joinField,st.mapSrc,st.zoneName,feats(l).length].join('|');let a=zc.get(key);if(!a){a=assignZ(l);zc.clear();zc.set(key,a)}return a.fl.filter((f,i)=>a.ix[i]===idx&&condPass(f,card))}
 const catKey=f=>{const raw=(f.properties||{})[st.dfield];return raw===undefined||raw===null||String(raw).trim()===''?'بدون مقدار':String(raw)};
 const inCat=f=>st.cat==null||catKey(f)===st.cat;
 function autoDField(card){const l=cardLayer(card);if(!l)return'';const fs=fieldList(l);let best='',bs=1e9;fs.forEach(k=>{const set=new Set();sample(l).forEach(f=>{const v=(f.properties||{})[k];if(v!==undefined&&v!==null&&String(v).trim()!=='')set.add(String(v))});const n=set.size;if(n>=2&&n<=60&&n<bs){bs=n;best=k}});return best||fs[0]||''}
@@ -8112,24 +8302,26 @@ function groupRows(card,fl){const m=new Map();fl.forEach(f=>{const key=catKey(f)
 function rowsFor(){const mc=mapCardObj();if(!mc||!res)return[];const r=res.cards[mc.id];if(!r||r.missing)return[];
  if(st.sel>=0&&zones[st.sel]){if(!st.dfield)st.dfield=autoDField(mc);return groupRows(mc,zoneFeats(mc,st.sel)).filter(x=>x.value!==null&&Number.isFinite(x.value)&&x.value>0).sort((a,b)=>b.value-a.value).slice(0,12)}
  return zones.map(z=>({idx:z.idx,label:z.label,value:r.zones.has(z.idx)?r.zones.get(z.idx):0})).filter(x=>x.value!==null&&Number.isFinite(x.value)&&x.value>0).sort((a,b)=>b.value-a.value).slice(0,12)}
-function drawChart(cv,type,rows){if(!cv)return;const w=Math.max(280,cv.clientWidth||300),h=Math.max(200,cv.clientHeight||240),ratio=Math.min(2,window.devicePixelRatio||1);cv.width=w*ratio;cv.height=h*ratio;const c=cv.getContext('2d');c.setTransform(ratio,0,0,ratio,0,0);c.fillStyle=getComputedStyle(D.documentElement).getPropertyValue('--sf').trim()||'#fff';c.fillRect(0,0,w,h);const txt=getComputedStyle(D.documentElement).getPropertyValue('--fg').trim()||'#334155';c.font='11px Tahoma,sans-serif';c.textBaseline='middle';
+function drawChart(cv,type,rows,unit){if(!cv)return;const w=Math.max(280,cv.clientWidth||300),h=Math.max(200,cv.clientHeight||240),ratio=Math.min(2,window.devicePixelRatio||1);cv.width=w*ratio;cv.height=h*ratio;const c=cv.getContext('2d');c.setTransform(ratio,0,0,ratio,0,0);c.fillStyle=getComputedStyle(D.documentElement).getPropertyValue('--sf').trim()||'#fff';c.fillRect(0,0,w,h);const txt=getComputedStyle(D.documentElement).getPropertyValue('--fg').trim()||'#334155';c.font='11px Tahoma,sans-serif';c.textBaseline='middle';
  const hits=[];cv._hits=hits;cv._rows=rows;const dim=r=>st.sel>=0&&st.cat!=null&&r.label!==st.cat;
+ if(unit){c.fillStyle='#64748b';c.textAlign='left';c.fillText(unit,8,10)}
  if(!rows.length){c.fillStyle=txt;c.textAlign='center';c.fillText(st.sel>=0?'برای این ناحیه داده‌ای نیست':'داده‌ای برای نمودار نیست — «اجرا» را بزنید',w/2,h/2);return}
  const sum=rows.reduce((a,r)=>a+r.value,0),max=Math.max(...rows.map(r=>r.value));
  if(type==='pie'){const cx=w*.32,cy=h/2,Rr=Math.min(w*.28,h*.42);let a=-Math.PI/2;rows.forEach((r,i)=>{const da=sum?r.value/sum*Math.PI*2:0;c.globalAlpha=dim(r)?.3:1;c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,Rr,a,a+da);c.closePath();c.fillStyle=colors[i%colors.length];c.fill();c.globalAlpha=1;hits.push({t:'a',cx,cy,r:Rr,a0:a,a1:a+da,i});a+=da});
   rows.slice(0,8).forEach((r,i)=>{const y=18+i*Math.min(24,(h-30)/8);c.globalAlpha=dim(r)?.35:1;c.fillStyle=colors[i%colors.length];c.fillRect(w*.62,y-5,10,10);c.fillStyle=txt;c.textAlign='left';c.fillText(r.label.slice(0,12)+' '+(sum?(r.value/sum*100).toFixed(1):0)+'٪',w*.62+15,y);c.globalAlpha=1;hits.push({t:'r',x:w*.6,y:y-10,w:w*.4,h:20,i})});return}
- const left=8,top=14,bottom=64,gh=h-top-bottom,step=(w-left-8)/rows.length;c.strokeStyle='#cfd8dc';for(let j=0;j<4;j++){const y=top+gh*j/3;c.beginPath();c.moveTo(left,y);c.lineTo(w-8,y);c.stroke()}
+ const left=8,top=28,bottom=64,gh=h-top-bottom,step=(w-left-8)/rows.length;c.strokeStyle='#cfd8dc';for(let j=0;j<4;j++){const y=top+gh*j/3;c.beginPath();c.moveTo(left,y);c.lineTo(w-8,y);c.stroke()}
  rows.forEach((r,i)=>{const bh=gh*r.value/max,x=left+i*step+step*.15,bw=Math.max(4,step*.7);c.globalAlpha=dim(r)?.3:1;c.fillStyle=colors[i%colors.length];c.fillRect(x,top+gh-bh,bw,bh);c.fillStyle=txt;c.textAlign='center';c.fillText(fa(r.value,0),x+bw/2,top+gh-bh-8);c.save();c.translate(x+bw/2,h-bottom+8);c.rotate(-.7);c.textAlign='right';c.fillText(r.label.slice(0,14),0,0);c.restore();c.globalAlpha=1;hits.push({t:'r',x:left+i*step,y:0,w:step,h:h,i})})}
 function chartPick(cv,e){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let hit=-1;for(const hh of cv._hits||[]){if(hh.t==='r'&&x>=hh.x&&x<=hh.x+hh.w&&y>=hh.y&&y<=hh.y+hh.h){hit=hh.i;break}
   if(hh.t==='a'){const dx=x-hh.cx,dy=y-hh.cy,rr=Math.hypot(dx,dy);let a=Math.atan2(dy,dx);if(a<-Math.PI/2)a+=Math.PI*2;if(rr<=hh.r&&a>=hh.a0&&a<=hh.a1){hit=hh.i;break}}}
  const row=hit>=0&&cv._rows?cv._rows[hit]:null;if(!row)return;
  if(st.sel<0&&row.idx!==undefined)selectZone(row.idx,true);else if(st.sel>=0)selectCat(st.cat===row.key?null:row.key)}
-function renderCharts(){const rows=rowsFor();drawChart($('dashBar'),'bar',rows);drawChart($('dashPie'),'pie',rows);renderDrill()}
+function valueType(mc){if(!mc)return'';const f=mc.field===CALC?'ƒ '+mc.expr:(PSEUDO[mc.field]||mc.field||''),u=unitOf(mc);return opLabel(mc.op)+(f?' «'+f+'»':'')+(u?' — واحد: '+u:'')+((mc.conds||[]).length?' — شرط: '+mc.conds.map(condText).join('، '):'')}
+function renderCharts(){const rows=rowsFor(),mc=mapCardObj(),u=mc?(unitOf(mc)||'عدد'):'';drawChart($('dashBar'),'bar',rows,mc?'مقدار: '+(opLabel(mc.op))+' ('+u+')':'');drawChart($('dashPie'),'pie',rows,mc?'سهم از '+(opLabel(mc.op))+' ('+u+')':'');renderDrill()}
 let listFeats=[];
-function featPopup(f,mc){const p=f.properties||{},keys=Object.keys(p).slice(0,10),v=mc?featValue(f,mc):null;return`<div dir="rtl" class="dp"><div class="dp-h"><b>${esc(String(p[keys[0]]??'عارضه'))}</b></div><div class="dp-body"><table class="dp-t2">${keys.map(k=>`<tr><td>${esc(k)}</td><td>${esc(String(p[k]??''))}</td></tr>`).join('')}</table>${mc&&v!==null&&Number.isFinite(Number(v))?`<div class="dp-s">${esc(mc.title)}: <b>${fmtVal(Number(v),mc)}</b> ${esc(unitOf(mc))}</div>`:''}</div></div>`}
+function featPopup(f,mc){const p=f.properties||{},keys=Object.keys(p).slice(0,10),v=mc?featValue(f,mc):null;return`<div dir="rtl" class="dp"><div class="dp-h"><b>${esc(String(p[keys[0]]??'عارضه'))}</b><button type="button" class="dp-x" data-dpx aria-label="بستن">✕</button></div><div class="dp-body"><table class="dp-t2">${keys.map(k=>`<tr><td>${esc(k)}</td><td>${esc(String(p[k]??''))}</td></tr>`).join('')}</table>${mc&&v!==null&&Number.isFinite(Number(v))?`<div class="dp-s">${esc(mc.title)}: <b>${fmtVal(Number(v),mc)}</b> ${esc(unitOf(mc))}</div>`:''}</div></div>`}
 function drawDrillFeats(mc){if(st.sel<0||!mc||!miniMap)return;const fl=zoneFeats(mc,st.sel);if(!fl.length)return;if(!st.dfield)st.dfield=autoDField(mc);
  const sel=[],oth=[];fl.slice(0,4000).forEach(f=>(inCat(f)?sel:oth).push(f));
- const mk=(arr,hi)=>{if(!arr.length)return;const col=hi?'#d32f2f':'#546e7a';const g=L.geoJSON({type:'FeatureCollection',features:arr},{style:()=>({color:col,weight:hi?3.5:2,opacity:hi?.95:.45,fillColor:col,fillOpacity:hi?.3:.08,bubblingMouseEvents:false}),pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:hi?6:4,color:'#fff',weight:1,fillColor:col,fillOpacity:hi?.95:.5,bubblingMouseEvents:false}),onEachFeature:(f,l)=>{l.bindPopup(()=>featPopup(f,mc),{maxWidth:300,className:'dash-wrap'})}});g.addTo(miniMap);miniLayers.push(g)};
+ const mk=(arr,hi)=>{if(!arr.length)return;const col=hi?'#d32f2f':'#546e7a';const g=L.geoJSON({type:'FeatureCollection',features:arr},{style:()=>({color:col,weight:hi?3.5:2,opacity:hi?.95:.45,fillColor:col,fillOpacity:hi?.3:.08,bubblingMouseEvents:false}),pointToLayer:(f,ll)=>L.circleMarker(ll,{radius:hi?6:4,color:'#fff',weight:1,fillColor:col,fillOpacity:hi?.95:.5,bubblingMouseEvents:false}),onEachFeature:(f,l)=>{l.bindPopup(()=>featPopup(f,mc),{maxWidth:300,className:'dash-wrap',closeButton:false})}});g.addTo(miniMap);miniLayers.push(g)};
  mk(oth,false);mk(sel,true);
  if(st.cat!=null&&sel.length){try{const b=L.geoJSON({type:'FeatureCollection',features:sel}).getBounds();if(b.isValid())miniMap.fitBounds(b,{padding:[24,24],maxZoom:17})}catch(e){}}}
 function renderDrill(){const bar=$('dashDrillBar'),info=$('dashDrillInfo'),box=$('dashFeat');if(!bar)return;const mc=mapCardObj(),lay=mc?cardLayer(mc):null;
@@ -8138,7 +8330,7 @@ function renderDrill(){const bar=$('dashDrillBar'),info=$('dashDrillInfo'),box=$
  if(z&&mc&&!fields.includes(st.dfield))st.dfield=autoDField(mc);
  bar.style.display=z&&mc?'':'none';if(z&&mc){const s=$('dashDrillField');s.innerHTML=fields.map(k=>opt(k,k,k===st.dfield)).join('')}
  const T=(id,s)=>{const e=$(id);if(e)e.textContent=s};
- T('dashBarT',z?`ریز «${st.dfield}» در ${z.label}`:'رتبه‌بندی نواحی');T('dashPieT',z?`سهم هر «${st.dfield}»`:'سهم هر ناحیه');
+ const vt=valueType(mc);T('dashBarT',(mc?mc.title+' — ':'')+(z?`ریز «${st.dfield}» در ${z.label}`:'رتبه‌بندی نواحی'));T('dashPieT',(mc?mc.title+' — ':'')+(z?`سهم هر «${st.dfield}»`:'سهم هر ناحیه'));T('dashBarS','نوع مقدار: '+vt);T('dashPieS','نوع مقدار: '+vt);
  if(info)info.innerHTML=lvl===0?'<b>سطح ۱ — نواحی.</b> روی ناحیه‌ی نقشه، میله یا قطعه‌ی نمودار بزنید تا وارد ناحیه شوید.':lvl===1?`<b>سطح ۲ — ${esc(z.label)}.</b> نمودارها عوارض این ناحیه را به تفکیک «${esc(st.dfield)}» نشان می‌دهند؛ یک میله/قطعه را بزنید تا فهرست و محل عوارض آن دسته روی نقشه پررنگ شود. (در ریز عوارض، طول کامل هر خط بدون برش مرز ناحیه محاسبه می‌شود.)`:`<b>سطح ۳ — ${esc(st.cat)}.</b> عوارض این دسته روی نقشه قرمز شد؛ دوباره همان میله را بزنید یا از مسیر بالای نقشه برگردید.`;
  if(!z||!mc){box.innerHTML='';listFeats=[];return}
  const all=zoneFeats(mc,st.sel),fl=all.filter(inCat);listFeats=fl.slice(0,60);
@@ -8159,8 +8351,8 @@ function exportPng(id,name){const cv=$(id);if(!cv||!res)return note('ابتدا 
 function open(){refreshLayers();renderCards();renderCrumb();openSheet('sDashboard','sMore');setTimeout(()=>{if(ensureMap()){miniMap.invalidateSize();renderMap()}renderCharts();renderTable()},180)}
 function close(){openSheet('sDashboard');if(typeof NAVP!=='undefined'&&NAVP.sDashboard==='sMore')openSheet('sMore')}
 function init(){if(!D||!$('sDashboard'))return;load();
-$('dashExit').onclick=close;$('dashRun').onclick=run;$('dashCardAdd').onclick=addCard;
-$('dashCardLayer').onchange=refreshCardFields;$('dashCardOp').onchange=refreshCardFields;$('dashCardField').onchange=()=>{$('dashExprWrap').style.display=$('dashCardField').value===CALC?'':'none'};
+$('dashExit').onclick=close;$('dashRun').onclick=run;$('dashCardAdd').onclick=addCard;initBuilder();
+$('dashCardLayer').onchange=refreshCardFields;$('dashCardOp').onchange=refreshCardFields;$('dashCardField').onchange=()=>{const isC=$('dashCardField').value===CALC;$('dashExprWrap').style.display=isC?'':'none';if(isC)fillCalc()};
 $('dashMapSrc').onchange=()=>{st.mapSrc=$('dashMapSrc').value;st.sel=-1;refreshZoneField();zones=buildZones(zoneItems());res=null;renderAll()};
 $('dashZoneName').onchange=()=>{st.zoneName=$('dashZoneName').value;st.sel=-1;zones=buildZones(zoneItems());res=null;renderAll()};
 $('dashJoin').onchange=()=>{st.join=$('dashJoin').value;refreshJoinField();res=null;renderAll()};
@@ -8171,7 +8363,7 @@ $('dashCards').onclick=e=>{const m=e.target.closest('[data-map]'),d=e.target.clo
 $('dashCrumb').onclick=e=>{if(e.target.id==='dashAll')selectZone(-1,true);else if(e.target.id==='dashZoneBtn')selectCat(null)};
 $('dashDrillField').onchange=()=>{st.dfield=$('dashDrillField').value;st.cat=null;renderCrumb();renderMap(true);renderCharts()};
 ['dashBar','dashPie'].forEach(id=>{const cv=$(id);if(cv){cv.style.cursor='pointer';cv.addEventListener('click',e=>chartPick(cv,e))}});
-$('dashFeat').onclick=e=>{const b=e.target.closest('[data-fi]');if(!b)return;const f=listFeats[+b.dataset.fi];if(!f||!miniMap)return;const c=repPoint(f.geometry);if(!c)return;miniMap.setView([c[1],c[0]],Math.max(miniMap.getZoom(),14));L.popup({maxWidth:300,className:'dash-wrap'}).setLatLng([c[1],c[0]]).setContent(featPopup(f,mapCardObj())).openOn(miniMap);const m=$('dashMap');if(m&&m.scrollIntoView)m.scrollIntoView({behavior:'smooth',block:'center'})};
+$('dashFeat').onclick=e=>{const b=e.target.closest('[data-fi]');if(!b)return;const f=listFeats[+b.dataset.fi];if(!f||!miniMap)return;const c=repPoint(f.geometry);if(!c)return;miniMap.setView([c[1],c[0]],Math.max(miniMap.getZoom(),14));L.popup({maxWidth:300,className:'dash-wrap',closeButton:false}).setLatLng([c[1],c[0]]).setContent(featPopup(f,mapCardObj())).openOn(miniMap);const m=$('dashMap');if(m&&m.scrollIntoView)m.scrollIntoView({behavior:'smooth',block:'center'})};
 $('dashTable').onclick=e=>{const tr=e.target.closest('tr[data-z]');if(tr)selectZone(+tr.dataset.z,true)};
 $('dashCsv').onclick=exportCsv;$('dashGeo').onclick=exportGeo;$('dashPngBar').onclick=()=>exportPng('dashBar','geonegar-dashboard-bar.png');$('dashPngPie').onclick=()=>exportPng('dashPie','geonegar-dashboard-pie.png');
 window.addEventListener('resize',()=>{if($('sDashboard').classList.contains('show')){renderCharts();if(miniMap)miniMap.invalidateSize()}});
