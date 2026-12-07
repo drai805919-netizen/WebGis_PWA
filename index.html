@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#087fbd">
 <script>try{var __t=JSON.parse(localStorage.getItem("webgis_settings")||"{}").theme,__h=new Date().getHours();document.documentElement.dataset.theme=(__t==="dark"||(__t==="auto"&&(__h<6||__h>=18)))?"dark":"light"}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.82">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.82">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.82">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.83">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.83">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.83">
 <link rel="stylesheet" href="lib/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'">
 <style>
 :root{--bg:#f4f6f3;--fg:#17261f;--pri:#1f6f5c;--pri2:#e8f1ee;--bd:#cfd9d3}
@@ -243,6 +243,8 @@ html[data-theme=dark] .gh i{background:#5a606b}
 #emHd b{font-size:16px}#emHd span{font-size:12px;opacity:.9;word-break:break-word}
 #emBd{padding:14px 18px;overflow:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
 .emF{display:flex;flex-direction:column;gap:4px;min-width:0}
+.emK{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.emDel{border:0;background:transparent;color:#c0392b;font:inherit;font-size:11px;padding:2px 4px;border-radius:8px;cursor:pointer;white-space:nowrap}.emDel:active{background:rgba(192,57,43,.12)}
 .emF span,.emT{font-size:12px;font-weight:700;color:var(--pri,#1f6f5c)}
 #emBd input,#emBd textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--bd,#cfd9d3);border-radius:10px;background:var(--sf,#fff);color:inherit;font:inherit;font-size:15px;direction:rtl}
 #emBd input:focus,#emBd textarea:focus{outline:2px solid var(--pri,#209678);outline-offset:0;border-color:transparent}
@@ -706,9 +708,9 @@ return new Promise(function(r){res=r})}})();
 <div id="gnGate" role="dialog" aria-modal="true" aria-label="ورود به ژئونگار"><div id="gnCard"></div></div>
 <div id="startupSplash" role="status" aria-label="در حال آماده‌سازی ژئونگار">
  <div id="startupBrand">ژئونگار</div>
- <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=1.05.82" alt="نشان ژئونگار"></div>
+ <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=1.05.83" alt="نشان ژئونگار"></div>
  <div id="startupCaption">سامانه اطلاعات مکانی</div>
- <div id="startupVer">نسخه ۱.۰۵.۸۲</div>
+ <div id="startupVer">نسخه ۱.۰۵.۸۳</div>
 </div>
 
 <div id="map"></div><div id="cross"></div><div id="mkCenterPin" aria-hidden="true"><span></span></div>
@@ -2577,18 +2579,24 @@ function editModal(L_,f){
  const keys=Object.keys(p).filter(k=>!isImg(p[k])&&!UKEYS.includes(k)&&(p[k]===null||typeof p[k]!=='object'));
  keys.forEach(k=>{
   const r=document.createElement('label');r.className='emF';
-  r.innerHTML='<span>'+esc(k)+'</span>';
+  r.innerHTML='<span class="emK"><span>'+esc(k)+'</span><button type="button" class="emDel" title="حذف این ستون از لایه" aria-label="حذف ستون '+esc(k)+'">🗑 حذف ستون</button></span>';
   const v=p[k]==null?'':String(p[k]);
   const i=document.createElement(v.length>60||v.indexOf('\n')>=0?'textarea':'input');
   if(i.tagName==='INPUT')i.type='text';else i.rows=3;
-  i.value=v;r.appendChild(i);bd.appendChild(r);inputs.push([k,i])});
+  i.value=v;r.appendChild(i);bd.appendChild(r);const ent=[k,i];inputs.push(ent);
+  r.querySelector('.emDel').onclick=async e=>{e.preventDefault();e.stopPropagation();
+   const fs_=(L_.geo&&L_.geo.features)||[f],n=fs_.filter(x=>x.properties&&Object.prototype.hasOwnProperty.call(x.properties,k)).length;
+   bg._busy=1;let yes=false;try{yes=await dlg('ستون «'+k+'» از همه‌ی عوارض لایه‌ی «'+L_.name+'» ('+n+' عارضه) حذف شود؟\nاین کار قابل بازگشت نیست.')}finally{setTimeout(()=>{bg._busy=0},50)}
+   if(!yes)return;
+   fs_.forEach(x=>{if(x.properties)delete x.properties[k]});delete p[k];L_._ok=true;
+   const ix=inputs.indexOf(ent);if(ix>=0)inputs.splice(ix,1);r.remove();rebuild(L_);toast('ستون «'+k+'» حذف شد')}});
  if(!keys.length){const e=document.createElement('div');e.className='emE';e.textContent='این عارضه هنوز مشخصاتی ندارد. می‌توانید ستون جدید اضافه کنید.';bd.appendChild(e)}
  const nw=document.createElement('div');nw.className='emN';nw.innerHTML='<div class="emT">افزودن ستون جدید (اختیاری)</div>';
  const nk=document.createElement('input'),nv=document.createElement('input');nk.placeholder='نام ستون';nv.placeholder='مقدار';
  nw.appendChild(nk);nw.appendChild(nv);bd.appendChild(nw);
  const ft=document.createElement('div');ft.id='emFt';bx.appendChild(ft);
  const close=()=>{bg.remove();document.removeEventListener('keydown',onKey)};
- const onKey=e=>{if(e.key==='Escape'&&!document.getElementById('dlgBg')?.classList.contains('show'))close()};
+ const onKey=e=>{if(e.key==='Escape'&&!bg._busy&&!document.getElementById('dlgBg')?.classList.contains('show'))close()};
  const ok=document.createElement('button');ok.type='button';ok.className='emOk';ok.textContent='ذخیره';
  const no=document.createElement('button');no.type='button';no.className='emNo';no.textContent='لغو';
  ft.appendChild(ok);ft.appendChild(no);
@@ -6286,7 +6294,7 @@ function uiBuild(){
  ['bR','bE','bNet','bS','bB','bT','bReport','bSet','bGd'].forEach(id=>{const b=$(id);if(b){b.classList.add('tile');grid.appendChild(b)}});
  ['bL','bMk','bI','bPx'].forEach(id=>bar.appendChild($(id)));
  bar.appendChild($('bMore'))}
-const APP_VER='1.05.82'; try{localStorage.removeItem('webgis_geo')}catch(e){} /* major.minor.counter — the last number grows by 1 with every change */
+const APP_VER='1.05.83'; try{localStorage.removeItem('webgis_geo')}catch(e){} /* major.minor.counter — the last number grows by 1 with every change */
 $('verLbl').textContent='ژئونگار — نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);{const sv=document.getElementById('startupVer');if(sv)sv.textContent='نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
 $('bMore').onclick=()=>openSheet('sMore');
 $('bFx').onclick=()=>openSheet('sFix');$('bReport').onclick=()=>openSheet('sReport');$('bPx').onclick=()=>openSheet('sPrx');$('bSet').onclick=()=>openSheet('sSet');$('bGd').onclick=()=>openSheet('sGuide');
