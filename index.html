@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#087fbd">
 <script>try{var __t=JSON.parse(localStorage.getItem("webgis_settings")||"{}").theme,__h=new Date().getHours();document.documentElement.dataset.theme=(__t==="dark"||(__t==="auto"&&(__h<6||__h>=18)))?"dark":"light"}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.80">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.80">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.80">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.81">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.81">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.81">
 <link rel="stylesheet" href="lib/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'">
 <style>
 :root{--bg:#f4f6f3;--fg:#17261f;--pri:#1f6f5c;--pri2:#e8f1ee;--bd:#cfd9d3}
@@ -236,6 +236,24 @@ html[data-theme=dark] .gh i{background:#5a606b}
 #verLbl{margin:10px 0 2px;text-align:center;font-size:13px;font-weight:700;color:#000;opacity:1}html[data-theme=dark] #verLbl{color:var(--fg)}
 
 .leaflet-popup-content{max-height:min(320px,42vh)!important}
+/* ===== v1.05.81: wide attribute-edit modal ===== */
+#emBg{position:fixed;inset:0;z-index:4500;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(8,28,24,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:dlgF .15s ease-out}
+#emBx{width:100%;max-width:560px;max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;background:var(--sf,#fff);color:var(--fg,#17261f);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.35);overflow:hidden;direction:rtl;animation:dlgP .18s ease-out}
+#emHd{padding:14px 18px;background:linear-gradient(135deg,#209678,#0f5f4e);color:#fff;display:flex;flex-direction:column;gap:2px}
+#emHd b{font-size:16px}#emHd span{font-size:12px;opacity:.9;word-break:break-word}
+#emBd{padding:14px 18px;overflow:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.emF{display:flex;flex-direction:column;gap:4px;min-width:0}
+.emF span,.emT{font-size:12px;font-weight:700;color:var(--pri,#1f6f5c)}
+#emBd input,#emBd textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--bd,#cfd9d3);border-radius:10px;background:var(--sf,#fff);color:inherit;font:inherit;font-size:15px;direction:rtl}
+#emBd input:focus,#emBd textarea:focus{outline:2px solid var(--pri,#209678);outline-offset:0;border-color:transparent}
+.emF:has(textarea),.emN,.emE{grid-column:1/-1}
+.emN{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:10px;border-top:1px dashed var(--bd,#cfd9d3)}
+.emN .emT{grid-column:1/-1}
+.emE{font-size:13px;color:var(--mt,#6b7a74)}
+#emFt{display:flex;gap:10px;padding:12px 18px;border-top:1px solid var(--bd,#e3e9e6);background:var(--sf,#fff)}
+#emFt button{flex:1;padding:12px 8px;border:0;border-radius:12px;font:inherit;font-size:15px;cursor:pointer}
+.emOk{background:linear-gradient(135deg,#209678,#0f5f4e);color:#fff}.emNo{background:var(--ln,#eceff1);color:var(--fg,#17261f)}
+@media(max-width:420px){#emBd,.emN{grid-template-columns:1fr}}
 /* ===== v22: custom confirm dialog ===== */
 #dlgBg{position:fixed;inset:0;z-index:5000;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(8,28,24,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 #dlgBg.show{display:flex;animation:dlgF .15s ease-out}
@@ -688,9 +706,9 @@ return new Promise(function(r){res=r})}})();
 <div id="gnGate" role="dialog" aria-modal="true" aria-label="ورود به ژئونگار"><div id="gnCard"></div></div>
 <div id="startupSplash" role="status" aria-label="در حال آماده‌سازی ژئونگار">
  <div id="startupBrand">ژئونگار</div>
- <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=1.05.80" alt="نشان ژئونگار"></div>
+ <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=1.05.81" alt="نشان ژئونگار"></div>
  <div id="startupCaption">سامانه اطلاعات مکانی</div>
- <div id="startupVer">نسخه ۱.۰۵.۸۰</div>
+ <div id="startupVer">نسخه ۱.۰۵.۸۱</div>
 </div>
 
 <div id="map"></div><div id="cross"></div><div id="mkCenterPin" aria-hidden="true"><span></span></div>
@@ -2547,6 +2565,46 @@ function editForm(L_,f){
   editingF.delete(f);rebuild(L_);if(atr){map.closePopup();toast('تغییرات در «'+L_.name+'» ذخیره شد')}else{reopen(L_,f);toast('تغییرات ذخیره شد')}});
  mk('لغو','g',()=>{editingF.delete(f);if(atr)map.closePopup();else reopen(L_,f)});
  return d}
+/* v1.05.81: attribute-edit form as a wide modal (opens at once, popup closed) */
+function editModal(L_,f){
+ const old=document.getElementById('emBg');if(old)old.remove();
+ const p=f.properties=f.properties||{},inputs=[];
+ const bg=document.createElement('div');bg.id='emBg';
+ const bx=document.createElement('div');bx.id='emBx';bx.setAttribute('role','dialog');bx.setAttribute('aria-modal','true');
+ const nm=String(p['نام']||p['name']||p['Name']||'');
+ bx.innerHTML='<div id="emHd"><b>ویرایش مشخصات</b><span>'+esc(L_.name)+(nm?' — '+esc(nm):'')+'</span></div>';
+ const bd=document.createElement('div');bd.id='emBd';bx.appendChild(bd);
+ const keys=Object.keys(p).filter(k=>!isImg(p[k])&&!UKEYS.includes(k)&&(p[k]===null||typeof p[k]!=='object'));
+ keys.forEach(k=>{
+  const r=document.createElement('label');r.className='emF';
+  r.innerHTML='<span>'+esc(k)+'</span>';
+  const v=p[k]==null?'':String(p[k]);
+  const i=document.createElement(v.length>60||v.indexOf('\n')>=0?'textarea':'input');
+  if(i.tagName==='INPUT')i.type='text';else i.rows=3;
+  i.value=v;r.appendChild(i);bd.appendChild(r);inputs.push([k,i])});
+ if(!keys.length){const e=document.createElement('div');e.className='emE';e.textContent='این عارضه هنوز مشخصاتی ندارد. می‌توانید ستون جدید اضافه کنید.';bd.appendChild(e)}
+ const nw=document.createElement('div');nw.className='emN';nw.innerHTML='<div class="emT">افزودن ستون جدید (اختیاری)</div>';
+ const nk=document.createElement('input'),nv=document.createElement('input');nk.placeholder='نام ستون';nv.placeholder='مقدار';
+ nw.appendChild(nk);nw.appendChild(nv);bd.appendChild(nw);
+ const ft=document.createElement('div');ft.id='emFt';bx.appendChild(ft);
+ const close=()=>{bg.remove();document.removeEventListener('keydown',onKey)};
+ const onKey=e=>{if(e.key==='Escape'&&!document.getElementById('dlgBg')?.classList.contains('show'))close()};
+ const ok=document.createElement('button');ok.type='button';ok.className='emOk';ok.textContent='ذخیره';
+ const no=document.createElement('button');no.type='button';no.className='emNo';no.textContent='لغو';
+ ft.appendChild(ok);ft.appendChild(no);
+ no.onclick=close;
+ bg.addEventListener('mousedown',e=>{if(e.target===bg)bg._d=1});bg.addEventListener('click',e=>{if(e.target===bg&&bg._d){bg._d=0;close()}});
+ ok.onclick=async()=>{
+  if(!L_.user&&!L_._ok&&!await dlg('تغییرات فقط روی نسخه ذخیره‌شده داخل برنامه اعمال می‌شود و فایل اصلی تغییر نمی‌کند. ثبت شود؟'))return;
+  if(nk.value.trim()&&UKEYS.includes(nk.value.trim()))return toast('این نام برای فیلدهای ثبت موقعیت کاربر رزرو است و قابل ویرایش نیست');
+  const fx=await userFix(true);if(!fx)return;L_._ok=true;
+  inputs.forEach(([k,i])=>{const o=p[k];let v=i.value;if(typeof o==='number'&&v.trim()!==''&&!isNaN(+v))v=+v;p[k]=v});
+  if(nk.value.trim())p[nk.value.trim()]=nv.value;
+  applyStamp(f,fx,'ویرایش');rebuild(L_);close();reopen(L_,f);toast('تغییرات ذخیره شد')};
+ bx.addEventListener('keydown',e=>{e.stopPropagation()});
+ document.addEventListener('keydown',onKey);
+ bg.appendChild(bx);document.body.appendChild(bg);
+ const fi=bd.querySelector('input,textarea');if(fi)setTimeout(()=>{try{fi.focus({preventScroll:true})}catch(e){}},60)}
 function popEl(L_,f){
  if(ed.active&&ed.mode==='attr'){const d=editForm(L_,f);attrExtras(d,L_,f);return d}
  if(editingF.has(f))return editForm(L_,f);
@@ -2569,7 +2627,7 @@ function popEl(L_,f){
   mk(p['عکس']?'📷 تغییر عکس: دوربین':'📷 عکس: دوربین','g',()=>shootPhoto(async d=>{const fx=await userFix(true);if(!fx)return;f.properties=f.properties||{};f.properties['عکس']=await PH.put(d);applyStamp(f,fx,'ویرایش');rebuild(L_);reopen(L_,f);toast('عکس ذخیره شد')},pc));
   mk(p['عکس']?'تغییر عکس: گالری':'عکس: گالری','g',()=>pg.click());
   if(p['عکس'])mk('حذف عکس','r',async()=>{const fx=await userFix(true);if(!fx)return;delete f.properties['عکس'];applyStamp(f,fx,'ویرایش');rebuild(L_);reopen(L_,f)});
-  mk('ویرایش مشخصات','',()=>{editingF.add(f);reopen(L_,f)})}
+  mk('ویرایش مشخصات','',()=>{map.closePopup();editModal(L_,f)})}
  if(L_.user)mk('حذف','r',async()=>{if(await dlg('این نشانگر حذف شود؟')){L_.geo.features=L_.geo.features.filter(k=>k!==f);rebuild(L_);map.closePopup()}});
  return d}
 /* ---------- Symbology: color a layer by the unique values of one attribute column ---------- */
@@ -6225,10 +6283,10 @@ function uiBuild(){
  Object.keys(UI_LB).forEach(id=>{
   const b=$(id);if(!b)return;
   b.innerHTML=`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${UI_IC[id]}</svg><span>${UI_LB[id]}</span>`});
- ['bR','bE','bNet','bS','bB','bPx','bReport','bSet','bGd'].forEach(id=>{const b=$(id);if(b){b.classList.add('tile');grid.appendChild(b)}});
- ['bL','bMk','bI','bT'].forEach(id=>bar.appendChild($(id)));
+ ['bR','bE','bNet','bS','bB','bT','bReport','bSet','bGd'].forEach(id=>{const b=$(id);if(b){b.classList.add('tile');grid.appendChild(b)}});
+ ['bL','bMk','bI','bPx'].forEach(id=>bar.appendChild($(id)));
  bar.appendChild($('bMore'))}
-const APP_VER='1.05.80'; try{localStorage.removeItem('webgis_geo')}catch(e){} /* major.minor.counter — the last number grows by 1 with every change */
+const APP_VER='1.05.81'; try{localStorage.removeItem('webgis_geo')}catch(e){} /* major.minor.counter — the last number grows by 1 with every change */
 $('verLbl').textContent='ژئونگار — نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);{const sv=document.getElementById('startupVer');if(sv)sv.textContent='نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
 $('bMore').onclick=()=>openSheet('sMore');
 $('bFx').onclick=()=>openSheet('sFix');$('bReport').onclick=()=>openSheet('sReport');$('bPx').onclick=()=>openSheet('sPrx');$('bSet').onclick=()=>openSheet('sSet');$('bGd').onclick=()=>openSheet('sGuide');
