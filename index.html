@@ -1144,6 +1144,16 @@ return new Promise(function(r){res=r})}})();
 .tpRow .nwb{flex:none;white-space:nowrap}
 .tpLegend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:6px 0}.tpLegend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:4px;vertical-align:-1px}
 .nwnum{background:#ffd600!important;border:2px solid #212121!important;color:#000!important;font-weight:800;border-radius:50%;padding:0 6px!important;box-shadow:none!important}.nwnum:before{display:none!important}
+/* ===== v1.05.83: بازخورد لمس — برجستگی/تورفتگی و تغییر رنگ هنگام کلیک روی همه‌ی دکمه‌ها ===== */
+button,.tile,.btn,[role=button],summary,.leaflet-bar a,.leaflet-control a{-webkit-tap-highlight-color:rgba(32,150,120,.25);touch-action:manipulation;transition:transform .09s ease,box-shadow .09s ease,filter .09s ease,background-color .09s ease}
+button:not(:disabled):not(.pr-off),.tile,.btn,[role=button],summary,.leaflet-bar a{box-shadow:0 1px 2px rgba(0,0,0,.12)}
+button:not(:disabled):active,.tile:active,.btn:active,[role=button]:active,summary:active,.leaflet-bar a:active,.pressing{transform:scale(.95)!important;filter:brightness(.86) saturate(1.15);box-shadow:inset 0 3px 7px rgba(0,0,0,.28)!important}
+#bar button:active,#bar button.pressing,#moreGrid .tile:active,#moreGrid .tile.pressing{background:rgba(32,150,120,.22)!important;border-color:var(--pri)!important;filter:none}
+#bar button.on:active,#bar button.on.pressing,#moreGrid .tile.on:active,#moreGrid .tile.on.pressing{background:var(--pri2,#0f5f4e)!important;filter:brightness(.9)}
+html[data-theme=dark] button:not(:disabled):active,html[data-theme=dark] .tile:active,html[data-theme=dark] .btn:active,html[data-theme=dark] .pressing{filter:brightness(1.35);box-shadow:inset 0 3px 7px rgba(0,0,0,.6)!important}
+html[data-theme=dark] #bar button:active,html[data-theme=dark] #moreGrid .tile:active{background:rgba(91,155,255,.28)!important}
+button:disabled{opacity:.55}
+@media(prefers-reduced-motion:reduce){button,.tile,.btn{transition:none}}
 </style>
 <div id="sNet" class="sheet"><h3>تحلیل شبکه</h3>
 <div class="lay" style="margin:6px 0"><b>وضعیت آماده‌سازی توپولوژی</b><div id="netPrepStatus" style="font-size:12px;margin:4px 0">برای استفاده از تحلیل شبکه، ابتدا از منوی «اصلاح عارضه» ← تب «بررسی و توپولوژی» شبکه را آماده کنید.</div><button class="btn g" id="netOpenPrep">رفتن به اصلاح عارضه (بررسی و توپولوژی) و آماده‌سازی شبکه</button></div>
@@ -6294,6 +6304,12 @@ function uiBuild(){
  ['bR','bE','bNet','bS','bB','bT','bReport','bSet','bGd'].forEach(id=>{const b=$(id);if(b){b.classList.add('tile');grid.appendChild(b)}});
  ['bL','bMk','bI','bPx'].forEach(id=>bar.appendChild($(id)));
  bar.appendChild($('bMore'))}
+/* v1.05.83: کلاس موقت «pressing» تا لمس‌های خیلی سریع هم دیده شوند (iOS/Android) */
+(function(){const SEL='button,.tile,.btn,[role=button],summary,.leaflet-bar a';let cur=null,tm=0;
+ document.addEventListener('pointerdown',e=>{const t=e.target&&e.target.closest&&e.target.closest(SEL);if(!t||t.disabled)return;if(cur&&cur!==t)cur.classList.remove('pressing');cur=t;clearTimeout(tm);t.classList.add('pressing')},{passive:true,capture:true});
+ const end=()=>{if(!cur)return;const t=cur;clearTimeout(tm);tm=setTimeout(()=>{t.classList.remove('pressing');if(cur===t)cur=null},170)};
+ ['pointerup','pointercancel','pointerleave','dragstart'].forEach(ev=>document.addEventListener(ev,end,{passive:true,capture:true}));
+ document.addEventListener('touchstart',function(){},{passive:true})})();
 const APP_VER='1.05.83'; try{localStorage.removeItem('webgis_geo')}catch(e){} /* major.minor.counter — the last number grows by 1 with every change */
 $('verLbl').textContent='ژئونگار — نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);{const sv=document.getElementById('startupVer');if(sv)sv.textContent='نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
 $('bMore').onclick=()=>openSheet('sMore');
