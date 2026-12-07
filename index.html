@@ -7,9 +7,9 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#087fbd">
 <script>try{var __t=JSON.parse(localStorage.getItem("webgis_settings")||"{}").theme,__h=new Date().getHours();document.documentElement.dataset.theme=(__t==="dark"||(__t==="auto"&&(__h<6||__h>=18)))?"dark":"light"}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.81">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.81">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.81">
+<link rel="icon" type="image/svg+xml" href="icon.svg?v=1.05.82">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=1.05.82">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1.05.82">
 <link rel="stylesheet" href="lib/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'">
 <style>
 :root{--bg:#f4f6f3;--fg:#17261f;--pri:#1f6f5c;--pri2:#e8f1ee;--bd:#cfd9d3}
@@ -706,9 +706,9 @@ return new Promise(function(r){res=r})}})();
 <div id="gnGate" role="dialog" aria-modal="true" aria-label="ورود به ژئونگار"><div id="gnCard"></div></div>
 <div id="startupSplash" role="status" aria-label="در حال آماده‌سازی ژئونگار">
  <div id="startupBrand">ژئونگار</div>
- <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=1.05.81" alt="نشان ژئونگار"></div>
+ <div id="startupLogoWrap"><img id="startupLogo" src="icon.svg?v=1.05.82" alt="نشان ژئونگار"></div>
  <div id="startupCaption">سامانه اطلاعات مکانی</div>
- <div id="startupVer">نسخه ۱.۰۵.۸۱</div>
+ <div id="startupVer">نسخه ۱.۰۵.۸۲</div>
 </div>
 
 <div id="map"></div><div id="cross"></div><div id="mkCenterPin" aria-hidden="true"><span></span></div>
@@ -2618,7 +2618,7 @@ function popEl(L_,f){
  if(imgs.length)d.insertAdjacentHTML('beforeend','<div style="font-size:11px;color:#888">برای نمایش تمام‌صفحه روی عکس بزنید</div>');
  d.insertAdjacentHTML('beforeend',coordHtml(f));
  {const c=featC(f);if(c)mk('کپی مختصات','g',async()=>toast(await copyText(cpText(c[1],c[0]))?'📋 کپی شد':'کپی ممکن نشد'))}
- if(f.geometry&&f.geometry.type==='LineString')mk(L_===editL?'ویرایش خط':'ویرایش (کپی در «ویرایش‌ها»)','',()=>{map.closePopup();startEdit(L_,f)});
+ if(f.geometry&&f.geometry.type!=='Point'&&!L_.user)mk('ویرایش مشخصات','',()=>{map.closePopup();editModal(L_,f)}); /* v1.05.82: خط/چندضلعی هم مثل نقطه مستقیم فرم ویرایش مشخصات را باز می‌کنند */
  if(L_.user||(f.geometry&&f.geometry.type==='Point')){
   const pc=document.createElement('input'),pg=document.createElement('input');
   pc.type=pg.type='file';pc.accept=pg.accept='image/*';pc.setAttribute('capture','environment');pc.hidden=pg.hidden=true;d.appendChild(pc);d.appendChild(pg);
@@ -6286,7 +6286,7 @@ function uiBuild(){
  ['bR','bE','bNet','bS','bB','bT','bReport','bSet','bGd'].forEach(id=>{const b=$(id);if(b){b.classList.add('tile');grid.appendChild(b)}});
  ['bL','bMk','bI','bPx'].forEach(id=>bar.appendChild($(id)));
  bar.appendChild($('bMore'))}
-const APP_VER='1.05.81'; try{localStorage.removeItem('webgis_geo')}catch(e){} /* major.minor.counter — the last number grows by 1 with every change */
+const APP_VER='1.05.82'; try{localStorage.removeItem('webgis_geo')}catch(e){} /* major.minor.counter — the last number grows by 1 with every change */
 $('verLbl').textContent='ژئونگار — نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);{const sv=document.getElementById('startupVer');if(sv)sv.textContent='نسخه '+APP_VER.replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
 $('bMore').onclick=()=>openSheet('sMore');
 $('bFx').onclick=()=>openSheet('sFix');$('bReport').onclick=()=>openSheet('sReport');$('bPx').onclick=()=>openSheet('sPrx');$('bSet').onclick=()=>openSheet('sSet');$('bGd').onclick=()=>openSheet('sGuide');
